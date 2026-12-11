@@ -181,8 +181,8 @@ export default function App() {
 
   return (
     <div id="inicio" className="min-h-screen bg-[#080809] text-zinc-100">
-      {/* Top Navigation Bar — Desktop Links + CTA, Mobile Hamburger */}
-      <header className="fixed inset-x-0 top-0 z-50 bg-[#080809]/65 backdrop-blur-md">
+      {/* Top Navigation Bar — Fully Transparent Over Hero Video */}
+      <header className="fixed inset-x-0 top-0 z-50 bg-transparent">
         <div className="relative mx-auto flex h-20 max-w-[1440px] items-center justify-between gap-8 px-6">
           {/* Zone 1: Logo Mark + Apollo Studio */}
           <a
@@ -191,7 +191,7 @@ export default function App() {
               e.preventDefault();
               navigateHomeToRoute('inicio');
             }}
-            className="flex items-center gap-3 whitespace-nowrap shrink-0 group"
+            className="flex items-center gap-3 whitespace-nowrap shrink-0 group drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]"
           >
             <img
               src={`${import.meta.env.BASE_URL}assets/apollo-logo-mark.png`}
@@ -222,10 +222,10 @@ export default function App() {
                       navigateHomeToRoute(item.key);
                     }
                   }}
-                  className={`relative py-1 text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
+                  className={`relative py-1 text-sm font-medium transition-colors whitespace-nowrap shrink-0 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)] ${
                     isActive
                       ? 'text-white'
-                      : 'text-zinc-300 hover:text-white'
+                      : 'text-zinc-200 hover:text-white'
                   }`}
                 >
                   <span>{item.label}</span>
@@ -248,7 +248,7 @@ export default function App() {
                 e.preventDefault();
                 navigateHomeToRoute('cotizar');
               }}
-              className="hidden md:inline-flex items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-zinc-950 hover:bg-zinc-200 transition-colors whitespace-nowrap shrink-0"
+              className="hidden md:inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 backdrop-blur-sm px-5 py-2.5 text-sm font-semibold text-white hover:bg-white hover:text-zinc-950 transition-colors whitespace-nowrap shrink-0"
             >
               <span>Cotizar a medida</span>
             </a>

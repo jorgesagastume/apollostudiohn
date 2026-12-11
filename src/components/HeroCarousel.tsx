@@ -415,21 +415,26 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
                     prev === idx ? (prev + 1) % HERO_VIDEOS.length : prev
                   );
                 }}
-                className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-1000 ease-in-out ${
-                  isClipActive ? 'z-[1] opacity-75' : 'z-0 opacity-0'
+                className={`absolute inset-0 h-full w-full scale-[1.03] object-cover object-center transition-opacity duration-1000 ease-in-out ${
+                  isClipActive ? 'z-[1] opacity-80' : 'z-0 opacity-0'
                 }`}
               />
             );
           })}
-          {/* Top and bottom soft fade into solid #080809 black */}
+          {/* Gentle top readability tint + seamless bottom fade into solid #080809 */}
           <div
-            className="absolute inset-0 z-[2]"
+            className="absolute inset-x-0 top-0 -bottom-2 z-[2]"
             style={{
               background:
-                'linear-gradient(180deg, #080809 0%, rgba(8,8,9,0.18) 10%, rgba(8,8,9,0.08) 50%, rgba(8,8,9,0.52) 85%, #080809 100%)',
+                'linear-gradient(180deg, rgba(8,8,9,0.24) 0%, rgba(8,8,9,0.06) 20%, rgba(8,8,9,0.06) 52%, rgba(8,8,9,0.62) 82%, #080809 95%, #080809 100%)',
             }}
           />
         </div>
+        {/* Subpixel-proof bottom seam cover */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 -bottom-1 z-[1] h-16 bg-gradient-to-b from-transparent to-[#080809]"
+        />
 
         {/* Subtle warm radial spotlight */}
         <div
