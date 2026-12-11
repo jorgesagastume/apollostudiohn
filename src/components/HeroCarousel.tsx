@@ -379,69 +379,69 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
       aria-label="Portafolio 3D interactivo de Apollo Studio"
       className="relative overflow-x-clip bg-[#080809] pb-16 sm:pb-20"
     >
-      {/* Seamless 4-Video Crossfading Cinema Backdrop (Decoupled from 3D stage, alpha-masked bottom) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[560px] sm:h-[640px] md:h-[820px] lg:h-[900px] xl:h-[960px] overflow-hidden transform-gpu select-none"
-        style={{
-          maskImage:
-            'linear-gradient(180deg, #000000 0%, #000000 54%, rgba(0,0,0,0.72) 72%, rgba(0,0,0,0.24) 86%, transparent 98%)',
-          WebkitMaskImage:
-            'linear-gradient(180deg, #000000 0%, #000000 54%, rgba(0,0,0,0.72) 72%, rgba(0,0,0,0.24) 86%, transparent 98%)',
-        }}
-      >
-        {HERO_VIDEOS.map((clip, idx) => {
-          const isClipActive = activeVideoIdx === idx;
-          return (
-            <video
-              key={clip.src}
-              ref={(el) => {
-                videoRefs.current[idx] = el;
-                if (el) {
-                  el.muted = true;
-                  el.defaultMuted = true;
-                  el.playsInline = true;
-                }
-              }}
-              src={clip.src}
-              autoPlay={idx === 0}
-              muted
-              playsInline
-              preload="auto"
-              onCanPlay={(e) => {
-                if (isClipActive) {
-                  const v = e.currentTarget;
-                  v.playbackRate = clip.playbackRate;
-                  if (v.paused && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                    v.play().catch(() => {});
-                  }
-                }
-              }}
-              onEnded={() => {
-                setActiveVideoIdx((prev) =>
-                  prev === idx ? (prev + 1) % HERO_VIDEOS.length : prev
-                );
-              }}
-              className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-1000 ease-in-out transform-gpu ${
-                isClipActive ? 'z-[1] opacity-95' : 'z-0 opacity-0'
-              }`}
-            />
-          );
-        })}
-
-        {/* Subtle warm radial spotlight */}
+      {/* Top 3D Carousel + Video Stage (Video exclusive to carousel & 2 nav buttons) */}
+      <div className="relative w-full pt-24 sm:pt-28 md:pt-32 lg:pt-36 pb-10 sm:pb-12 md:pb-14">
+        {/* Seamless 4-Video Crossfading Cinema Backdrop (Decoupled from 3D stage, alpha-masked bottom) */}
         <div
-          className="pointer-events-none absolute top-16 left-1/2 z-[2] -translate-x-1/2 h-[520px] w-[1080px] rounded-full opacity-20 blur-3xl transition-colors duration-500"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 overflow-hidden transform-gpu select-none"
           style={{
-            background: `radial-gradient(circle, ${activeProject.accentHex}28 0%, transparent 68%)`,
+            maskImage:
+              'linear-gradient(180deg, #000000 0%, #000000 68%, rgba(0,0,0,0.68) 84%, rgba(0,0,0,0.18) 93%, transparent 99%)',
+            WebkitMaskImage:
+              'linear-gradient(180deg, #000000 0%, #000000 68%, rgba(0,0,0,0.68) 84%, rgba(0,0,0,0.18) 93%, transparent 99%)',
           }}
-        />
-      </div>
+        >
+          {HERO_VIDEOS.map((clip, idx) => {
+            const isClipActive = activeVideoIdx === idx;
+            return (
+              <video
+                key={clip.src}
+                ref={(el) => {
+                  videoRefs.current[idx] = el;
+                  if (el) {
+                    el.muted = true;
+                    el.defaultMuted = true;
+                    el.playsInline = true;
+                  }
+                }}
+                src={clip.src}
+                autoPlay={idx === 0}
+                muted
+                playsInline
+                preload="auto"
+                onCanPlay={(e) => {
+                  if (isClipActive) {
+                    const v = e.currentTarget;
+                    v.playbackRate = clip.playbackRate;
+                    if (v.paused && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                      v.play().catch(() => {});
+                    }
+                  }
+                }}
+                onEnded={() => {
+                  setActiveVideoIdx((prev) =>
+                    prev === idx ? (prev + 1) % HERO_VIDEOS.length : prev
+                  );
+                }}
+                className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-1000 ease-in-out transform-gpu ${
+                  isClipActive ? 'z-[1] opacity-95' : 'z-0 opacity-0'
+                }`}
+              />
+            );
+          })}
 
-      {/* Top 3D Carousel Stage */}
-      <div className="relative z-10 isolate w-full pt-24 sm:pt-28 md:pt-32 lg:pt-36 pb-8 sm:pb-10 md:pb-12">
+          {/* Subtle warm radial spotlight */}
+          <div
+            className="pointer-events-none absolute top-12 left-1/2 z-[2] -translate-x-1/2 h-[500px] w-[1040px] rounded-full opacity-20 blur-3xl transition-colors duration-500"
+            style={{
+              background: `radial-gradient(circle, ${activeProject.accentHex}28 0%, transparent 68%)`,
+            }}
+          />
+        </div>
+
         {/* Level 3D 6-Card Orbital Carousel Wrapper */}
-        <div className="relative mx-auto w-full max-w-[1440px]">
+        <div className="relative z-10 isolate mx-auto w-full max-w-[1440px]">
           <div
             onMouseLeave={handlePointerUp}
             onPointerDown={handlePointerDown}
@@ -547,7 +547,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
               type="button"
               onClick={() => rotateBySteps(-1)}
               aria-label={isEn ? 'Previous project' : 'Proyecto anterior'}
-              className="pointer-events-auto inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/25 bg-[#080809]/75 backdrop-blur-md px-5 py-2.5 text-sm font-medium text-white shadow-[0_14px_36px_rgba(0,0,0,0.75)] hover:bg-[#080809]/95 hover:border-white/45 active:scale-[0.98] transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer"
+              className="pointer-events-auto inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/25 bg-white/10 backdrop-blur-xl px-5 py-2.5 text-sm font-medium text-white shadow-[0_12px_32px_rgba(0,0,0,0.45)] hover:bg-white/20 hover:border-white/45 active:scale-[0.98] transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer"
             >
               <ArrowLeft className="h-4 w-4 shrink-0" />
               <span>{isEn ? 'Previous' : 'Anterior'}</span>
@@ -557,7 +557,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
               type="button"
               onClick={() => rotateBySteps(1)}
               aria-label={isEn ? 'Next project' : 'Proyecto siguiente'}
-              className="pointer-events-auto inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/25 bg-[#080809]/75 backdrop-blur-md px-5 py-2.5 text-sm font-medium text-white shadow-[0_14px_36px_rgba(0,0,0,0.75)] hover:bg-[#080809]/95 hover:border-white/45 active:scale-[0.98] transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer"
+              className="pointer-events-auto inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/25 bg-white/10 backdrop-blur-xl px-5 py-2.5 text-sm font-medium text-white shadow-[0_12px_32px_rgba(0,0,0,0.45)] hover:bg-white/20 hover:border-white/45 active:scale-[0.98] transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span>{isEn ? 'Next' : 'Siguiente'}</span>
               <ArrowRight className="h-4 w-4 shrink-0" />
@@ -565,13 +565,13 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
           </div>
         </div>
 
-        {/* Mobile (< 768px): Translucent Pill Anterior / Siguiente Controls */}
-        <div className="relative z-10 mt-2 flex md:hidden items-center justify-center gap-3 px-6">
+        {/* Mobile (< 768px): Translucent Blurry Anterior / Siguiente Controls */}
+        <div className="relative z-10 mt-3 flex md:hidden items-center justify-center gap-3 px-6">
           <button
             type="button"
             onClick={() => rotateBySteps(-1)}
             aria-label={isEn ? 'Previous project' : 'Proyecto anterior'}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/25 bg-[#080809]/75 backdrop-blur-md px-5 py-2.5 text-xs sm:text-sm font-medium text-white shadow-[0_14px_36px_rgba(0,0,0,0.75)] hover:bg-[#080809]/95 hover:border-white/45 transition-all whitespace-nowrap shrink-0"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/25 bg-white/10 backdrop-blur-xl px-5 py-2.5 text-xs sm:text-sm font-medium text-white shadow-[0_12px_32px_rgba(0,0,0,0.45)] hover:bg-white/20 hover:border-white/45 transition-all whitespace-nowrap shrink-0 cursor-pointer"
           >
             <ArrowLeft className="h-4 w-4 shrink-0" />
             <span>{isEn ? 'Previous' : 'Anterior'}</span>
@@ -581,7 +581,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
             type="button"
             onClick={() => rotateBySteps(1)}
             aria-label={isEn ? 'Next project' : 'Proyecto siguiente'}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/25 bg-[#080809]/75 backdrop-blur-md px-5 py-2.5 text-xs sm:text-sm font-medium text-white shadow-[0_14px_36px_rgba(0,0,0,0.75)] hover:bg-[#080809]/95 hover:border-white/45 transition-all whitespace-nowrap shrink-0"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/25 bg-white/10 backdrop-blur-xl px-5 py-2.5 text-xs sm:text-sm font-medium text-white shadow-[0_12px_32px_rgba(0,0,0,0.45)] hover:bg-white/20 hover:border-white/45 transition-all whitespace-nowrap shrink-0 cursor-pointer"
           >
             <span>{isEn ? 'Next' : 'Siguiente'}</span>
             <ArrowRight className="h-4 w-4 shrink-0" />
@@ -589,10 +589,10 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
         </div>
       </div>
 
-      {/* Centered Large White Headline + Short Description + Stacked CTAs + 4 Trust Guarantees */}
-      <div className="relative z-10 mx-auto mt-2 sm:mt-4 max-w-4xl px-6 text-center">
+      {/* Centered Large White Headline + Short Description + Stacked CTAs + 4 Trust Guarantees on Solid Black */}
+      <div className="relative z-10 mx-auto mt-4 sm:mt-6 max-w-4xl px-6 text-center">
         <h1
-          className="mx-auto max-w-3xl text-3xl sm:text-5xl lg:text-[56px] font-extrabold tracking-[-0.03em] text-white leading-[1.06] drop-shadow-[0_4px_24px_rgba(0,0,0,0.75)]"
+          className="mx-auto max-w-3xl text-3xl sm:text-5xl lg:text-[56px] font-extrabold tracking-[-0.03em] text-white leading-[1.06]"
           style={{ textWrap: 'balance' }}
         >
           {isEn
@@ -618,7 +618,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
           ].map((stat) => (
             <div
               key={stat.label}
-              className="rounded-xl border border-white/15 bg-[#0e0e11]/85 backdrop-blur-md px-2.5 sm:px-5 py-4 sm:py-5 text-center flex flex-col items-center justify-center"
+              className="rounded-xl border border-white/10 bg-[#0e0e11] px-2.5 sm:px-5 py-4 sm:py-5 text-center flex flex-col items-center justify-center"
             >
               <div className="text-lg sm:text-[26px] font-extrabold tracking-tight text-white tabular-nums leading-none whitespace-nowrap">
                 {stat.value}
