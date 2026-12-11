@@ -6,8 +6,11 @@ import {
   FAQS,
   PortfolioProject,
 } from './data/portfolioData';
+import { EN_DIFFERENTIATORS, EN_FAQS } from './data/translations';
+import { useLocale } from './context/LocaleContext';
 import { AboutSection } from './components/AboutSection';
 import { HeroCarousel } from './components/HeroCarousel';
+import { LocaleDropdown } from './components/LocaleDropdown';
 import { PlatformMarquee } from './components/PlatformMarquee';
 import { PortfolioPage } from './components/PortfolioPage';
 import { ProjectModal } from './components/ProjectModal';
@@ -54,15 +57,22 @@ function parseRouteFromLocation(): AppRouteKey {
   return 'inicio';
 }
 
-const MENU_LINKS: { key: Exclude<AppRouteKey, 'cotizar'>; label: string; emphasize: boolean }[] = [
-  { key: 'inicio', label: 'Inicio', emphasize: true },
-  { key: 'portfolio', label: 'Portfolio', emphasize: false },
-  { key: 'servicios', label: 'Servicios', emphasize: false },
-  { key: 'preguntas', label: 'Preguntas', emphasize: false },
-  { key: 'quienes-somos', label: 'Quiénes somos', emphasize: false },
+const MENU_LINKS: {
+  key: Exclude<AppRouteKey, 'cotizar'>;
+  labelEs: string;
+  labelEn: string;
+  emphasize: boolean;
+}[] = [
+  { key: 'inicio', labelEs: 'Inicio', labelEn: 'Home', emphasize: true },
+  { key: 'portfolio', labelEs: 'Portfolio', labelEn: 'Portfolio', emphasize: false },
+  { key: 'servicios', labelEs: 'Servicios', labelEn: 'Services', emphasize: false },
+  { key: 'preguntas', labelEs: 'Preguntas', labelEn: 'FAQ', emphasize: false },
+  { key: 'quienes-somos', labelEs: 'Quiénes somos', labelEn: 'About', emphasize: false },
 ];
 
 export default function App() {
+  const { language } = useLocale();
+  const isEn = language === 'en';
   const initialRoute = parseRouteFromLocation();
   const [activeRoute, setActiveRoute] = useState<AppRouteKey>(initialRoute);
   const [activePage, setActivePage] = useState<'home' | 'portfolio'>(
@@ -228,7 +238,7 @@ export default function App() {
                       : 'text-zinc-200 hover:text-white'
                   }`}
                 >
-                  <span>{item.label}</span>
+                  <span>{isEn ? item.labelEn : item.labelEs}</span>
                   {isActive && (
                     <span
                       aria-hidden="true"
@@ -240,24 +250,23 @@ export default function App() {
             })}
           </nav>
 
-          {/* Zone 3: Desktop Primary CTA + Mobile Hamburger Trigger */}
-          <div className="flex items-center gap-3 shrink-0">
-            <a
-              href={getRouteHref('cotizar')}
-              onClick={(e) => {
-                e.preventDefault();
-                navigateHomeToRoute('cotizar');
-              }}
-              className="hidden md:inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 backdrop-blur-sm px-5 py-2.5 text-sm font-semibold text-white hover:bg-white hover:text-zinc-950 transition-colors whitespace-nowrap shrink-0"
-            >
-              <span>Cotizar a medida</span>
-            </a>
+          {/* Zone 3: Language & Currency Switcher (HNL/ES) + Mobile Hamburger Trigger */}
+          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+            <LocaleDropdown />
 
             <button
               type="button"
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-expanded={menuOpen}
-              aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
+              aria-label={
+                menuOpen
+                  ? isEn
+                    ? 'Close menu'
+                    : 'Cerrar menú'
+                  : isEn
+                    ? 'Open menu'
+                    : 'Abrir menú'
+              }
               className="relative inline-flex md:hidden h-11 w-11 items-center justify-center rounded-lg bg-transparent text-zinc-100 hover:text-amber-300 transition-colors shrink-0"
             >
               <span className="relative flex h-5 w-6 items-center justify-center">
@@ -356,7 +365,7 @@ export default function App() {
                             : 'font-normal text-zinc-300 hover:text-white'
                         }`}
                       >
-                        <span>{item.label}</span>
+                        <span>{isEn ? item.labelEn : item.labelEs}</span>
                         <ArrowRight className="h-4 w-4 text-zinc-400 group-hover:translate-x-0.5 group-hover:text-white transition-all shrink-0" />
                       </a>
                     </motion.li>
@@ -376,9 +385,9 @@ export default function App() {
                       e.preventDefault();
                       navigateHomeToRoute('cotizar');
                     }}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-5 py-3.5 text-sm sm:text-base font-semibold text-zinc-950 hover:bg-zinc-200 transition-colors whitespace-nowrap"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 backdrop-blur-md px-5 py-3.5 text-sm sm:text-base font-semibold text-white hover:bg-white/20 transition-colors whitespace-nowrap"
                   >
-                    <span>Cotizar a medida</span>
+                    <span>{isEn ? 'Request custom quote' : 'Cotizar a medida'}</span>
                     <ArrowRight className="h-4 w-4" />
                   </a>
                 </motion.div>
@@ -423,10 +432,10 @@ export default function App() {
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
               <div>
                 <p className="text-xs uppercase tracking-[0.2em] text-zinc-400 font-semibold mb-2.5">
-                  Por qué elegirnos
+                  {isEn ? 'Why choose us' : 'Por qué elegirnos'}
                 </p>
                 <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-[-0.025em] text-white">
-                  Estándares medibles en cada entrega
+                  {isEn ? 'Measurable standards in every delivery' : 'Estándares medibles en cada entrega'}
                 </h2>
               </div>
               <a
@@ -437,23 +446,29 @@ export default function App() {
                 }}
                 className="text-xs font-semibold text-zinc-200 hover:text-white underline underline-offset-4 whitespace-nowrap shrink-0"
               >
-                Agenda tu proyecto este mes
+                {isEn ? 'Book your project this month' : 'Agenda tu proyecto este mes'}
               </a>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {DIFFERENTIATORS.map((item) => (
-                <div
-                  key={item.label}
-                  className="rounded-2xl bg-[#101013] p-6 space-y-2"
-                >
-                  <div className="text-2xl sm:text-3xl font-bold tracking-tight text-white font-mono tabular-nums">
-                    {item.metric}
+              {DIFFERENTIATORS.map((item) => {
+                const translated = isEn ? EN_DIFFERENTIATORS[item.label] : undefined;
+                const metric = translated?.metric ?? item.metric;
+                const label = translated?.label ?? item.label;
+                const detail = translated?.detail ?? item.detail;
+                return (
+                  <div
+                    key={item.label}
+                    className="rounded-2xl bg-[#101013] p-6 space-y-2"
+                  >
+                    <div className="text-2xl sm:text-3xl font-bold tracking-tight text-white font-mono tabular-nums">
+                      {metric}
+                    </div>
+                    <div className="text-sm font-semibold text-zinc-200">{label}</div>
+                    <p className="text-xs text-zinc-400 leading-relaxed">{detail}</p>
                   </div>
-                  <div className="text-sm font-semibold text-zinc-200">{item.label}</div>
-                  <p className="text-xs text-zinc-400 leading-relaxed">{item.detail}</p>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>
@@ -463,15 +478,15 @@ export default function App() {
           <div className="mx-auto max-w-4xl px-6">
             <div className="mb-10">
               <p className="text-xs uppercase tracking-[0.2em] text-zinc-400 font-semibold mb-2.5">
-                Preguntas frecuentes
+                {isEn ? 'Frequently asked questions' : 'Preguntas frecuentes'}
               </p>
               <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-white">
-                Respuestas directas antes de empezar
+                {isEn ? 'Direct answers before starting' : 'Respuestas directas antes de empezar'}
               </h2>
             </div>
 
             <div className="space-y-3">
-              {FAQS.map((faq, idx) => {
+              {(isEn ? EN_FAQS : FAQS).map((faq, idx) => {
                 const isOpen = openFaqIndex === idx;
                 return (
                   <div
@@ -510,9 +525,19 @@ export default function App() {
                       <Check className="h-4 w-4" />
                     </div>
                     <div>
-                      <h3 className="text-base font-semibold text-white">Duda enviada</h3>
+                      <h3 className="text-base font-semibold text-white">
+                        {isEn ? 'Question sent' : 'Duda enviada'}
+                      </h3>
                       <p className="mt-1 text-xs sm:text-sm text-zinc-400">
-                        Te responderemos a <span className="text-zinc-200">{customContact}</span> en menos de 24 horas.
+                        {isEn ? (
+                          <>
+                            We will reply to <span className="text-zinc-200">{customContact}</span> within 24 hours.
+                          </>
+                        ) : (
+                          <>
+                            Te responderemos a <span className="text-zinc-200">{customContact}</span> en menos de 24 horas.
+                          </>
+                        )}
                       </p>
                     </div>
                   </div>
@@ -526,7 +551,7 @@ export default function App() {
                     }}
                     className="rounded-full bg-[#080809] border border-white/15 px-4 py-2 text-xs font-medium text-zinc-200 hover:text-white transition-colors self-start sm:self-center shrink-0"
                   >
-                    Hacer otra duda
+                    {isEn ? 'Ask another question' : 'Hacer otra duda'}
                   </button>
                 </div>
               ) : (
@@ -534,11 +559,19 @@ export default function App() {
                   onSubmit={(e) => {
                     e.preventDefault();
                     if (!customQuestion.trim()) {
-                      setCustomError('Escribe tu duda antes de enviar.');
+                      setCustomError(
+                        isEn
+                          ? 'Write your question before sending.'
+                          : 'Escribe tu duda antes de enviar.'
+                      );
                       return;
                     }
                     if (!customContact.trim() || customContact.trim().length < 5) {
-                      setCustomError('Ingresa un correo o WhatsApp para responderte.');
+                      setCustomError(
+                        isEn
+                          ? 'Enter an email or WhatsApp so we can reply.'
+                          : 'Ingresa un correo o WhatsApp para responderte.'
+                      );
                       return;
                     }
                     setCustomError('');
@@ -549,10 +582,12 @@ export default function App() {
                 >
                   <div>
                     <h3 className="text-base sm:text-lg font-semibold tracking-tight text-white">
-                      ¿Tienes una duda personalizada?
+                      {isEn ? 'Have a custom question?' : '¿Tienes una duda personalizada?'}
                     </h3>
                     <p className="mt-1 text-xs text-zinc-400">
-                      Escríbenos cualquier consulta puntual antes de cotizar.
+                      {isEn
+                        ? 'Send us any specific inquiry before requesting a quote.'
+                        : 'Escríbenos cualquier consulta puntual antes de cotizar.'}
                     </p>
                   </div>
 
@@ -560,7 +595,11 @@ export default function App() {
                     rows={2}
                     value={customQuestion}
                     onChange={(e) => setCustomQuestion(e.target.value)}
-                    placeholder="Ej. ¿Pueden migrar mi tienda actual sin perder pedidos ni posicionamiento?"
+                    placeholder={
+                      isEn
+                        ? 'E.g. Can you migrate my current store without losing orders or SEO?'
+                        : 'Ej. ¿Pueden migrar mi tienda actual sin perder pedidos ni posicionamiento?'
+                    }
                     className="w-full rounded-2xl bg-[#080809] px-4 py-3 text-sm text-white placeholder:text-zinc-500 border border-white/[0.1] focus:border-white/40 focus:outline-none resize-none"
                   />
 
@@ -569,14 +608,14 @@ export default function App() {
                       type="text"
                       value={customContact}
                       onChange={(e) => setCustomContact(e.target.value)}
-                      placeholder="Tu correo o WhatsApp"
+                      placeholder={isEn ? 'Your email or WhatsApp' : 'Tu correo o WhatsApp'}
                       className="flex-1 rounded-2xl bg-[#080809] px-4 py-3 text-sm text-white placeholder:text-zinc-500 border border-white/[0.1] focus:border-white/40 focus:outline-none"
                     />
                     <button
                       type="submit"
-                      className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-zinc-950 hover:bg-zinc-200 transition-colors whitespace-nowrap shrink-0"
+                      className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 backdrop-blur-md px-6 py-3 text-sm font-semibold text-white hover:bg-white/20 hover:border-white/45 transition-colors whitespace-nowrap shrink-0"
                     >
-                      <span>Enviar duda</span>
+                      <span>{isEn ? 'Send question' : 'Enviar duda'}</span>
                       <Send className="h-3.5 w-3.5" />
                     </button>
                   </div>
@@ -634,7 +673,7 @@ export default function App() {
               }}
               className="hover:text-white transition-colors"
             >
-              Servicios
+              {isEn ? 'Services' : 'Servicios'}
             </a>
             <a
               href={getRouteHref('quienes-somos')}
@@ -644,7 +683,7 @@ export default function App() {
               }}
               className="hover:text-white transition-colors"
             >
-              Quiénes somos
+              {isEn ? 'About' : 'Quiénes somos'}
             </a>
             <a
               href={getRouteHref('cotizar')}
@@ -654,7 +693,7 @@ export default function App() {
               }}
               className="hover:text-white transition-colors"
             >
-              Cotizar
+              {isEn ? 'Quote' : 'Cotizar'}
             </a>
             <span className="text-zinc-600">© 2026 Apollo Studio</span>
           </div>

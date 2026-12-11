@@ -1,15 +1,20 @@
 import React, { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
+import { useLocale } from '../context/LocaleContext';
 import { PROCESS_STAGES, SERVICES } from '../data/portfolioData';
+import { EN_PROCESS_STAGES, EN_SERVICES } from '../data/translations';
 
 interface ServicesSectionProps {
   onSelectQuoteType: (quoteTypeId?: string) => void;
 }
 
 export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectQuoteType }) => {
+  const { language } = useLocale();
+  const isEn = language === 'en';
   const [activeStageId, setActiveStageId] = useState<string>('04');
   const activeStage =
     PROCESS_STAGES.find((stage) => stage.id === activeStageId) ?? PROCESS_STAGES[3];
+  const translatedStage = isEn ? EN_PROCESS_STAGES[activeStage.id] : undefined;
 
   return (
     <section id="servicios" className="bg-[#080809] text-zinc-100 py-20 sm:py-24">
@@ -19,70 +24,84 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectQuoteT
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
               <p className="text-xs uppercase tracking-[0.2em] text-zinc-400 font-semibold mb-2.5">
-                Qué hacemos
+                {isEn ? 'What we do' : 'Qué hacemos'}
               </p>
               <h2
                 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white max-w-2xl leading-[1.08]"
                 style={{ textWrap: 'balance' }}
               >
-                Diseño y desarrollo orientado a resultados
+                {isEn
+                  ? 'Result-driven design and engineering'
+                  : 'Diseño y desarrollo orientado a resultados'}
               </h2>
             </div>
             <p className="max-w-md text-sm sm:text-base text-zinc-300 leading-relaxed">
-              Sitios web, apps móviles y sistemas listos para operar.
+              {isEn
+                ? 'Websites, mobile apps, and systems ready to operate.'
+                : 'Sitios web, apps móviles y sistemas listos para operar.'}
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {SERVICES.map((service) => (
-              <article
-                key={service.number}
-                className="rounded-2xl bg-[#101013] border border-white/10 p-6 sm:p-8 flex flex-col justify-between gap-7"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-4 text-xs">
-                    <span className="font-mono tabular-nums font-semibold text-zinc-300">
-                      {service.number} {service.tag}
-                    </span>
-                    <span className="font-mono tabular-nums text-zinc-400 shrink-0">
-                      {service.duration}
-                    </span>
+            {SERVICES.map((service) => {
+              const enService = isEn ? EN_SERVICES[service.number] : undefined;
+              const tag = enService?.tag ?? service.tag;
+              const duration = enService?.duration ?? service.duration;
+              const title = enService?.title ?? service.title;
+              const description = enService?.description ?? service.description;
+              const highlights = enService?.highlights ?? service.highlights;
+              const ctaLabel = enService?.ctaLabel ?? service.ctaLabel;
+
+              return (
+                <article
+                  key={service.number}
+                  className="rounded-2xl bg-[#101013] border border-white/10 p-6 sm:p-8 flex flex-col justify-between gap-7"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-4 text-xs">
+                      <span className="font-mono tabular-nums font-semibold text-zinc-300">
+                        {service.number} {tag}
+                      </span>
+                      <span className="font-mono tabular-nums text-zinc-400 shrink-0">
+                        {duration}
+                      </span>
+                    </div>
+
+                    <h3 className="mt-4 text-xl sm:text-2xl font-bold tracking-tight text-white">
+                      {title}
+                    </h3>
+                    <p className="mt-2.5 text-sm text-zinc-300 leading-relaxed">
+                      {description}
+                    </p>
+
+                    <ul className="mt-6 space-y-2.5">
+                      {highlights.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-start gap-2.5 text-xs sm:text-[13px] text-zinc-300 leading-relaxed"
+                        >
+                          <span className="text-zinc-500 shrink-0" aria-hidden="true">
+                            —
+                          </span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
 
-                  <h3 className="mt-4 text-xl sm:text-2xl font-bold tracking-tight text-white">
-                    {service.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm text-zinc-300 leading-relaxed">
-                    {service.description}
-                  </p>
-
-                  <ul className="mt-6 space-y-2.5">
-                    {service.highlights.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-2.5 text-xs sm:text-[13px] text-zinc-300 leading-relaxed"
-                      >
-                        <span className="text-zinc-500 shrink-0" aria-hidden="true">
-                          —
-                        </span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="pt-2">
-                  <button
-                    type="button"
-                    onClick={() => onSelectQuoteType(service.quoteTypeId)}
-                    className="inline-flex items-center gap-2 rounded-lg bg-white/10 hover:bg-white/15 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white transition-colors"
-                  >
-                    <span>{service.ctaLabel}</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-              </article>
-            ))}
+                  <div className="pt-2">
+                    <button
+                      type="button"
+                      onClick={() => onSelectQuoteType(service.quoteTypeId)}
+                      className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 backdrop-blur-md hover:bg-white/20 hover:border-white/40 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white transition-colors"
+                    >
+                      <span>{ctaLabel}</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
 
@@ -90,13 +109,13 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectQuoteT
         <div id="proceso">
           <div className="max-w-2xl mb-10">
             <p className="text-xs uppercase tracking-[0.2em] text-zinc-400 font-semibold mb-2.5">
-              Proceso
+              {isEn ? 'Process' : 'Proceso'}
             </p>
             <h2
               className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-[1.08]"
               style={{ textWrap: 'balance' }}
             >
-              Cómo trabajamos en cuatro etapas
+              {isEn ? 'How we work in four stages' : 'Cómo trabajamos en cuatro etapas'}
             </h2>
           </div>
 
@@ -105,6 +124,9 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectQuoteT
             <div className="lg:col-span-5 grid grid-cols-2 lg:grid-cols-1 gap-3">
               {PROCESS_STAGES.map((stage) => {
                 const isActive = stage.id === activeStage.id;
+                const stageLabel = isEn
+                  ? (EN_PROCESS_STAGES[stage.id]?.label ?? stage.label)
+                  : stage.label;
                 return (
                   <button
                     key={stage.id}
@@ -118,7 +140,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectQuoteT
                   >
                     <span className="text-sm sm:text-base font-bold tracking-tight">
                       <span className="font-mono mr-2 text-zinc-400">{stage.number}</span>
-                      {stage.label}
+                      {stageLabel}
                     </span>
                     <ArrowRight
                       className={`h-4 w-4 shrink-0 transition-opacity ${
@@ -134,22 +156,23 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectQuoteT
             <div className="lg:col-span-7 rounded-2xl bg-[#101013] border border-white/10 p-6 sm:p-9 flex flex-col justify-between gap-6">
               <div>
                 <p className="font-mono text-xs uppercase tracking-[0.16em] text-zinc-400">
-                  Etapa {activeStage.id} · {activeStage.duration}
+                  {isEn ? 'Stage' : 'Etapa'} {activeStage.id} ·{' '}
+                  {translatedStage?.duration ?? activeStage.duration}
                 </p>
                 <h3 className="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-white">
-                  {activeStage.title}
+                  {translatedStage?.title ?? activeStage.title}
                 </h3>
                 <p className="mt-3 text-sm sm:text-base text-zinc-300 leading-relaxed max-w-xl">
-                  {activeStage.description}
+                  {translatedStage?.description ?? activeStage.description}
                 </p>
               </div>
 
               <div>
                 <p className="text-xs uppercase tracking-[0.18em] text-zinc-400 font-semibold mb-3">
-                  Entregables
+                  {isEn ? 'Deliverables' : 'Entregables'}
                 </p>
                 <ul className="space-y-2.5">
-                  {activeStage.deliverables.map((item) => (
+                  {(translatedStage?.deliverables ?? activeStage.deliverables).map((item) => (
                     <li
                       key={item}
                       className="flex items-start gap-2.5 text-sm text-zinc-200"
@@ -170,13 +193,17 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectQuoteT
         <div className="rounded-2xl bg-[#101013] border border-white/10 p-7 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
           <div>
             <p className="text-xs uppercase tracking-[0.18em] text-zinc-400 font-semibold">
-              Disponible para nuevos proyectos
+              {isEn ? 'Available for new projects' : 'Disponible para nuevos proyectos'}
             </p>
             <h3 className="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-              ¿Listo para tu proyecto a medida?
+              {isEn
+                ? 'Ready for your custom project?'
+                : '¿Listo para tu proyecto a medida?'}
             </h3>
             <p className="mt-2 text-sm sm:text-base text-zinc-300">
-              Arma tu alcance libremente sin paquetes ni mensualidades.
+              {isEn
+                ? 'Build your scope freely with no rigid bundles or monthly fees.'
+                : 'Arma tu alcance libremente sin paquetes ni mensualidades.'}
             </p>
           </div>
 
@@ -184,16 +211,16 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectQuoteT
             <button
               type="button"
               onClick={() => onSelectQuoteType('amedida')}
-              className="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-xs sm:text-sm font-semibold text-zinc-950 hover:bg-zinc-200 transition-colors whitespace-nowrap"
+              className="inline-flex items-center justify-center rounded-full border border-white/25 bg-white/10 backdrop-blur-md px-6 py-3 text-xs sm:text-sm font-semibold text-white hover:bg-white/20 hover:border-white/45 transition-colors whitespace-nowrap"
             >
-              Cotizar a medida
+              {isEn ? 'Custom quote' : 'Cotizar a medida'}
             </button>
             <button
               type="button"
               onClick={() => onSelectQuoteType('corporativo')}
               className="inline-flex items-center justify-center rounded-full border border-white/20 bg-transparent px-6 py-3 text-xs sm:text-sm font-semibold text-white hover:bg-white/10 transition-colors whitespace-nowrap"
             >
-              Cotizar ampliación
+              {isEn ? 'Quote expansion' : 'Cotizar ampliación'}
             </button>
           </div>
         </div>

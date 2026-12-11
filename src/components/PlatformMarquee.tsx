@@ -143,20 +143,29 @@ const PLATFORMS: PlatformItem[] = [
   },
 ];
 
+import { useLocale } from '../context/LocaleContext';
+
 export const PlatformMarquee: React.FC = () => {
+  const { language } = useLocale();
+  const isEn = language === 'en';
+
   return (
     <section
       id="plataformas"
-      aria-label="Tecnologías y plataformas con las que trabajamos"
+      aria-label={
+        isEn
+          ? 'Technologies and platforms we work with'
+          : 'Tecnologías y plataformas con las que trabajamos'
+      }
       className="bg-[#080809] text-zinc-100 py-16 sm:py-20 overflow-hidden"
     >
       {/* Centered Header */}
       <div className="mx-auto max-w-4xl px-6 text-center">
         <p className="text-base sm:text-lg font-medium tracking-tight text-zinc-400">
-          Trabajamos con
+          {isEn ? 'We build with' : 'Trabajamos con'}
         </p>
         <h2 className="mt-1 text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-white">
-          Las Mejores Tecnologías
+          {isEn ? 'The Best Technologies' : 'Las Mejores Tecnologías'}
         </h2>
       </div>
 

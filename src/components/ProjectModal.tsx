@@ -11,7 +11,9 @@ import {
   Wrench,
   X,
 } from 'lucide-react';
+import { useLocale } from '../context/LocaleContext';
 import { PortfolioProject } from '../data/portfolioData';
+import { EN_PORTFOLIO_OVERRIDES } from '../data/translations';
 import { PortfolioSlideArt } from './PortfolioSlideArt';
 
 interface ProjectModalProps {
@@ -25,6 +27,8 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
   onClose,
   onQuoteSimilar,
 }) => {
+  const { language } = useLocale();
+  const isEn = language === 'en';
   const [viewport, setViewport] = useState<'desktop' | 'mobile'>('desktop');
 
   // Reset viewport when opening a different project
@@ -44,11 +48,15 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
 
   if (!project) return null;
 
+  const override = isEn ? EN_PORTFOLIO_OVERRIDES[project.id] : undefined;
+  const displayCategory = override?.category ?? project.category;
+  const displaySubtitle = override?.subtitle ?? project.subtitle;
+
   return (
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={`Caso de estudio: ${project.title}`}
+      aria-label={isEn ? `Case study: ${project.title}` : `Caso de estudio: ${project.title}`}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-6"
       onClick={onClose}
     >
@@ -60,10 +68,10 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
         <div className="flex items-center justify-between gap-4 bg-[#15151a] px-5 py-4 shrink-0">
           <div className="min-w-0">
             <p className="text-xs text-zinc-400 truncate">
-              {project.client} · {project.category} · {project.year}
+              {project.client} · {displayCategory} · {project.year}
             </p>
             <h2 className="text-lg sm:text-xl font-semibold text-white truncate">
-              {project.title} — {project.subtitle}
+              {project.title} — {displaySubtitle}
             </h2>
           </div>
 
@@ -72,34 +80,34 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
               <button
                 type="button"
                 onClick={() => setViewport('desktop')}
-                className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
+                className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
                   viewport === 'desktop'
                     ? 'bg-zinc-800 text-white'
                     : 'text-zinc-400 hover:text-zinc-200'
                 }`}
               >
                 <Monitor className="h-3.5 w-3.5" />
-                <span>Escritorio</span>
+                <span>{isEn ? 'Desktop' : 'Escritorio'}</span>
               </button>
               <button
                 type="button"
                 onClick={() => setViewport('mobile')}
-                className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
+                className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
                   viewport === 'mobile'
                     ? 'bg-zinc-800 text-white'
                     : 'text-zinc-400 hover:text-zinc-200'
                 }`}
               >
                 <Smartphone className="h-3.5 w-3.5" />
-                <span>Móvil</span>
+                <span>{isEn ? 'Mobile' : 'Móvil'}</span>
               </button>
             </div>
 
             <button
               type="button"
               onClick={onClose}
-              aria-label="Cerrar vista de proyecto"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-zinc-900 text-zinc-300 hover:bg-zinc-800 hover:text-white transition-colors"
+              aria-label={isEn ? 'Close project view' : 'Cerrar vista de proyecto'}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-zinc-900 text-zinc-300 hover:bg-zinc-800 hover:text-white transition-colors cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>
@@ -125,14 +133,14 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-medium text-amber-300 hover:text-amber-200 transition-colors shrink-0"
+                    className="inline-flex items-center gap-1 font-medium text-white hover:text-zinc-200 transition-colors shrink-0"
                   >
-                    <span>Abrir sitio</span>
+                    <span>{isEn ? 'Open site' : 'Abrir sitio'}</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
                 ) : (
                   <span className="font-mono tabular-nums text-zinc-500">
-                    Carga: {project.loadTime}
+                    {isEn ? `Load: ${project.loadTime}` : `Carga: ${project.loadTime}`}
                   </span>
                 )}
               </div>
@@ -170,7 +178,9 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
           <div className="rounded-2xl bg-[#15151a] p-5 sm:p-7 space-y-4">
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-rose-400">
               <AlertCircle className="h-4 w-4" />
-              <span>El Desafío &amp; Problema Detallado</span>
+              <span>
+                {isEn ? 'The Challenge & Detailed Problem' : 'El Desafío & Problema Detallado'}
+              </span>
             </div>
 
             <div>
@@ -184,7 +194,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
 
             <div className="pt-2 space-y-2">
               <p className="text-xs font-medium text-zinc-400 uppercase tracking-wider">
-                Fricciones clave detectadas:
+                {isEn ? 'Key friction points identified:' : 'Fricciones clave detectadas:'}
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 {project.problemDetailed.painPoints.map((point) => (
@@ -204,7 +214,11 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
           <div className="rounded-2xl bg-[#15151a] p-5 sm:p-7 space-y-4">
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-400">
               <Sparkles className="h-4 w-4" />
-              <span>Solución Estratégica &amp; Arquitectura</span>
+              <span>
+                {isEn
+                  ? 'Strategic Solution & Architecture'
+                  : 'Solución Estratégica & Arquitectura'}
+              </span>
             </div>
 
             <div>
@@ -218,7 +232,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
 
             <div className="pt-2 space-y-2">
               <p className="text-xs font-medium text-zinc-400 uppercase tracking-wider">
-                Pilares estratégicos ejecutados:
+                {isEn ? 'Strategic pillars executed:' : 'Pilares estratégicos ejecutados:'}
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 {project.solutionDetailed.strategyPoints.map((strategy) => (
@@ -236,9 +250,11 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
 
           {/* Section: Funcionalidades Clave Desarrolladas */}
           <div className="space-y-3">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-amber-300/90">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-zinc-300">
               <Wrench className="h-4 w-4" />
-              <span>Funcionalidades Clave Desarrolladas</span>
+              <span>
+                {isEn ? 'Key Features Developed' : 'Funcionalidades Clave Desarrolladas'}
+              </span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -248,7 +264,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                   className="rounded-xl bg-[#15151a] p-4 sm:p-5 flex flex-col justify-between gap-2"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs text-amber-300 font-semibold">
+                    <span className="font-mono text-xs text-zinc-300 font-semibold">
                       0{idx + 1}.
                     </span>
                     <span className="text-[10px] uppercase font-mono tracking-wider text-zinc-500">
@@ -266,11 +282,13 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="rounded-2xl bg-[#15151a] p-5 sm:p-6 space-y-3">
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-zinc-300">
-                <Layers className="h-4 w-4 text-amber-300" />
-                <span>Stack Tecnológico Utilizado</span>
+                <Layers className="h-4 w-4 text-zinc-200" />
+                <span>{isEn ? 'Tech Stack Used' : 'Stack Tecnológico Utilizado'}</span>
               </div>
               <p className="text-xs text-zinc-400">
-                Infraestructura moderna para garantizar máxima velocidad y seguridad:
+                {isEn
+                  ? 'Modern infrastructure built for maximum speed and security:'
+                  : 'Infraestructura moderna para garantizar máxima velocidad y seguridad:'}
               </p>
               <div className="flex flex-wrap gap-2 pt-1">
                 {project.techStack.map((tech) => (
@@ -287,10 +305,12 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
             <div className="rounded-2xl bg-[#15151a] p-5 sm:p-6 space-y-3">
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-zinc-300">
                 <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-                <span>Entregables Incluidos</span>
+                <span>{isEn ? 'Included Deliverables' : 'Entregables Incluidos'}</span>
               </div>
               <p className="text-xs text-zinc-400">
-                Alcance cerrado entregado listo para producción:
+                {isEn
+                  ? 'Closed scope delivered production-ready:'
+                  : 'Alcance cerrado entregado listo para producción:'}
               </p>
               <ul className="space-y-1.5 pt-1">
                 {project.deliverables.map((item) => (
@@ -304,16 +324,22 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
           </div>
 
           {/* Bottom Conversion Action */}
-          <div className="rounded-2xl bg-gradient-to-r from-amber-400/10 via-[#15151a] to-[#15151a] p-6 sm:p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+          <div className="rounded-2xl border border-white/[0.08] bg-gradient-to-r from-white/[0.06] via-[#15151a] to-[#15151a] p-6 sm:p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
             <div>
-              <p className="text-xs font-mono uppercase tracking-wider text-amber-300">
-                ¿Necesitas un proyecto similar para tu marca?
+              <p className="text-xs font-mono uppercase tracking-wider text-zinc-300">
+                {isEn
+                  ? 'Need a similar project for your brand?'
+                  : '¿Necesitas un proyecto similar para tu marca?'}
               </p>
               <h3 className="text-base sm:text-lg font-semibold text-white mt-1">
-                Construyamos una solución con este nivel de detalle e impacto.
+                {isEn
+                  ? "Let's build a solution with this level of craft and impact."
+                  : 'Construyamos una solución con este nivel de detalle e impacto.'}
               </h3>
               <p className="text-xs text-zinc-400 mt-1">
-                Desarrollo a medida con arquitectura moderna · Código 100% tuyo y alcance garantizado.
+                {isEn
+                  ? 'Custom engineering with modern architecture · 100% code ownership & guaranteed scope.'
+                  : 'Desarrollo a medida con arquitectura moderna · Código 100% tuyo y alcance garantizado.'}
               </p>
             </div>
 
@@ -323,9 +349,9 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                 onQuoteSimilar(project.quoteTypeId);
                 onClose();
               }}
-              className="inline-flex items-center gap-2 rounded-full bg-amber-400 px-6 py-3 text-xs sm:text-sm font-semibold text-zinc-950 hover:bg-amber-300 transition-colors whitespace-nowrap shrink-0 shadow-[0_8px_24px_rgba(245,158,11,0.25)]"
+              className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 backdrop-blur-md px-6 py-3 text-xs sm:text-sm font-semibold text-white hover:bg-white/20 hover:border-white/45 transition-all whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <span>Cotizar proyecto similar</span>
+              <span>{isEn ? 'Quote similar project' : 'Cotizar proyecto similar'}</span>
               <ArrowUpRight className="h-4 w-4" />
             </button>
           </div>

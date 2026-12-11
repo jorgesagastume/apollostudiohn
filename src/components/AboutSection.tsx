@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowRight, ChevronDown } from 'lucide-react';
+import { useLocale } from '../context/LocaleContext';
 
 interface AboutSectionProps {
   onQuoteClick: () => void;
@@ -8,39 +9,53 @@ interface AboutSectionProps {
 interface StoryStep {
   number: string;
   title: string;
+  titleEn: string;
   body: string;
+  bodyEn: string;
 }
 
 interface PrincipleItem {
   number: string;
   title: string;
+  titleEn: string;
   body: string;
+  bodyEn: string;
 }
 
 interface TeamMember {
   initials: string;
   name: string;
   role: string;
+  roleEn: string;
   specialty: string;
+  specialtyEn: string;
   bio: string;
+  bioEn: string;
   focusAreas: string[];
+  focusAreasEn: string[];
 }
 
 const ORIGIN_STORY: StoryStep[] = [
   {
     number: '01.',
     title: 'Cómo empezó',
+    titleEn: 'How it started',
     body: 'Nacimos para sustituir planes rígidos y confusos por piezas digitales claras y funcionales.',
+    bodyEn: 'We started to replace rigid, confusing plans with clear, functional digital products.',
   },
   {
     number: '02.',
     title: 'La forma de trabajar',
+    titleEn: 'How we work',
     body: 'Iteramos cada pantalla cuidando el móvil, el alcance real y estimaciones transparentes.',
+    bodyEn: 'We iterate every screen with mobile precision, real scope, and transparent estimates.',
   },
   {
     number: '03.',
     title: 'Qué busca hoy',
+    titleEn: 'Our mission today',
     body: 'Ser el aliado técnico y visual desde Tegucigalpa para marcas listas para escalar.',
+    bodyEn: 'To be the technical and visual partner from Tegucigalpa for brands ready to scale.',
   },
 ];
 
@@ -48,17 +63,23 @@ const WORK_PRINCIPLES: PrincipleItem[] = [
   {
     number: '01.',
     title: 'Alcance a medida',
+    titleEn: 'Tailored scope',
     body: 'Armamos cada proyecto paso a paso según tu operación real.',
+    bodyEn: 'We build every project step by step around your real operations.',
   },
   {
     number: '02.',
     title: 'Lectura móvil',
+    titleEn: 'Mobile clarity',
     body: 'Flujos limpios en celular sin ornamento innecesario.',
+    bodyEn: 'Clean mobile flows without unnecessary clutter.',
   },
   {
     number: '03.',
     title: 'Trato directo',
+    titleEn: 'Direct access',
     body: 'Comunicación clara y código hecho a conciencia.',
+    bodyEn: 'Clear communication and thoughtfully crafted code.',
   },
 ];
 
@@ -67,49 +88,79 @@ const TEAM_MEMBERS: TeamMember[] = [
     initials: 'AS',
     name: 'Arturo Suárez',
     role: 'Comunicación',
+    roleEn: 'Communications',
     specialty: 'Estrategia y Alcance',
+    specialtyEn: 'Strategy & Scope',
     bio: 'Acompaña el primer contacto y coordina cada etapa.',
+    bioEn: 'Guides the first call and coordinates every stage.',
     focusAreas: [
       'Alcance por etapas sin tecnicismos',
       'Presupuestos claros desde el día uno',
+    ],
+    focusAreasEn: [
+      'Phased scope with zero jargon',
+      'Clear budgets from day one',
     ],
   },
   {
     initials: 'JS',
     name: 'Jorge Sagastume',
     role: 'Ingeniería Creativa',
+    roleEn: 'Creative Engineering',
     specialty: 'Diseño Web · Seguridad',
+    specialtyEn: 'Web Design · Security',
     bio: 'Diseño a medida, frontend rápido y seguridad digital.',
+    bioEn: 'Custom design, fast frontend, and digital security.',
     focusAreas: [
       'Interfaces propias y lectura móvil',
       'Seguridad HTTPS y alto rendimiento',
+    ],
+    focusAreasEn: [
+      'Bespoke interfaces & mobile legibility',
+      'HTTPS security & high performance',
     ],
   },
   {
     initials: 'AA',
     name: 'Andrés Acosta',
     role: 'Apps Móviles',
+    roleEn: 'Mobile Apps',
     specialty: 'iOS y Android',
+    specialtyEn: 'iOS & Android',
     bio: 'Apps móviles ágiles pensadas para el uso diario.',
+    bioEn: 'Fast mobile apps engineered for daily use.',
     focusAreas: [
       'Flujos nativos rápidos y fluidos',
       'Notificaciones, catálogos y reservas',
+    ],
+    focusAreasEn: [
+      'Smooth, responsive native flows',
+      'Notifications, catalogs & bookings',
     ],
   },
   {
     initials: 'VM',
     name: 'Víctor Meza',
     role: 'Operaciones',
+    roleEn: 'Operations',
     specialty: 'Sistemas y QA',
+    specialtyEn: 'Systems & QA',
     bio: 'Sistemas internos, control de calidad y soporte.',
+    bioEn: 'Internal systems, quality assurance, and support.',
     focusAreas: [
       'Automatización y sistemas internos',
       'Pruebas reales y acompañamiento',
+    ],
+    focusAreasEn: [
+      'Automation and internal systems',
+      'Real-device QA and ongoing support',
     ],
   },
 ];
 
 export const AboutSection: React.FC<AboutSectionProps> = ({ onQuoteClick }) => {
+  const { language } = useLocale();
+  const isEn = language === 'en';
   const [expandedMember, setExpandedMember] = useState<string | null>(null);
 
   const toggleMember = (initials: string) => {
@@ -123,25 +174,27 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onQuoteClick }) => {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="max-w-2xl">
             <p className="text-xs uppercase tracking-[0.2em] text-zinc-400 font-semibold mb-3">
-              Quiénes somos
+              {isEn ? 'About us' : 'Quiénes somos'}
             </p>
             <h2
               className="text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-white leading-[1.08]"
               style={{ textWrap: 'balance' }}
             >
-              Estudio digital en Tegucigalpa
+              {isEn ? 'Digital studio in Tegucigalpa' : 'Estudio digital en Tegucigalpa'}
             </h2>
             <p className="mt-4 text-sm sm:text-base text-zinc-300 leading-relaxed">
-              Webs, apps y sistemas a la medida. Sin plantillas genéricas.
+              {isEn
+                ? 'Custom websites, apps, and systems. Never generic templates.'
+                : 'Webs, apps y sistemas a la medida. Sin plantillas genéricas.'}
             </p>
           </div>
 
           <button
             type="button"
             onClick={onQuoteClick}
-            className="inline-flex items-center gap-2 rounded-full bg-amber-400 px-5 py-2.5 text-xs sm:text-sm font-semibold text-zinc-950 hover:bg-amber-300 transition-colors whitespace-nowrap self-start md:self-end shrink-0"
+            className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 backdrop-blur-md px-5 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-white/20 hover:border-white/45 transition-colors whitespace-nowrap self-start md:self-end shrink-0 cursor-pointer"
           >
-            <span>Cotizar con el equipo</span>
+            <span>{isEn ? 'Quote with the team' : 'Cotizar con el equipo'}</span>
             <ArrowRight className="h-4 w-4" />
           </button>
         </div>
@@ -150,13 +203,13 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onQuoteClick }) => {
         <div>
           <div className="max-w-2xl mb-10">
             <p className="text-xs uppercase tracking-[0.2em] text-zinc-400 font-semibold mb-2">
-              Historia y origen
+              {isEn ? 'Story & origin' : 'Historia y origen'}
             </p>
             <h3
               className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-[-0.025em] text-white"
               style={{ textWrap: 'balance' }}
             >
-              Cómo nació nuestra forma de trabajar
+              {isEn ? 'How our way of working began' : 'Cómo nació nuestra forma de trabajar'}
             </h3>
           </div>
 
@@ -170,10 +223,10 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onQuoteClick }) => {
                   {item.number}
                 </span>
                 <h4 className="text-lg font-semibold tracking-tight text-white">
-                  {item.title}
+                  {isEn ? item.titleEn : item.title}
                 </h4>
                 <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
-                  {item.body}
+                  {isEn ? item.bodyEn : item.body}
                 </p>
               </article>
             ))}
@@ -184,10 +237,10 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onQuoteClick }) => {
         <div>
           <div className="max-w-2xl mb-10">
             <p className="text-xs uppercase tracking-[0.2em] text-zinc-400 font-semibold mb-2">
-              Principios de trabajo
+              {isEn ? 'Work principles' : 'Principios de trabajo'}
             </p>
             <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-[-0.025em] text-white">
-              Criterio claro en cada pantalla
+              {isEn ? 'Clear judgment on every screen' : 'Criterio claro en cada pantalla'}
             </h3>
           </div>
 
@@ -201,10 +254,10 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onQuoteClick }) => {
                   {principle.number}
                 </span>
                 <h4 className="text-base sm:text-lg font-bold tracking-tight text-white">
-                  {principle.title}
+                  {isEn ? principle.titleEn : principle.title}
                 </h4>
                 <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
-                  {principle.body}
+                  {isEn ? principle.bodyEn : principle.body}
                 </p>
               </div>
             ))}
@@ -216,19 +269,19 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onQuoteClick }) => {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
               <p className="text-xs uppercase tracking-[0.2em] text-zinc-400 font-semibold mb-2">
-                El equipo
+                {isEn ? 'The team' : 'El equipo'}
               </p>
               <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-[-0.025em] text-white">
-                Las personas detrás de cada proyecto
+                {isEn ? 'The people behind every project' : 'Las personas detrás de cada proyecto'}
               </h3>
             </div>
 
             <button
               type="button"
               onClick={onQuoteClick}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-300 hover:text-amber-200 underline underline-offset-4 self-start sm:self-end whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-200 hover:text-white underline underline-offset-4 self-start sm:self-end whitespace-nowrap cursor-pointer"
             >
-              <span>Cotizar con el equipo</span>
+              <span>{isEn ? 'Quote with the team' : 'Cotizar con el equipo'}</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </button>
           </div>
@@ -253,20 +306,20 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onQuoteClick }) => {
                         {member.name}
                       </h4>
                       <p className="text-xs font-medium text-amber-300/95 mt-0.5">
-                        {member.role}
+                        {isEn ? member.roleEn : member.role}
                       </p>
                       <p className="text-[11px] text-zinc-400 mt-1.5">
-                        {member.specialty}
+                        {isEn ? member.specialtyEn : member.specialty}
                       </p>
                     </div>
 
                     <p className="text-xs sm:text-[13px] text-zinc-300 leading-relaxed">
-                      {member.bio}
+                      {isEn ? member.bioEn : member.bio}
                     </p>
 
                     {isOpen && (
                       <ul className="pt-2 space-y-1.5 text-xs text-zinc-300">
-                        {member.focusAreas.map((focus) => (
+                        {(isEn ? member.focusAreasEn : member.focusAreas).map((focus) => (
                           <li key={focus} className="flex items-start gap-2">
                             <span className="text-amber-300 shrink-0 font-bold">•</span>
                             <span>{focus}</span>
@@ -280,12 +333,20 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onQuoteClick }) => {
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => toggleMember(member.initials)}
-                    className="inline-flex items-center justify-between gap-2 text-xs font-medium text-zinc-200 hover:text-amber-300 transition-colors pt-1"
+                    className="inline-flex items-center justify-between gap-2 text-xs font-medium text-zinc-200 hover:text-white transition-colors pt-1"
                   >
-                    <span>{isOpen ? 'Ocultar detalle' : 'Ver más'}</span>
+                    <span>
+                      {isOpen
+                        ? isEn
+                          ? 'Hide details'
+                          : 'Ocultar detalle'
+                        : isEn
+                          ? 'View more'
+                          : 'Ver más'}
+                    </span>
                     <ChevronDown
                       className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                        isOpen ? 'rotate-180 text-amber-300' : ''
+                        isOpen ? 'rotate-180 text-white' : ''
                       }`}
                     />
                   </button>

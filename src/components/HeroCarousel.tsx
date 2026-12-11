@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { useLocale } from '../context/LocaleContext';
 import { HERO_CAROUSEL_PROJECTS } from '../data/portfolioData';
 import { PortfolioSlideArt } from './PortfolioSlideArt';
 import apolloDarkStudioImg from '../assets/images/apollo_dark_studio_1796922255149.jpg';
@@ -43,6 +44,8 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
   onOpenPortfolio,
   onQuoteClick,
 }) => {
+  const { language } = useLocale();
+  const isEn = language === 'en';
   const total = HERO_CAROUSEL_PROJECTS.length; // 6 cards
   const stepDeg = 360 / total; // 60deg
 
@@ -421,12 +424,12 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
               />
             );
           })}
-          {/* Gentle top readability tint + seamless bottom fade into solid #080809 */}
+          {/* 100% transparent top edge + seamless bottom fade into solid #080809 */}
           <div
             className="absolute inset-x-0 top-0 -bottom-2 z-[2]"
             style={{
               background:
-                'linear-gradient(180deg, rgba(8,8,9,0.24) 0%, rgba(8,8,9,0.06) 20%, rgba(8,8,9,0.06) 52%, rgba(8,8,9,0.62) 82%, #080809 95%, #080809 100%)',
+                'linear-gradient(180deg, rgba(8,8,9,0) 0%, rgba(8,8,9,0) 58%, rgba(8,8,9,0.62) 84%, #080809 96%, #080809 100%)',
             }}
           />
         </div>
@@ -546,54 +549,49 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
           </div>
           </div>
 
-          {/* Desktop & Laptop (>= 768px): Floating Anterior / Siguiente Controls Directly Over the Carousel */}
-          <div className="pointer-events-none hidden md:flex absolute inset-0 z-30 items-center justify-center">
-            <div
-              className="flex w-full items-center justify-between px-4"
-              style={{ maxWidth: `${cardWidth + 180}px` }}
+          {/* Desktop & Laptop (>= 768px): Paired Floating Anterior / Siguiente Controls Over the Carousel */}
+          <div className="pointer-events-none hidden md:flex absolute inset-x-0 bottom-6 z-30 items-center justify-center gap-3 px-6">
+            <button
+              type="button"
+              onClick={() => rotateBySteps(-1)}
+              aria-label={isEn ? 'Previous project' : 'Proyecto anterior'}
+              className="pointer-events-auto inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/25 bg-[#080809]/75 backdrop-blur-md px-5 py-2.5 text-sm font-medium text-white shadow-[0_14px_36px_rgba(0,0,0,0.75)] hover:bg-[#080809]/95 hover:border-white/45 active:scale-[0.98] transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <button
-                type="button"
-                onClick={() => rotateBySteps(-1)}
-                aria-label="Proyecto anterior"
-                className="pointer-events-auto inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/25 bg-[#080809]/75 backdrop-blur-md px-5 py-2.5 text-sm font-medium text-white shadow-[0_14px_36px_rgba(0,0,0,0.75)] hover:bg-[#080809]/95 hover:border-white/45 active:scale-[0.98] transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <ArrowLeft className="h-4 w-4 shrink-0" />
-                <span>Anterior</span>
-              </button>
+              <ArrowLeft className="h-4 w-4 shrink-0" />
+              <span>{isEn ? 'Previous' : 'Anterior'}</span>
+            </button>
 
-              <button
-                type="button"
-                onClick={() => rotateBySteps(1)}
-                aria-label="Proyecto siguiente"
-                className="pointer-events-auto inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/25 bg-[#080809]/75 backdrop-blur-md px-5 py-2.5 text-sm font-medium text-white shadow-[0_14px_36px_rgba(0,0,0,0.75)] hover:bg-[#080809]/95 hover:border-white/45 active:scale-[0.98] transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <span>Siguiente</span>
-                <ArrowRight className="h-4 w-4 shrink-0" />
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => rotateBySteps(1)}
+              aria-label={isEn ? 'Next project' : 'Proyecto siguiente'}
+              className="pointer-events-auto inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/25 bg-[#080809]/75 backdrop-blur-md px-5 py-2.5 text-sm font-medium text-white shadow-[0_14px_36px_rgba(0,0,0,0.75)] hover:bg-[#080809]/95 hover:border-white/45 active:scale-[0.98] transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <span>{isEn ? 'Next' : 'Siguiente'}</span>
+              <ArrowRight className="h-4 w-4 shrink-0" />
+            </button>
           </div>
         </div>
 
-        {/* Mobile (< 768px): Minimalist Translucent Anterior / Siguiente Controls */}
+        {/* Mobile (< 768px): Translucent Pill Anterior / Siguiente Controls */}
         <div className="relative z-10 mt-2 flex md:hidden items-center justify-center gap-3 px-6">
           <button
             type="button"
             onClick={() => rotateBySteps(-1)}
-            aria-label="Proyecto anterior"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-white/15 bg-white/10 backdrop-blur-md px-5 py-2.5 text-xs sm:text-sm font-medium text-zinc-100 hover:bg-white/20 transition-colors whitespace-nowrap shrink-0"
+            aria-label={isEn ? 'Previous project' : 'Proyecto anterior'}
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/25 bg-[#080809]/75 backdrop-blur-md px-5 py-2.5 text-xs sm:text-sm font-medium text-white shadow-[0_14px_36px_rgba(0,0,0,0.75)] hover:bg-[#080809]/95 hover:border-white/45 transition-all whitespace-nowrap shrink-0"
           >
             <ArrowLeft className="h-4 w-4 shrink-0" />
-            <span>Anterior</span>
+            <span>{isEn ? 'Previous' : 'Anterior'}</span>
           </button>
 
           <button
             type="button"
             onClick={() => rotateBySteps(1)}
-            aria-label="Proyecto siguiente"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-white/15 bg-white/10 backdrop-blur-md px-5 py-2.5 text-xs sm:text-sm font-medium text-zinc-100 hover:bg-white/20 transition-colors whitespace-nowrap shrink-0"
+            aria-label={isEn ? 'Next project' : 'Proyecto siguiente'}
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/25 bg-[#080809]/75 backdrop-blur-md px-5 py-2.5 text-xs sm:text-sm font-medium text-white shadow-[0_14px_36px_rgba(0,0,0,0.75)] hover:bg-[#080809]/95 hover:border-white/45 transition-all whitespace-nowrap shrink-0"
           >
-            <span>Siguiente</span>
+            <span>{isEn ? 'Next' : 'Siguiente'}</span>
             <ArrowRight className="h-4 w-4 shrink-0" />
           </button>
         </div>
@@ -605,15 +603,26 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
           className="mx-auto max-w-3xl text-3xl sm:text-5xl lg:text-[56px] font-extrabold tracking-[-0.03em] text-white leading-[1.06]"
           style={{ textWrap: 'balance' }}
         >
-          Deja de perder ventas por ser invisible
+          {isEn
+            ? 'Stop losing sales by being invisible'
+            : 'Deja de perder ventas por ser invisible'}
         </h1>
 
         {/* 3 Minimalist Metric Boxes */}
         <div className="mx-auto mt-7 sm:mt-8 grid max-w-2xl grid-cols-3 gap-2.5 sm:gap-4">
           {[
-            { value: '1 sem+', label: 'Entrega' },
-            { value: '100%', label: 'Código tuyo' },
-            { value: '4.7/5', label: 'Valoración promedio' },
+            {
+              value: isEn ? '1 wk+' : '1 sem+',
+              label: isEn ? 'Delivery' : 'Entrega',
+            },
+            {
+              value: '100%',
+              label: isEn ? 'Code is yours' : 'Código tuyo',
+            },
+            {
+              value: '4.7/5',
+              label: isEn ? 'Average rating' : 'Valoración promedio',
+            },
           ].map((stat) => (
             <div
               key={stat.label}
@@ -633,17 +642,19 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
           className="mx-auto mt-5 max-w-md text-sm sm:text-base text-zinc-300 leading-relaxed"
           style={{ textWrap: 'balance' }}
         >
-          Webs, apps y sistemas a medida.
+          {isEn
+            ? 'Custom websites, apps, and systems.'
+            : 'Webs, apps y sistemas a medida.'}
         </p>
 
-        {/* Primary Large CTA + Secondary Portfolio Link Underneath */}
+        {/* Primary Large Translucent CTA + Secondary Portfolio Link Underneath */}
         <div className="mt-6 flex flex-col items-center justify-center gap-4">
           <button
             type="button"
             onClick={onQuoteClick}
-            className="inline-flex items-center justify-center rounded-full bg-amber-400 px-9 sm:px-11 py-3.5 sm:py-4 text-sm sm:text-base font-semibold text-zinc-950 hover:bg-amber-300 transition-colors whitespace-nowrap shadow-[0_12px_36px_rgba(245,158,11,0.28)]"
+            className="inline-flex items-center justify-center rounded-full border border-white/25 bg-white/10 backdrop-blur-md px-9 sm:px-11 py-3.5 sm:py-4 text-sm sm:text-base font-semibold text-white hover:bg-white/20 hover:border-white/45 active:scale-[0.98] transition-all duration-200 whitespace-nowrap shadow-[0_14px_36px_rgba(0,0,0,0.55)] cursor-pointer"
           >
-            Cotizar proyecto
+            {isEn ? 'Quote project' : 'Cotizar proyecto'}
           </button>
 
           <a
@@ -652,9 +663,9 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
               e.preventDefault();
               onOpenPortfolio();
             }}
-            className="group inline-flex items-center gap-1.5 text-sm font-medium text-zinc-200 hover:text-amber-300 transition-colors whitespace-nowrap"
+            className="group inline-flex items-center gap-1.5 text-sm font-medium text-zinc-200 hover:text-white transition-colors whitespace-nowrap"
           >
-            <span>Ver portfolio</span>
+            <span>{isEn ? 'View portfolio' : 'Ver portfolio'}</span>
             <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
           </a>
         </div>
@@ -678,10 +689,12 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
                 className="text-2xl sm:text-3xl lg:text-[36px] xl:text-[40px] font-extrabold uppercase tracking-[-0.02em] text-white leading-[1.06]"
                 style={{ textWrap: 'balance' }}
               >
-                Haz crecer tu negocio
+                {isEn ? 'Grow your business' : 'Haz crecer tu negocio'}
               </h2>
               <p className="mt-3 text-sm text-zinc-400 leading-relaxed max-w-sm">
-                Vitrinas digitales diseñadas para convertir visitas en ventas.
+                {isEn
+                  ? 'Digital storefronts designed to turn visits into sales.'
+                  : 'Vitrinas digitales diseñadas para convertir visitas en ventas.'}
               </p>
               <div className="mt-5">
                 <button
@@ -689,7 +702,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
                   onClick={onQuoteClick}
                   className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-zinc-200 hover:text-white transition-colors cursor-pointer"
                 >
-                  <span>Cotizar ahora</span>
+                  <span>{isEn ? 'Quote now' : 'Cotizar ahora'}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </button>
               </div>
@@ -703,10 +716,12 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
                 className="text-2xl sm:text-3xl lg:text-[36px] xl:text-[40px] font-extrabold uppercase tracking-[-0.02em] text-white leading-[1.06]"
                 style={{ textWrap: 'balance' }}
               >
-                Lleva tu marca más lejos
+                {isEn ? 'Take your brand further' : 'Lleva tu marca más lejos'}
               </h2>
               <p className="mt-3 text-sm text-zinc-400 leading-relaxed max-w-sm">
-                Diseño e ingeniería a medida para cerrar más clientes.
+                {isEn
+                  ? 'Custom design and engineering to close more clients.'
+                  : 'Diseño e ingeniería a medida para cerrar más clientes.'}
               </p>
               <div className="mt-5">
                 <button
@@ -714,7 +729,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
                   onClick={onQuoteClick}
                   className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-zinc-200 hover:text-white transition-colors cursor-pointer"
                 >
-                  <span>Cotizar ahora</span>
+                  <span>{isEn ? 'Quote now' : 'Cotizar ahora'}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </button>
               </div>
