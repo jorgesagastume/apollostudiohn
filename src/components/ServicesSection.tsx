@@ -1,0 +1,203 @@
+import React, { useState } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { PROCESS_STAGES, SERVICES } from '../data/portfolioData';
+
+interface ServicesSectionProps {
+  onSelectQuoteType: (quoteTypeId?: string) => void;
+}
+
+export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectQuoteType }) => {
+  const [activeStageId, setActiveStageId] = useState<string>('04');
+  const activeStage =
+    PROCESS_STAGES.find((stage) => stage.id === activeStageId) ?? PROCESS_STAGES[3];
+
+  return (
+    <section id="servicios" className="bg-[#080809] text-zinc-100 py-20 sm:py-24">
+      <div className="mx-auto max-w-6xl px-6 space-y-20 sm:space-y-24">
+        {/* Qué hacemos — 4 Service Cards */}
+        <div>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div>
+              <p className="text-xs uppercase tracking-[0.2em] text-zinc-400 font-semibold mb-2.5">
+                Qué hacemos
+              </p>
+              <h2
+                className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white max-w-2xl leading-[1.08]"
+                style={{ textWrap: 'balance' }}
+              >
+                Diseño y desarrollo orientado a resultados
+              </h2>
+            </div>
+            <p className="max-w-md text-sm sm:text-base text-zinc-300 leading-relaxed">
+              Sitios web, apps móviles y sistemas listos para operar.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {SERVICES.map((service) => (
+              <article
+                key={service.number}
+                className="rounded-2xl bg-[#101013] border border-white/10 p-6 sm:p-8 flex flex-col justify-between gap-7"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-4 text-xs">
+                    <span className="font-mono tabular-nums font-semibold text-zinc-300">
+                      {service.number} {service.tag}
+                    </span>
+                    <span className="font-mono tabular-nums text-zinc-400 shrink-0">
+                      {service.duration}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-4 text-xl sm:text-2xl font-bold tracking-tight text-white">
+                    {service.title}
+                  </h3>
+                  <p className="mt-2.5 text-sm text-zinc-300 leading-relaxed">
+                    {service.description}
+                  </p>
+
+                  <ul className="mt-6 space-y-2.5">
+                    {service.highlights.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-2.5 text-xs sm:text-[13px] text-zinc-300 leading-relaxed"
+                      >
+                        <span className="text-zinc-500 shrink-0" aria-hidden="true">
+                          —
+                        </span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="pt-2">
+                  <button
+                    type="button"
+                    onClick={() => onSelectQuoteType(service.quoteTypeId)}
+                    className="inline-flex items-center gap-2 rounded-lg bg-white/10 hover:bg-white/15 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white transition-colors"
+                  >
+                    <span>{service.ctaLabel}</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        {/* Proceso — Cómo trabajamos en cuatro etapas */}
+        <div id="proceso">
+          <div className="max-w-2xl mb-10">
+            <p className="text-xs uppercase tracking-[0.2em] text-zinc-400 font-semibold mb-2.5">
+              Proceso
+            </p>
+            <h2
+              className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-[1.08]"
+              style={{ textWrap: 'balance' }}
+            >
+              Cómo trabajamos en cuatro etapas
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+            {/* Stage Selector List */}
+            <div className="lg:col-span-5 grid grid-cols-2 lg:grid-cols-1 gap-3">
+              {PROCESS_STAGES.map((stage) => {
+                const isActive = stage.id === activeStage.id;
+                return (
+                  <button
+                    key={stage.id}
+                    type="button"
+                    onClick={() => setActiveStageId(stage.id)}
+                    className={`rounded-xl px-5 py-4 text-left transition-colors flex items-center justify-between gap-3 ${
+                      isActive
+                        ? 'bg-[#16161b] ring-1 ring-white/25 text-white'
+                        : 'bg-[#101013] text-zinc-400 hover:text-zinc-200 hover:bg-[#131317]'
+                    }`}
+                  >
+                    <span className="text-sm sm:text-base font-bold tracking-tight">
+                      <span className="font-mono mr-2 text-zinc-400">{stage.number}</span>
+                      {stage.label}
+                    </span>
+                    <ArrowRight
+                      className={`h-4 w-4 shrink-0 transition-opacity ${
+                        isActive ? 'opacity-100 text-white' : 'opacity-0'
+                      }`}
+                    />
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Active Stage Detail Card */}
+            <div className="lg:col-span-7 rounded-2xl bg-[#101013] border border-white/10 p-6 sm:p-9 flex flex-col justify-between gap-6">
+              <div>
+                <p className="font-mono text-xs uppercase tracking-[0.16em] text-zinc-400">
+                  Etapa {activeStage.id} · {activeStage.duration}
+                </p>
+                <h3 className="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-white">
+                  {activeStage.title}
+                </h3>
+                <p className="mt-3 text-sm sm:text-base text-zinc-300 leading-relaxed max-w-xl">
+                  {activeStage.description}
+                </p>
+              </div>
+
+              <div>
+                <p className="text-xs uppercase tracking-[0.18em] text-zinc-400 font-semibold mb-3">
+                  Entregables
+                </p>
+                <ul className="space-y-2.5">
+                  {activeStage.deliverables.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-2.5 text-sm text-zinc-200"
+                    >
+                      <span className="text-zinc-500 shrink-0" aria-hidden="true">
+                        —
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Disponible para nuevos proyectos — Dual Quote CTA Banner */}
+        <div className="rounded-2xl bg-[#101013] border border-white/10 p-7 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+          <div>
+            <p className="text-xs uppercase tracking-[0.18em] text-zinc-400 font-semibold">
+              Disponible para nuevos proyectos
+            </p>
+            <h3 className="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+              ¿Listo para tu proyecto a medida?
+            </h3>
+            <p className="mt-2 text-sm sm:text-base text-zinc-300">
+              Arma tu alcance libremente sin paquetes ni mensualidades.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={() => onSelectQuoteType('amedida')}
+              className="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-xs sm:text-sm font-semibold text-zinc-950 hover:bg-zinc-200 transition-colors whitespace-nowrap"
+            >
+              Cotizar a medida
+            </button>
+            <button
+              type="button"
+              onClick={() => onSelectQuoteType('corporativo')}
+              className="inline-flex items-center justify-center rounded-full border border-white/20 bg-transparent px-6 py-3 text-xs sm:text-sm font-semibold text-white hover:bg-white/10 transition-colors whitespace-nowrap"
+            >
+              Cotizar ampliación
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};

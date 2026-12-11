@@ -1,0 +1,8 @@
+{
+  "name": "Apollo Studio",
+  "description": "Estudio de diseño y desarrollo web a medida. Creamos sitios web de alto impacto visual y conversión para marcas ambiciosas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
