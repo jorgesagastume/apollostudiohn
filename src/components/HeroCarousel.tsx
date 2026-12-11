@@ -322,44 +322,53 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
   const isLargeDesktop = viewportWidth >= 1400;
   const isMediumDesktop = viewportWidth >= 1200 && viewportWidth < 1400;
   const isDesktop = viewportWidth >= 1024;
-  const isTablet = viewportWidth >= 640 && viewportWidth < 1024;
+  const isLaptopOrTabletWide = viewportWidth >= 768 && viewportWidth < 1024;
+  const isSmallTablet = viewportWidth >= 640 && viewportWidth < 768;
 
   const cardWidth = isLargeDesktop
-    ? 704
+    ? 740
     : isMediumDesktop
-      ? 608
+      ? 640
       : isDesktop
-        ? 528
-        : isTablet
-          ? 288
-          : 224;
+        ? 540
+        : isLaptopOrTabletWide
+          ? 440
+          : isSmallTablet
+            ? 304
+            : 224;
   const cardHeight = isLargeDesktop
-    ? 396
+    ? 416
     : isMediumDesktop
-      ? 342
+      ? 360
       : isDesktop
-        ? 297
-        : isTablet
-          ? 162
-          : 126;
+        ? 304
+        : isLaptopOrTabletWide
+          ? 248
+          : isSmallTablet
+            ? 171
+            : 126;
   const ringRadius = isLargeDesktop
-    ? 760
+    ? 795
     : isMediumDesktop
-      ? 655
+      ? 690
       : isDesktop
-        ? 570
-        : isTablet
-          ? 320
-          : 225;
+        ? 580
+        : isLaptopOrTabletWide
+          ? 475
+          : isSmallTablet
+            ? 330
+            : 225;
   const stagePerspective = isLargeDesktop
-    ? '1450px'
+    ? '1500px'
     : isMediumDesktop
-      ? '1320px'
+      ? '1360px'
       : isDesktop
         ? '1180px'
-        : isTablet
-          ? '780px'
-          : '620px';
+        : isLaptopOrTabletWide
+          ? '980px'
+          : isSmallTablet
+            ? '780px'
+            : '620px';
 
   return (
     <section
@@ -368,7 +377,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
       className="relative overflow-hidden bg-[#080809] pb-16 sm:pb-20"
     >
       {/* Top Video Background Container */}
-      <div className="relative w-full overflow-hidden pt-24 sm:pt-28 lg:pt-24 pb-10 sm:pb-12 lg:pb-8">
+      <div className="relative w-full overflow-hidden pt-24 sm:pt-28 md:pt-24 pb-10 sm:pb-12 md:pb-8">
         {/* Seamless 4-Video Crossfading Background Loop */}
         <div
           aria-hidden="true"
@@ -440,7 +449,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
             onPointerUp={handlePointerUp}
             onPointerCancel={handlePointerUp}
             onWheel={handleWheel}
-            className={`relative z-10 isolate flex h-[280px] sm:h-[340px] md:h-[360px] lg:h-[380px] xl:h-[430px] min-[1400px]:h-[480px] w-full items-center justify-center select-none touch-pan-y ${
+            className={`relative z-10 isolate flex h-[280px] sm:h-[310px] md:h-[330px] lg:h-[390px] xl:h-[445px] min-[1400px]:h-[495px] w-full items-center justify-center select-none touch-pan-y ${
               isDragging ? 'cursor-grabbing' : 'cursor-grab'
             }`}
             style={{
@@ -489,7 +498,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
                     <PortfolioSlideArt
                       project={project}
                       isActive={isFront}
-                      compact={!isDesktop}
+                      compact={viewportWidth < 768}
                     />
                     {/* Subtle 3D depth shading as card curves away from center */}
                     <div
@@ -512,7 +521,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
                       <PortfolioSlideArt
                         project={project}
                         isActive={false}
-                        compact={!isDesktop}
+                        compact={viewportWidth < 768}
                       />
                     </div>
 
@@ -532,32 +541,37 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
           </div>
           </div>
 
-          {/* Desktop: Floating Anterior / Siguiente Controls Over Carousel */}
-          <div className="pointer-events-none hidden lg:flex absolute inset-0 z-20 items-center justify-between px-6 xl:px-10">
-            <button
-              type="button"
-              onClick={() => rotateBySteps(-1)}
-              aria-label="Proyecto anterior"
-              className="pointer-events-auto inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/20 bg-[#080809]/70 backdrop-blur-md px-5 py-2.5 text-sm font-medium text-white shadow-[0_12px_32px_rgba(0,0,0,0.65)] hover:bg-[#080809]/90 hover:border-white/40 active:scale-[0.98] transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer"
+          {/* Desktop & Laptop (>= 768px): Floating Anterior / Siguiente Controls Directly Over the Carousel */}
+          <div className="pointer-events-none hidden md:flex absolute inset-0 z-30 items-center justify-center">
+            <div
+              className="flex w-full items-center justify-between px-4"
+              style={{ maxWidth: `${cardWidth + 180}px` }}
             >
-              <ArrowLeft className="h-4 w-4 shrink-0" />
-              <span>Anterior</span>
-            </button>
+              <button
+                type="button"
+                onClick={() => rotateBySteps(-1)}
+                aria-label="Proyecto anterior"
+                className="pointer-events-auto inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/25 bg-[#080809]/75 backdrop-blur-md px-5 py-2.5 text-sm font-medium text-white shadow-[0_14px_36px_rgba(0,0,0,0.75)] hover:bg-[#080809]/95 hover:border-white/45 active:scale-[0.98] transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <ArrowLeft className="h-4 w-4 shrink-0" />
+                <span>Anterior</span>
+              </button>
 
-            <button
-              type="button"
-              onClick={() => rotateBySteps(1)}
-              aria-label="Proyecto siguiente"
-              className="pointer-events-auto inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/20 bg-[#080809]/70 backdrop-blur-md px-5 py-2.5 text-sm font-medium text-white shadow-[0_12px_32px_rgba(0,0,0,0.65)] hover:bg-[#080809]/90 hover:border-white/40 active:scale-[0.98] transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <span>Siguiente</span>
-              <ArrowRight className="h-4 w-4 shrink-0" />
-            </button>
+              <button
+                type="button"
+                onClick={() => rotateBySteps(1)}
+                aria-label="Proyecto siguiente"
+                className="pointer-events-auto inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/25 bg-[#080809]/75 backdrop-blur-md px-5 py-2.5 text-sm font-medium text-white shadow-[0_14px_36px_rgba(0,0,0,0.75)] hover:bg-[#080809]/95 hover:border-white/45 active:scale-[0.98] transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <span>Siguiente</span>
+                <ArrowRight className="h-4 w-4 shrink-0" />
+              </button>
+            </div>
           </div>
         </div>
 
-        {/* Mobile & Tablet: Minimalist Translucent Anterior / Siguiente Controls */}
-        <div className="relative z-10 mt-2 flex lg:hidden items-center justify-center gap-3 px-6">
+        {/* Mobile (< 768px): Minimalist Translucent Anterior / Siguiente Controls */}
+        <div className="relative z-10 mt-2 flex md:hidden items-center justify-center gap-3 px-6">
           <button
             type="button"
             onClick={() => rotateBySteps(-1)}
@@ -628,7 +642,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
           </button>
 
           <a
-            href="#portfolio"
+            href={`${import.meta.env.BASE_URL}portfolio`}
             onClick={(e) => {
               e.preventDefault();
               onOpenPortfolio();

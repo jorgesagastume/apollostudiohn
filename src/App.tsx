@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Check, ChevronDown, Send } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
@@ -14,18 +14,62 @@ import { ProjectModal } from './components/ProjectModal';
 import { QuoteSection } from './components/QuoteSection';
 import { ServicesSection } from './components/ServicesSection';
 
-const MENU_LINKS = [
-  { label: 'Inicio', href: '#inicio', emphasize: true },
-  { label: 'Portfolio', href: '#portfolio', emphasize: false },
-  { label: 'Servicios', href: '#servicios', emphasize: false },
-  { label: 'Preguntas', href: '#faq', emphasize: false },
-  { label: 'Quiénes somos', href: '#quienes-somos', emphasize: false },
+type AppRouteKey =
+  | 'inicio'
+  | 'portfolio'
+  | 'servicios'
+  | 'preguntas'
+  | 'quienes-somos'
+  | 'cotizar';
+
+const BASE_PATH = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
+const ROUTE_TO_SECTION: Record<Exclude<AppRouteKey, 'portfolio'>, string | null> = {
+  inicio: null,
+  servicios: 'servicios',
+  preguntas: 'faq',
+  'quienes-somos': 'quienes-somos',
+  cotizar: 'cotizar',
+};
+
+function getRouteHref(route: AppRouteKey): string {
+  return route === 'inicio' ? BASE_PATH : `${BASE_PATH}${route}`;
+}
+
+function parseRouteFromLocation(): AppRouteKey {
+  if (typeof window === 'undefined') return 'inicio';
+  const rawPath = window.location.pathname;
+  const relative = rawPath.startsWith(BASE_PATH)
+    ? rawPath.slice(BASE_PATH.length)
+    : rawPath.replace(/^\/+/, '');
+  const normalized = relative.replace(/^\/+|\/+$/g, '').toLowerCase();
+
+  if (normalized === 'portfolio') return 'portfolio';
+  if (normalized === 'servicios') return 'servicios';
+  if (normalized === 'preguntas' || normalized === 'faq') return 'preguntas';
+  if (normalized === 'quienes-somos') return 'quienes-somos';
+  if (normalized === 'cotizar') return 'cotizar';
+  return 'inicio';
+}
+
+const MENU_LINKS: { key: Exclude<AppRouteKey, 'cotizar'>; label: string; emphasize: boolean }[] = [
+  { key: 'inicio', label: 'Inicio', emphasize: true },
+  { key: 'portfolio', label: 'Portfolio', emphasize: false },
+  { key: 'servicios', label: 'Servicios', emphasize: false },
+  { key: 'preguntas', label: 'Preguntas', emphasize: false },
+  { key: 'quienes-somos', label: 'Quiénes somos', emphasize: false },
 ];
 
 export default function App() {
-  const [activePage, setActivePage] = useState<'home' | 'portfolio'>(() =>
-    typeof window !== 'undefined' && window.location.hash === '#portfolio' ? 'portfolio' : 'home'
+  const initialRoute = parseRouteFromLocation();
+  const [activeRoute, setActiveRoute] = useState<AppRouteKey>(initialRoute);
+  const [activePage, setActivePage] = useState<'home' | 'portfolio'>(
+    initialRoute === 'portfolio' ? 'portfolio' : 'home'
   );
+  const activePageRef = useRef(activePage);
+  activePageRef.current = activePage;
   const [selectedProject, setSelectedProject] = useState<PortfolioProject | null>(null);
   const [preselectedQuoteType, setPreselectedQuoteType] = useState<string | null>(null);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
@@ -35,16 +79,53 @@ export default function App() {
   const [customError, setCustomError] = useState('');
   const [customSubmitted, setCustomSubmitted] = useState(false);
 
+  const scrollToSectionByRoute = (route: Exclude<AppRouteKey, 'portfolio'>, instant = false) => {
+    const sectionId = ROUTE_TO_SECTION[route];
+    const behavior: ScrollBehavior = instant ? 'auto' : 'smooth';
+    if (!sectionId) {
+      window.scrollTo({ top: 0, behavior });
+      return;
+    }
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior, block: 'start' });
+    }
+  };
+
   useEffect(() => {
-    const syncFromHash = () => {
-      if (window.location.hash === '#portfolio') {
+    if (initialRoute !== 'portfolio' && initialRoute !== 'inicio') {
+      window.setTimeout(() => scrollToSectionByRoute(initialRoute, true), 60);
+    }
+
+    const syncFromPopState = () => {
+      const nextRoute = parseRouteFromLocation();
+      setActiveRoute(nextRoute);
+      if (nextRoute === 'portfolio') {
         setActivePage('portfolio');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
+        const wasPortfolio = activePageRef.current === 'portfolio';
         setActivePage('home');
+        window.setTimeout(
+          () => scrollToSectionByRoute(nextRoute),
+          wasPortfolio ? 50 : 0
+        );
       }
     };
-    window.addEventListener('hashchange', syncFromHash);
-    return () => window.removeEventListener('hashchange', syncFromHash);
+
+    window.addEventListener('popstate', syncFromPopState);
+    return () => window.removeEventListener('popstate', syncFromPopState);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth >= 768) {
+        setMenuOpen(false);
+      }
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
   }, []);
 
   useEffect(() => {
@@ -65,37 +146,29 @@ export default function App() {
 
   const openPortfolioPage = () => {
     setMenuOpen(false);
+    setActiveRoute('portfolio');
     setActivePage('portfolio');
-    if (window.location.hash !== '#portfolio') {
-      window.history.pushState(null, '', '#portfolio');
+    const targetPath = getRouteHref('portfolio');
+    if (window.location.pathname !== targetPath) {
+      window.history.pushState(null, '', targetPath);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const navigateHomeToSection = (sectionId?: string) => {
+  const navigateHomeToRoute = (route: Exclude<AppRouteKey, 'portfolio'> = 'inicio') => {
     setMenuOpen(false);
     const wasPortfolio = activePage === 'portfolio';
+    setActiveRoute(route);
     setActivePage('home');
-    const targetHash = sectionId ? `#${sectionId}` : '#inicio';
-    if (window.location.hash !== targetHash) {
-      window.history.pushState(null, '', targetHash);
+    const targetPath = getRouteHref(route);
+    if (window.location.pathname !== targetPath) {
+      window.history.pushState(null, '', targetPath);
     }
 
-    const scrollTarget = () => {
-      if (!sectionId || sectionId === 'inicio') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        return;
-      }
-      const el = document.getElementById(sectionId);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
-      }
-    };
-
     if (wasPortfolio) {
-      window.setTimeout(scrollTarget, 50);
+      window.setTimeout(() => scrollToSectionByRoute(route), 50);
     } else {
-      scrollTarget();
+      scrollToSectionByRoute(route);
     }
   };
 
@@ -103,20 +176,20 @@ export default function App() {
     if (quoteTypeId) {
       setPreselectedQuoteType(quoteTypeId);
     }
-    navigateHomeToSection('cotizar');
+    navigateHomeToRoute('cotizar');
   };
 
   return (
     <div id="inicio" className="min-h-screen bg-[#080809] text-zinc-100">
-      {/* Top Navigation Bar — Transparent, No Dividing Line */}
-      <header className="fixed inset-x-0 top-0 z-50 bg-transparent">
+      {/* Top Navigation Bar — Desktop Links + CTA, Mobile Hamburger */}
+      <header className="fixed inset-x-0 top-0 z-50 bg-[#080809]/65 backdrop-blur-md">
         <div className="relative mx-auto flex h-20 max-w-[1440px] items-center justify-between gap-8 px-6">
-          {/* Logo Mark + Apollo Studio */}
+          {/* Zone 1: Logo Mark + Apollo Studio */}
           <a
-            href="#inicio"
+            href={getRouteHref('inicio')}
             onClick={(e) => {
               e.preventDefault();
-              navigateHomeToSection('inicio');
+              navigateHomeToRoute('inicio');
             }}
             className="flex items-center gap-3 whitespace-nowrap shrink-0 group"
           >
@@ -130,54 +203,104 @@ export default function App() {
             </span>
           </a>
 
-          {/* Animated Compression-to-X Hamburger Menu Trigger */}
-          <button
-            type="button"
-            onClick={() => setMenuOpen((prev) => !prev)}
-            aria-expanded={menuOpen}
-            aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
-            className="relative inline-flex h-11 w-11 items-center justify-center rounded-lg bg-transparent text-zinc-100 hover:text-amber-300 transition-colors shrink-0"
+          {/* Zone 2: Desktop Horizontal Page Links */}
+          <nav
+            aria-label="Navegación principal"
+            className="hidden md:flex items-center gap-6 lg:gap-8"
           >
-            <span className="relative flex h-5 w-6 items-center justify-center">
-              <motion.span
-                aria-hidden="true"
-                initial={false}
-                animate={
-                  menuOpen
-                    ? { y: 0, rotate: 45, scaleX: 1 }
-                    : { y: -6, rotate: 0, scaleX: 1 }
-                }
-                transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-                className="absolute h-[2px] w-6 rounded-full bg-current origin-center"
-              />
-              <motion.span
-                aria-hidden="true"
-                initial={false}
-                animate={
-                  menuOpen
-                    ? { opacity: 0, scaleX: 0 }
-                    : { opacity: 1, scaleX: 1 }
-                }
-                transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                className="absolute h-[2px] w-6 rounded-full bg-current origin-center"
-              />
-              <motion.span
-                aria-hidden="true"
-                initial={false}
-                animate={
-                  menuOpen
-                    ? { y: 0, rotate: -45, scaleX: 1 }
-                    : { y: 6, rotate: 0, scaleX: 1 }
-                }
-                transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-                className="absolute h-[2px] w-6 rounded-full bg-current origin-center"
-              />
-            </span>
-          </button>
+            {MENU_LINKS.map((item) => {
+              const isActive = activeRoute === item.key;
+              return (
+                <a
+                  key={item.key}
+                  href={getRouteHref(item.key)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    if (item.key === 'portfolio') {
+                      openPortfolioPage();
+                    } else {
+                      navigateHomeToRoute(item.key);
+                    }
+                  }}
+                  className={`relative py-1 text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
+                    isActive
+                      ? 'text-white'
+                      : 'text-zinc-300 hover:text-white'
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full bg-amber-400"
+                    />
+                  )}
+                </a>
+              );
+            })}
+          </nav>
+
+          {/* Zone 3: Desktop Primary CTA + Mobile Hamburger Trigger */}
+          <div className="flex items-center gap-3 shrink-0">
+            <a
+              href={getRouteHref('cotizar')}
+              onClick={(e) => {
+                e.preventDefault();
+                navigateHomeToRoute('cotizar');
+              }}
+              className="hidden md:inline-flex items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-zinc-950 hover:bg-zinc-200 transition-colors whitespace-nowrap shrink-0"
+            >
+              <span>Cotizar a medida</span>
+            </a>
+
+            <button
+              type="button"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-expanded={menuOpen}
+              aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
+              className="relative inline-flex md:hidden h-11 w-11 items-center justify-center rounded-lg bg-transparent text-zinc-100 hover:text-amber-300 transition-colors shrink-0"
+            >
+              <span className="relative flex h-5 w-6 items-center justify-center">
+                <motion.span
+                  aria-hidden="true"
+                  initial={false}
+                  animate={
+                    menuOpen
+                      ? { y: 0, rotate: 45, scaleX: 1 }
+                      : { y: -6, rotate: 0, scaleX: 1 }
+                  }
+                  transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                  className="absolute h-[2px] w-6 rounded-full bg-current origin-center"
+                />
+                <motion.span
+                  aria-hidden="true"
+                  initial={false}
+                  animate={
+                    menuOpen
+                      ? { opacity: 0, scaleX: 0 }
+                      : { opacity: 1, scaleX: 1 }
+                  }
+                  transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                  className="absolute h-[2px] w-6 rounded-full bg-current origin-center"
+                />
+                <motion.span
+                  aria-hidden="true"
+                  initial={false}
+                  animate={
+                    menuOpen
+                      ? { y: 0, rotate: -45, scaleX: 1 }
+                      : { y: 6, rotate: 0, scaleX: 1 }
+                  }
+                  transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                  className="absolute h-[2px] w-6 rounded-full bg-current origin-center"
+                />
+              </span>
+            </button>
+          </div>
         </div>
       </header>
 
-      {/* Animated Full-Width Dropdown Menu Overlay (no dividing lines) */}
+      {/* Mobile Only: Animated Full-Width Dropdown Menu Overlay */}
       <AnimatePresence>
         {menuOpen && (
           <>
@@ -189,25 +312,25 @@ export default function App() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.25 }}
               onClick={() => setMenuOpen(false)}
-              className="fixed inset-0 z-40 bg-black/65 backdrop-blur-md"
+              className="fixed inset-0 z-40 md:hidden bg-black/65 backdrop-blur-md"
               aria-hidden="true"
             />
 
             {/* Slide-Down Dropdown Panel */}
             <motion.nav
               key="dropdown-menu"
-              aria-label="Menú principal"
+              aria-label="Menú móvil"
               initial={{ opacity: 0, y: -36 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -36 }}
               transition={{ duration: 0.36, ease: [0.16, 1, 0.3, 1] }}
-              className="fixed inset-x-0 top-0 z-40 rounded-b-3xl bg-[#0b0b0d]/95 backdrop-blur-2xl pt-22 pb-6 shadow-[0_30px_80px_rgba(0,0,0,0.85)]"
+              className="fixed inset-x-0 top-0 z-40 md:hidden rounded-b-3xl bg-[#0b0b0d]/95 backdrop-blur-2xl pt-22 pb-6 shadow-[0_30px_80px_rgba(0,0,0,0.85)]"
             >
               <div className="mx-auto max-w-[1440px] px-6">
                 <ul className="space-y-1">
                   {MENU_LINKS.map((item, idx) => (
                     <motion.li
-                      key={item.label}
+                      key={item.key}
                       initial={{ opacity: 0, y: -10 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -6 }}
@@ -218,13 +341,13 @@ export default function App() {
                       }}
                     >
                       <a
-                        href={item.href}
+                        href={getRouteHref(item.key)}
                         onClick={(e) => {
                           e.preventDefault();
-                          if (item.href === '#portfolio') {
+                          if (item.key === 'portfolio') {
                             openPortfolioPage();
                           } else {
-                            navigateHomeToSection(item.href.replace('#', ''));
+                            navigateHomeToRoute(item.key);
                           }
                         }}
                         className={`group flex items-center justify-between gap-4 rounded-xl px-2 py-3.5 text-lg sm:text-xl tracking-tight transition-colors ${
@@ -248,10 +371,10 @@ export default function App() {
                   className="mt-5"
                 >
                   <a
-                    href="#cotizar"
+                    href={getRouteHref('cotizar')}
                     onClick={(e) => {
                       e.preventDefault();
-                      navigateHomeToSection('cotizar');
+                      navigateHomeToRoute('cotizar');
                     }}
                     className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-5 py-3.5 text-sm sm:text-base font-semibold text-zinc-950 hover:bg-zinc-200 transition-colors whitespace-nowrap"
                   >
@@ -273,7 +396,7 @@ export default function App() {
       <main>
         {activePage === 'portfolio' ? (
           <PortfolioPage
-            onBackHome={() => navigateHomeToSection('inicio')}
+            onBackHome={() => navigateHomeToRoute('inicio')}
             onSelectProject={setSelectedProject}
             onQuoteProject={scrollToQuoteWithType}
           />
@@ -282,7 +405,7 @@ export default function App() {
             {/* Hero Interactive 3D Portfolio Carousel */}
             <HeroCarousel
               onOpenPortfolio={openPortfolioPage}
-              onQuoteClick={() => navigateHomeToSection('cotizar')}
+              onQuoteClick={() => navigateHomeToRoute('cotizar')}
             />
 
         {/* Technology Marquee: Trabajamos con Las Mejores Tecnologías */}
@@ -292,7 +415,7 @@ export default function App() {
         <ServicesSection onSelectQuoteType={scrollToQuoteWithType} />
 
         {/* Quiénes Somos — Historia, Principios y Equipo de Apollo Studio */}
-        <AboutSection onQuoteClick={() => navigateHomeToSection('cotizar')} />
+        <AboutSection onQuoteClick={() => navigateHomeToRoute('cotizar')} />
 
         {/* Por qué elegirnos — Estándares medibles en cada entrega */}
         <section id="diferencial" className="bg-[#080809] text-zinc-100 py-16 sm:py-24">
@@ -307,7 +430,11 @@ export default function App() {
                 </h2>
               </div>
               <a
-                href="#cotizar"
+                href={getRouteHref('cotizar')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateHomeToRoute('cotizar');
+                }}
                 className="text-xs font-semibold text-zinc-200 hover:text-white underline underline-offset-4 whitespace-nowrap shrink-0"
               >
                 Agenda tu proyecto este mes
@@ -490,7 +617,7 @@ export default function App() {
 
           <div className="flex flex-wrap items-center gap-6 text-xs text-zinc-400">
             <a
-              href="#portfolio"
+              href={getRouteHref('portfolio')}
               onClick={(e) => {
                 e.preventDefault();
                 openPortfolioPage();
@@ -500,30 +627,30 @@ export default function App() {
               Portfolio
             </a>
             <a
-              href="#servicios"
+              href={getRouteHref('servicios')}
               onClick={(e) => {
                 e.preventDefault();
-                navigateHomeToSection('servicios');
+                navigateHomeToRoute('servicios');
               }}
               className="hover:text-white transition-colors"
             >
               Servicios
             </a>
             <a
-              href="#quienes-somos"
+              href={getRouteHref('quienes-somos')}
               onClick={(e) => {
                 e.preventDefault();
-                navigateHomeToSection('quienes-somos');
+                navigateHomeToRoute('quienes-somos');
               }}
               className="hover:text-white transition-colors"
             >
               Quiénes somos
             </a>
             <a
-              href="#cotizar"
+              href={getRouteHref('cotizar')}
               onClick={(e) => {
                 e.preventDefault();
-                navigateHomeToSection('cotizar');
+                navigateHomeToRoute('cotizar');
               }}
               className="hover:text-white transition-colors"
             >
