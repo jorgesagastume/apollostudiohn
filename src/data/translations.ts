@@ -76,51 +76,51 @@ export const EN_PROCESS_STAGES: Record<
   }
 > = {
   '01': {
-    label: 'Discovery',
-    duration: '2 – 3 days',
-    title: 'Discovery',
+    label: 'Form review & brief',
+    duration: '< 24 hours',
+    title: 'Form review & briefing',
     description:
-      'We understand your business, ideal customers, and define the exact scope without rigid packages.',
+      'First we review the quote form you submitted (industry, features, and colors) and within 24 hours we hold a 1-on-1 briefing to align every detail.',
     deliverables: [
-      'Diagnostic & goals session',
-      'Clear scope and budget definition',
-      'Staged delivery schedule',
+      'Review of your submitted quote, visual choices, and notes',
+      '1-on-1 briefing call to discuss goals and references',
+      'Final scope, clear budget, and launch timeline',
     ],
   },
   '02': {
-    label: 'Structure',
-    duration: '3 – 5 days',
-    title: 'Structure',
+    label: 'Proposal & design',
+    duration: '3 – 6 days',
+    title: 'Proposal & design',
     description:
-      'We organize screens, navigation flows, and messaging hierarchy to guide users effortlessly.',
+      'We turn your initial idea into a custom visual design for desktop and mobile before writing production code.',
     deliverables: [
-      'Navigation map and key screens',
-      'Complete conversion or booking flows',
-      'Structure sign-off before visual design',
+      'Screen structure and conversion or booking flow',
+      'Custom visual design with your brand, type, and photos',
+      'Review round to validate every screen before approval',
     ],
   },
   '03': {
-    label: 'Visual Design',
-    duration: '4 – 7 days',
-    title: 'Visual Design',
+    label: 'Development & refinements',
+    duration: '1 – 3 wks',
+    title: 'Development & refinements',
     description:
-      'We craft the visual identity, typography, components, and real desktop and mobile layouts.',
+      'We code from scratch with zero templates, share live links to test on your phone, and polish final details.',
     deliverables: [
-      'High-fidelity interactive prototype',
-      'Component library and style tokens',
-      'Full mobile readability adaptation',
+      'Clean, fast custom code ready for mobile and Google',
+      'Live preview links to test directly from your phone',
+      'Final refinement rounds and desktop/mobile QA',
     ],
   },
   '04': {
-    label: 'Engineering',
-    duration: 'From 1 wk',
-    title: 'Engineering',
+    label: 'Launch & support',
+    duration: 'Launch',
+    title: 'Launch & support',
     description:
-      'We code, test across mobile and desktop, and ship ready to launch.',
+      'We launch on your domain, hand over full access and code 100% in your name with zero mandatory fees, and stay available for support.',
     deliverables: [
-      'Production website or app',
-      'Mobile QA verification',
-      'Handover and ongoing support',
+      'Official launch on your domain with base SEO & speed',
+      'Code, accounts, and access 100% under your ownership',
+      'Post-launch guidance and direct support',
     ],
   },
 };
@@ -131,15 +131,15 @@ export const EN_DIFFERENTIATORS: Record<string, { metric: string; label: string;
     label: 'Fast loading',
     detail: 'Optimized for mobile networks.',
   },
-  'Entrega ágil': {
-    metric: '1 – 3 wks',
-    label: 'Agile delivery',
-    detail: 'Visible weekly milestones.',
+  Plantillas: {
+    metric: '0%',
+    label: 'Templates',
+    detail: 'Custom design and code from scratch.',
   },
-  'Código tuyo': {
-    metric: '100%',
-    label: 'Code is yours',
-    detail: 'No hidden rental fees.',
+  'SEO y rendimiento': {
+    metric: '95+',
+    label: 'SEO & performance',
+    detail: 'Clean structure built for Google.',
   },
   'Trato directo': {
     metric: '1 on 1',

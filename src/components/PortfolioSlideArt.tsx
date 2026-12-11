@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, ChevronDown, Search, ShoppingCart, Zap } from 'lucide-react';
+import { ArrowRight, Calendar, ChevronDown, Search, ShoppingCart, Star, Zap } from 'lucide-react';
 import { PortfolioProject } from '../data/portfolioData';
 import airpodsImg from '../assets/images/airpods_pro_only_black_1796919804799.jpg';
 import atelierModaImg from '../assets/images/carousel_atelier_moda_1796919357594.jpg';
@@ -20,7 +20,7 @@ export const PortfolioSlideArt: React.FC<PortfolioSlideArtProps> = ({
   compact = false,
 }) => {
   switch (project.id) {
-    /* 1. AIRPODS PRO / AUDIO — TechStore Retina UI + 8K Studio Hardware */
+    /* 1. AIRPODS PRO / AUDIO — TechStore Full Desktop Storefront */
     case 'airpods-pro':
       return (
         <div className="relative h-full w-full overflow-hidden bg-black text-white select-none flex flex-col justify-between">
@@ -32,13 +32,13 @@ export const PortfolioSlideArt: React.FC<PortfolioSlideArtProps> = ({
             className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center bg-black"
           />
           {/* Deep pure-black left scrim for razor-sharp text contrast */}
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black via-black/65 via-[42%] to-transparent" />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/35" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black via-black/70 via-[44%] to-transparent" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/75 via-transparent to-black/85" />
 
           {/* Top Navigation Bar */}
           <div
-            className={`relative z-10 flex items-center justify-between gap-2 ${
-              compact ? 'px-3 pt-2.5' : 'px-5 sm:px-7 pt-3.5 sm:pt-4'
+            className={`relative z-10 flex items-center justify-between gap-2 border-b border-white/10 bg-black/55 backdrop-blur-sm ${
+              compact ? 'px-3 py-2' : 'px-5 sm:px-7 py-2.5 sm:py-3'
             }`}
           >
             <div className="flex items-center gap-3 sm:gap-5 min-w-0">
@@ -97,7 +97,7 @@ export const PortfolioSlideArt: React.FC<PortfolioSlideArtProps> = ({
             <div className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/[0.05] px-2 py-0.5 text-zinc-200">
               <Zap className={compact ? 'h-2 w-2 fill-current' : 'h-2.5 w-2.5 fill-current'} />
               <span className={compact ? 'text-[6px] sm:text-[7px] font-medium' : 'text-[8px] sm:text-[9px] font-medium'}>
-                Nuevos
+                Edición 2026
               </span>
             </div>
 
@@ -110,7 +110,7 @@ export const PortfolioSlideArt: React.FC<PortfolioSlideArtProps> = ({
                 AirPods Pro
               </h3>
               <p
-                className={`font-sans font-normal tracking-[-0.02em] text-zinc-400 leading-[1.06] mt-0.5 ${
+                className={`font-sans font-normal tracking-[-0.02em] text-zinc-300 leading-[1.06] mt-0.5 ${
                   compact ? 'text-[11px] sm:text-sm' : 'text-sm sm:text-xl lg:text-[22px]'
                 }`}
               >
@@ -144,149 +144,389 @@ export const PortfolioSlideArt: React.FC<PortfolioSlideArtProps> = ({
                 }`}
               >
                 <span>Más detalles</span>
-                <ArrowRight className={compact ? 'h-2 w-2' : 'h-2.5 w-2.5'} />
               </span>
             </div>
           </div>
 
-          <div className={compact ? 'h-1.5' : 'h-3'} />
+          {/* Bottom Website Spec Bar */}
+          {!compact ? (
+            <div className="relative z-10 hidden sm:grid grid-cols-3 gap-2 border-t border-white/10 bg-black/75 backdrop-blur-md px-5 sm:px-7 py-2 text-[9px]">
+              <div className="flex items-center gap-2">
+                <span className="font-mono font-bold text-white">30h</span>
+                <span className="text-zinc-400 truncate">Batería con estuche</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="font-mono font-bold text-white">2x</span>
+                <span className="text-zinc-400 truncate">Cancelación activa</span>
+              </div>
+              <div className="flex items-center justify-end gap-2">
+                <span className="font-mono font-bold text-emerald-400">En stock</span>
+                <span className="text-zinc-400">Envío hoy</span>
+              </div>
+            </div>
+          ) : (
+            <div className="h-1.5" />
+          )}
         </div>
       );
 
-    /* 2. MODA: Atelier Solís */
+    /* 2. MODA: Atelier Solís — Full Warm Editorial Fashion Storefront */
     case 'atelier-solis':
       return (
-        <div className="relative h-full w-full overflow-hidden bg-stone-950 text-white select-none flex flex-col justify-between p-2 sm:p-3">
-          <img
-            src={atelierModaImg}
-            alt="Camiseta esencial de moda sin personas"
-            draggable={false}
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
-          />
-          <div className="pointer-events-none absolute inset-0 bg-black/52" />
-
-          <div className="relative z-10 flex-1 border border-white/25 rounded-lg flex flex-col justify-between px-3 sm:px-5 py-2 sm:py-3">
-            {/* Website Top Nav */}
-            <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-white/15">
-              <span className="font-serif text-[10px] sm:text-sm tracking-[0.14em] uppercase text-white whitespace-nowrap">
-                Atelier Solís
-              </span>
-              <div className="flex items-center gap-2 sm:gap-3.5 text-[7px] sm:text-[9px] tracking-[0.1em] uppercase text-stone-300 whitespace-nowrap">
-                <span className="text-white">Colección</span>
-                <span>Tejidos</span>
-                <span className="hidden sm:inline">Nosotros</span>
-                <span>Bolsa (0)</span>
-              </div>
-            </div>
-
-            <div className="my-auto text-center max-w-xs mx-auto space-y-1.5 sm:space-y-2">
-              <h3
-                className={`font-serif font-medium tracking-tight text-white leading-[1.02] ${
-                  compact ? 'text-lg sm:text-2xl' : 'text-2xl sm:text-4xl'
+        <div className="relative h-full w-full overflow-hidden bg-[#f4f1ea] text-zinc-900 select-none flex flex-col justify-between">
+          {/* Crisp Light Storefront Top Header (authentic retail layout) */}
+          <div
+            className={`relative z-10 flex items-center justify-between gap-2 bg-[#f4f1ea] border-b border-stone-300 ${
+              compact ? 'px-3 py-1.5' : 'px-5 sm:px-7 py-2.5'
+            }`}
+          >
+            <div className="flex items-center gap-2">
+              <span
+                className={`font-serif font-semibold tracking-[0.12em] uppercase text-stone-900 whitespace-nowrap ${
+                  compact ? 'text-[9px]' : 'text-xs sm:text-sm'
                 }`}
               >
-                Tejido natural
+                Atelier Solís
+              </span>
+            </div>
+
+            <div
+              className={`flex items-center gap-2 sm:gap-4 font-sans text-stone-600 whitespace-nowrap ${
+                compact ? 'text-[7px]' : 'text-[9px] sm:text-[10px]'
+              }`}
+            >
+              <span className="font-semibold text-stone-950 border-b border-stone-900 pb-0.5">
+                Colección
+              </span>
+              <span>Tejidos</span>
+              <span className="hidden sm:inline">Lookbook</span>
+              <span className="hidden md:inline">Guía de tallas</span>
+            </div>
+
+            <div className="flex items-center gap-2 shrink-0">
+              <span
+                className={`inline-flex items-center gap-1 rounded-full bg-stone-900 text-stone-50 font-medium whitespace-nowrap ${
+                  compact ? 'px-2 py-0.5 text-[7px]' : 'px-2.5 py-1 text-[9px]'
+                }`}
+              >
+                <ShoppingCart className="h-2.5 w-2.5" />
+                <span>Bolsa (2)</span>
+              </span>
+            </div>
+          </div>
+
+          {/* Main Full-Bleed Fashion Editorial Banner + Floating Product Cards Strip */}
+          <div className="relative flex-1 overflow-hidden">
+            <img
+              src={atelierModaImg}
+              alt="Colección Atelier Solís en algodón orgánico"
+              draggable={false}
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-stone-950/85 via-stone-950/45 to-stone-950/15" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-stone-950/90 via-transparent to-transparent" />
+
+            <div
+              className={`relative z-10 flex h-full flex-col justify-between ${
+                compact ? 'p-3' : 'p-5 sm:px-7 sm:py-4'
+              }`}
+            >
+              <div className="my-auto max-w-[66%] space-y-1.5 sm:space-y-2 text-white">
+                <p
+                  className={`font-sans uppercase tracking-[0.2em] text-stone-300 ${
+                    compact ? 'text-[6px]' : 'text-[8px] sm:text-[9px]'
+                  }`}
+                >
+                  Cápsula Otoño · Lote Numerado
+                </p>
+                <h3
+                  className={`font-serif font-medium tracking-tight text-white leading-[1.02] ${
+                    compact ? 'text-base sm:text-xl' : 'text-xl sm:text-3xl'
+                  }`}
+                >
+                  Prendas esenciales en lino y algodón orgánico.
+                </h3>
+                {!compact && (
+                  <p className="hidden sm:block text-[10px] text-stone-200 max-w-[38ch] leading-snug">
+                    Gramaje pesado 280 g/m² confeccionado en cortes atemporales con envío en 24h.
+                  </p>
+                )}
+                <div className="flex items-center gap-2 pt-0.5">
+                  <span
+                    className={`inline-flex items-center gap-1 bg-white text-stone-950 font-semibold whitespace-nowrap ${
+                      compact ? 'px-2 py-0.5 text-[7px]' : 'px-3 py-1 text-[9px] sm:text-[10px]'
+                    }`}
+                  >
+                    <span>Explorar tienda</span>
+                    <ArrowRight className="h-2.5 w-2.5" />
+                  </span>
+                  {!compact && (
+                    <span className="hidden sm:inline-block border border-white/60 px-3 py-1 text-[9px] text-white whitespace-nowrap">
+                      Ver lookbook
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              {/* Bottom Storefront Product Cards Strip (Desktop) */}
+              {!compact && (
+                <div className="hidden sm:grid grid-cols-3 gap-2 pt-2">
+                  {[
+                    { name: 'Camiseta Heavyweight 280g', price: 'L 1,150', tag: 'Disponible' },
+                    { name: 'Camisa Lino Lavado', price: 'L 1,890', tag: 'Nuevo lote' },
+                    { name: 'Pantalón Sastre Relajado', price: 'L 2,450', tag: 'Más vendido' },
+                  ].map((item) => (
+                    <div
+                      key={item.name}
+                      className="rounded-md bg-[#f4f1ea]/95 backdrop-blur-sm px-2.5 py-1.5 text-stone-900 flex items-center justify-between gap-2"
+                    >
+                      <div className="min-w-0">
+                        <div className="text-[9px] font-semibold truncate">{item.name}</div>
+                        <div className="text-[8px] text-stone-500">{item.tag}</div>
+                      </div>
+                      <span className="font-mono text-[9px] font-bold text-stone-900 shrink-0">
+                        {item.price}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      );
+
+    /* 3. CLÍNICA DENTAL: Calma Dental — Full Bright Modern Medical Portal */
+    case 'calma-dental':
+      return (
+        <div className="relative h-full w-full overflow-hidden bg-slate-50 text-slate-900 select-none flex flex-col justify-between">
+          {/* Clean Crisp White Healthcare Header */}
+          <div
+            className={`relative z-10 flex items-center justify-between gap-2 bg-white border-b border-slate-200 ${
+              compact ? 'px-3 py-1.5' : 'px-5 sm:px-7 py-2.5'
+            }`}
+          >
+            <div className="flex items-center gap-1.5 min-w-0">
+              <span className="h-2.5 w-2.5 rounded-sm bg-sky-600 shrink-0" aria-hidden="true" />
+              <span
+                className={`font-sans font-bold tracking-tight text-slate-900 whitespace-nowrap ${
+                  compact ? 'text-[9px]' : 'text-xs sm:text-sm'
+                }`}
+              >
+                Calma <span className="font-normal text-sky-700">Dental</span>
+              </span>
+            </div>
+
+            <div
+              className={`flex items-center gap-2 sm:gap-4 text-slate-600 whitespace-nowrap ${
+                compact ? 'text-[7px]' : 'text-[9px] sm:text-[10px]'
+              }`}
+            >
+              <span className="font-semibold text-slate-950">Tratamientos</span>
+              <span>Especialistas</span>
+              <span className="hidden sm:inline">Testimonios</span>
+              <span className="hidden md:inline">Ubicación</span>
+            </div>
+
+            <span
+              className={`inline-flex items-center gap-1 rounded-full bg-sky-700 text-white font-semibold whitespace-nowrap shrink-0 ${
+                compact ? 'px-2 py-0.5 text-[7px]' : 'px-3 py-1 text-[9px]'
+              }`}
+            >
+              <Calendar className="h-2.5 w-2.5" />
+              <span>Agendar cita</span>
+            </span>
+          </div>
+
+          {/* Split Hero Area + Clinic Photo */}
+          <div className="relative flex-1 grid grid-cols-12 overflow-hidden">
+            {/* Left Clean Medical Copy Column */}
+            <div
+              className={`col-span-7 relative z-10 flex flex-col justify-between bg-gradient-to-br from-white via-slate-50 to-sky-50/70 ${
+                compact ? 'p-3' : 'p-5 sm:px-7 sm:py-4'
+              }`}
+            >
+              <div className="my-auto space-y-1.5 sm:space-y-2">
+                <div className="inline-flex items-center gap-1 text-[8px] font-semibold text-sky-700">
+                  <Star className="h-2.5 w-2.5 fill-amber-400 text-amber-400" />
+                  <span>4.9 en Google Maps · Sin listas de espera</span>
+                </div>
+                <h3
+                  className={`font-sans font-extrabold tracking-tight text-slate-950 leading-[1.05] ${
+                    compact ? 'text-sm sm:text-lg' : 'text-lg sm:text-[26px]'
+                  }`}
+                >
+                  Odontología digital sin dolor ni esperas.
+                </h3>
+                {!compact && (
+                  <p className="hidden sm:block text-[10px] text-slate-600 leading-snug max-w-[34ch]">
+                    Ortodoncia invisible, diseño de sonrisa y limpieza ultrasónica con reserva inmediata en línea.
+                  </p>
+                )}
+                <div className="flex items-center gap-2 pt-0.5">
+                  <span
+                    className={`inline-flex items-center gap-1 rounded-full bg-slate-950 text-white font-semibold whitespace-nowrap ${
+                      compact ? 'px-2 py-0.5 text-[7px]' : 'px-3 py-1 text-[9px] sm:text-[10px]'
+                    }`}
+                  >
+                    <span>Reservar valoración</span>
+                    <ArrowRight className="h-2.5 w-2.5" />
+                  </span>
+                  {!compact && (
+                    <span className="hidden md:inline-flex items-center rounded-full border border-slate-300 bg-white px-2.5 py-1 text-[9px] font-medium text-slate-700 whitespace-nowrap">
+                      Ver tratamientos
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              {!compact && (
+                <div className="hidden sm:grid grid-cols-3 gap-1.5 pt-2 border-t border-slate-200/80 text-[8px]">
+                  <div>
+                    <div className="font-bold text-slate-900">10:00 – 19:00</div>
+                    <div className="text-slate-500">Lun a Sáb</div>
+                  </div>
+                  <div>
+                    <div className="font-bold text-slate-900">Escáner 3D</div>
+                    <div className="text-slate-500">Diagnóstico hoy</div>
+                  </div>
+                  <div>
+                    <div className="font-bold text-sky-700">350+</div>
+                    <div className="text-slate-500">Pacientes felices</div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Right Full-Height Clinic Photo */}
+            <div className="col-span-5 relative h-full overflow-hidden bg-slate-900">
+              <img
+                src={calmaDentalImg}
+                alt="Consultorio Calma Dental con equipamiento moderno"
+                draggable={false}
+                className="pointer-events-none h-full w-full object-cover object-center"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-slate-50/40 via-transparent to-transparent" />
+            </div>
+          </div>
+        </div>
+      );
+
+    /* 4. CAFETERÍA: Molino — Full Warm Specialty Coffee & Bean Storefront */
+    case 'molino-cafe':
+      return (
+        <div className="relative h-full w-full overflow-hidden bg-[#17110d] text-stone-100 select-none flex flex-col justify-between">
+          <img
+            src={molinoCafeImg}
+            alt="Café de especialidad Molino en taza artesanal"
+            draggable={false}
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
+          />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#120c09]/92 via-[#120c09]/65 to-[#120c09]/25" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#120c09] via-transparent to-[#120c09]/65" />
+
+          {/* Warm Espresso Top Header */}
+          <div
+            className={`relative z-10 flex items-center justify-between gap-2 border-b border-amber-200/15 bg-[#120c09]/70 backdrop-blur-sm ${
+              compact ? 'px-3 py-1.5' : 'px-5 sm:px-7 py-2.5'
+            }`}
+          >
+            <div className="flex items-center gap-2">
+              <span
+                className={`font-serif italic font-semibold text-amber-300 whitespace-nowrap ${
+                  compact ? 'text-[10px]' : 'text-sm sm:text-base'
+                }`}
+              >
+                Molino
+              </span>
+              <span className="hidden sm:inline text-[9px] text-stone-400">
+                · Tostadores de Altura
+              </span>
+            </div>
+
+            <div
+              className={`flex items-center gap-2 sm:gap-4 text-stone-300 whitespace-nowrap ${
+                compact ? 'text-[7px]' : 'text-[9px] sm:text-[10px]'
+              }`}
+            >
+              <span className="text-white font-medium border-b border-amber-300 pb-0.5">
+                Carta
+              </span>
+              <span>Granos en línea</span>
+              <span className="hidden sm:inline">Suscripción</span>
+              <span className="hidden md:inline">Sucursales</span>
+            </div>
+
+            <span
+              className={`rounded-md bg-amber-300 text-stone-950 font-bold whitespace-nowrap shrink-0 ${
+                compact ? 'px-2 py-0.5 text-[7px]' : 'px-2.5 py-1 text-[9px]'
+              }`}
+            >
+              Pedir ahora
+            </span>
+          </div>
+
+          {/* Hero Copy + Bottom Coffee Catalog Strip */}
+          <div
+            className={`relative z-10 flex flex-1 flex-col justify-between ${
+              compact ? 'p-3' : 'p-5 sm:px-7 sm:py-4'
+            }`}
+          >
+            <div className="my-auto max-w-[66%] space-y-1.5 sm:space-y-2">
+              <div className="text-[8px] uppercase tracking-[0.2em] text-amber-300 font-semibold">
+                Cosecha 2026 · Tueste Semanal
+              </div>
+              <h3
+                className={`font-serif font-semibold text-white leading-[1.02] ${
+                  compact ? 'text-base sm:text-xl' : 'text-2xl sm:text-[32px]'
+                }`}
+              >
+                Café de especialidad directo de finca a tu taza.
               </h3>
-              <div>
-                <span className="inline-block border border-white/75 px-2.5 py-0.5 sm:px-3.5 sm:py-1 text-[8px] sm:text-[10px] uppercase tracking-[0.18em] text-white">
-                  Ver tienda
+              {!compact && (
+                <p className="hidden sm:block text-[10px] text-stone-300 max-w-[38ch] leading-snug">
+                  Lotes de Marcala y Copán molidos al instante para espresso, V60 o prensa francesa.
+                </p>
+              )}
+              <div className="flex items-center gap-2 pt-0.5">
+                <span
+                  className={`inline-flex items-center gap-1 rounded-md bg-amber-300 text-stone-950 font-bold whitespace-nowrap ${
+                    compact ? 'px-2 py-0.5 text-[7px]' : 'px-3 py-1 text-[9px] sm:text-[10px]'
+                  }`}
+                >
+                  <span>Comprar granos</span>
+                  <ArrowRight className="h-2.5 w-2.5" />
                 </span>
+                {!compact && (
+                  <span className="hidden sm:inline-block rounded-md border border-white/25 bg-black/35 px-3 py-1 text-[9px] text-stone-100 whitespace-nowrap">
+                    Ver menú QR
+                  </span>
+                )}
               </div>
             </div>
 
-            <div className="h-1" />
-          </div>
-        </div>
-      );
-
-    /* 3. CLÍNICA DENTAL: Calma Dental */
-    case 'calma-dental':
-      return (
-        <div className="relative h-full w-full overflow-hidden bg-slate-950 text-white select-none flex flex-col justify-between">
-          <img
-            src={calmaDentalImg}
-            alt="Silla clínica dental moderna sin personas"
-            draggable={false}
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
-          />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/75 via-black/40 to-black/15" />
-
-          {/* Website Top Nav */}
-          <div className="relative z-10 flex items-center justify-between gap-2 px-3.5 sm:px-5 py-2 sm:py-3 border-b border-white/10">
-            <span className="font-sans text-[9px] sm:text-xs font-medium tracking-wide text-white whitespace-nowrap">
-              Calma <span className="text-slate-300 font-light">Dental</span>
-            </span>
-
-            <div className="flex items-center gap-2 sm:gap-3.5 text-[7px] sm:text-[9px] text-slate-300 whitespace-nowrap">
-              <span className="text-white">Servicios</span>
-              <span>Equipo</span>
-              <span className="hidden sm:inline">Contacto</span>
-              <span className="rounded-full bg-white px-2 py-0.5 text-[7px] sm:text-[9px] font-medium text-zinc-950">
-                Citas
-              </span>
-            </div>
-          </div>
-
-          <div className="relative z-10 px-3.5 sm:px-5 my-auto max-w-[65%] space-y-1.5 sm:space-y-2">
-            <h3
-              className={`font-sans font-light tracking-tight text-white leading-[1.06] ${
-                compact ? 'text-base sm:text-xl' : 'text-xl sm:text-3xl'
-              }`}
-            >
-              Silla en calma.
-            </h3>
-            <div>
-              <span className="inline-block rounded-full bg-white px-2.5 py-0.5 sm:px-3.5 sm:py-1 text-[8px] sm:text-[10px] font-medium text-zinc-950">
-                Pedir cita
-              </span>
-            </div>
-          </div>
-
-          <div className="h-2 sm:h-3" />
-        </div>
-      );
-
-    /* 4. CAFETERÍA: Molino */
-    case 'molino-cafe':
-      return (
-        <div className="relative h-full w-full overflow-hidden bg-neutral-950 text-white select-none flex flex-col justify-between">
-          <img
-            src={molinoCafeImg}
-            alt="Café de especialidad en taza de cerámica"
-            draggable={false}
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
-          />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-black/80 via-black/35 to-black/15" />
-
-          {/* Website Top Nav */}
-          <div className="relative z-10 flex items-center justify-between gap-2 px-3.5 sm:px-5 py-2 sm:py-3 border-b border-white/10">
-            <span className="font-serif italic text-xs sm:text-base text-white whitespace-nowrap">
-              Molino
-            </span>
-
-            <div className="flex items-center gap-2 sm:gap-3.5 text-[7px] sm:text-[9px] text-neutral-300 whitespace-nowrap">
-              <span className="text-white">Carta</span>
-              <span>Granos</span>
-              <span className="hidden sm:inline">Local</span>
-              <span className="rounded-md bg-white px-2 py-0.5 text-[7px] sm:text-[9px] font-semibold text-zinc-950">
-                Pedir
-              </span>
-            </div>
-          </div>
-
-          <div className="relative z-10 px-3.5 sm:px-5 pb-3 sm:pb-5 max-w-[65%] space-y-1.5 sm:space-y-2">
-            <h3
-              className={`font-serif font-semibold text-white leading-[1.04] ${
-                compact ? 'text-lg sm:text-2xl' : 'text-2xl sm:text-4xl'
-              }`}
-            >
-              Tueste diario
-            </h3>
-            <div>
-              <span className="inline-block rounded-lg bg-white px-2.5 py-0.5 sm:px-3.5 sm:py-1 text-[8px] sm:text-[10px] font-semibold text-zinc-950">
-                Ver carta
-              </span>
-            </div>
+            {!compact && (
+              <div className="hidden sm:grid grid-cols-3 gap-2 pt-2">
+                {[
+                  { name: 'Lote Marcala Lavado', note: 'Cacao y caramelo · 340g', price: 'L 340' },
+                  { name: 'Copán Honey Natural', note: 'Frutos rojos · 340g', price: 'L 380' },
+                  { name: 'Cold Brew Botella', note: 'Listo para llevar · 500ml', price: 'L 120' },
+                ].map((lot) => (
+                  <div
+                    key={lot.name}
+                    className="rounded-lg border border-white/15 bg-black/55 backdrop-blur-md px-2.5 py-1.5 flex items-center justify-between gap-2"
+                  >
+                    <div className="min-w-0">
+                      <div className="text-[9px] font-semibold text-white truncate">{lot.name}</div>
+                      <div className="text-[8px] text-stone-400 truncate">{lot.note}</div>
+                    </div>
+                    <span className="font-mono text-[9px] font-bold text-amber-300 shrink-0">
+                      {lot.price}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       );

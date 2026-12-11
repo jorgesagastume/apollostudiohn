@@ -657,6 +657,7 @@ export const HERO_CAROUSEL_PROJECTS: PortfolioProject[] = [
     ],
     timeline: '',
   },
+  PORTFOLIO_PROJECTS[0],
   {
     id: 'atelier-solis',
     title: 'Atelier Solís',
@@ -894,164 +895,7 @@ export const HERO_CAROUSEL_PROJECTS: PortfolioProject[] = [
     ],
     timeline: '',
   },
-  {
-    id: 'filo-corte',
-    title: 'FILO CORTE',
-    subtitle: 'Barbería clásica de precisión',
-    category: 'Barbería & Cuidado Masculino',
-    year: '2026',
-    client: 'Filo Corte Barbería',
-    domain: 'filocorte.mx',
-    summary:
-      'Sitio web sobrio de estética brutalista para barbería de autor con catálogo de servicios, selección de barbero y reserva inmediata.',
-    outcomeMetric: '96% ocupación semanal en agenda',
-    loadTime: '0.8s',
-    deliverables: [
-      'Portada 16:9 de alto contraste con estilo editorial urbano',
-      'Catálogo claro de corte, barba y rituales',
-      'Motor de reservas por horario y especialista',
-      'Confirmación automática por WhatsApp',
-    ],
-    quoteTypeId: 'amedida',
-    accentHex: '#d4d4d8',
-    surfaceGradient: 'from-[#18181b] via-[#0e0e10] to-[#080809]',
-    problemDetailed: {
-      headline: 'Agenda desordenada y horas perdidas en mensajes de disponibilidad',
-      description:
-        'La barbería recibía decenas de mensajes diarios preguntando precios y horarios libres. Muchos espacios quedaban vacíos por cancelaciones sin registro previo ni confirmación automatizada.',
-      painPoints: [
-        'Saturación de WhatsApp para coordinar turnos manualmente.',
-        'Falta de visibilidad clara de tarifas y duración de cada servicio.',
-        'Identidad digital inconsistente frente a la experiencia premium del local.',
-      ],
-    },
-    solutionDetailed: {
-      headline: 'Estética arquitectónica oscura conectada a agenda en tiempo real',
-      description:
-        'Creamos una vitrina con tipografía geométrica contundente, fotografía en claroscuro de herramientas reales y un acceso directo a reservas con horarios disponibles al instante.',
-      strategyPoints: [
-        'Encabezado limpio con acceso inmediato al selector de turnos.',
-        'Desglose transparente de corte clásico, afeitado a navaja y combos.',
-        'Recordatorios previos a la cita para eliminar espacios muertos.',
-      ],
-    },
-    keyFeatures: [
-      {
-        title: 'Reserva en 3 Pasos',
-        description: 'Selección de servicio, barbero y hora libre sin crear cuentas.',
-      },
-      {
-        title: 'Carta de Servicios',
-        description: 'Precios, duración exacta y qué incluye cada ritual de barbería.',
-      },
-      {
-        title: 'Perfiles de Barberos',
-        description: 'Especialidad y disponibilidad en tiempo real de cada silla.',
-      },
-      {
-        title: 'Tienda de Cuidado',
-        description: 'Espacio para ceras, aceites de barba y bálsamos de la casa.',
-      },
-    ],
-    techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Cal.com / Booking', 'WhatsApp API'],
-    metrics: [
-      {
-        label: 'Ocupación semanal',
-        value: '96%',
-        detail: 'Sillas completas de martes a domingo mediante reserva web.',
-      },
-      {
-        label: 'Mensajes manuales',
-        value: '-72%',
-        detail: 'Reducción de consultas repetitivas de precios y horarios.',
-      },
-      {
-        label: 'Tiempo de reserva',
-        value: '35 seg',
-        detail: 'Experiencia fluida diseñada para reservar con una mano.',
-      },
-    ],
-    timeline: '',
-  },
-  {
-    id: 'estudio-trazo',
-    title: 'ESTUDIO TRAZO',
-    subtitle: 'Arquitectura residencial y espacial',
-    category: 'Arquitectura & Diseño',
-    year: '2026',
-    client: 'Estudio Trazo',
-    domain: 'estudiotrazo.arq',
-    summary:
-      'Portafolio arquitectónico con retícula estructural visible, expedientes completos por obra y captación selectiva de proyectos privados.',
-    outcomeMetric: '+190% solicitudes de anteproyecto',
-    loadTime: '0.9s',
-    deliverables: [
-      'Portada 16:9 con retícula arquitectónica de 3 columnas',
-      'Archivo curado de obras construidas y en proceso',
-      'Fichas técnicas con planos, materiales y ubicación',
-      'Formulario de briefing para nuevos encargos',
-    ],
-    quoteTypeId: 'corporativo',
-    accentHex: '#e5e5e5',
-    surfaceGradient: 'from-[#171717] via-[#0e0e0e] to-[#080809]',
-    problemDetailed: {
-      headline: 'Obras premiadas ocultas tras un portafolio genérico sin estructura',
-      description:
-        'El despacho contaba con proyectos residenciales y culturales notables, pero su web anterior comprimía las fotografías y mezclaba renders sin contexto técnico ni orden cronológico.',
-      painPoints: [
-        'Pérdida de escala y luz en galerías cuadradas pequeñas.',
-        'Ausencia de ficha técnica (superficie, sistema estructural y año).',
-        'Formulario genérico que no filtraba ubicación ni alcance del terreno.',
-      ],
-    },
-    solutionDetailed: {
-      headline: 'Retícula arquitectónica pura que respeta la proporción de cada obra',
-      description:
-        'Diseñamos una portada dividida en una cuadrícula de tres columnas con líneas hairline precisas, tipografía monoespaciada discreta y fotografía espacial de gran formato.',
-      strategyPoints: [
-        'Composición modular inspirada en láminas de presentación arquitectónica.',
-        'Navegación limpia entre obras residenciales, comerciales y pabellones.',
-        'Briefing guiado para captar ciudad, superficie de terreno y etapa.',
-      ],
-    },
-    keyFeatures: [
-      {
-        title: 'Retícula Estructural 16:9',
-        description: 'Grilla de tres ejes que ordena marca, propuesta y llamado a explorar.',
-      },
-      {
-        title: 'Expediente por Proyecto',
-        description: 'Memoria descriptiva, metraje construido, materiales y galería limpia.',
-      },
-      {
-        title: 'Archivo Cronológico',
-        description: 'Filtro por tipología constructiva, año y estado de ejecución.',
-      },
-      {
-        title: 'Solicitud de Anteproyecto',
-        description: 'Captación directa de nuevos encargos residenciales o comerciales.',
-      },
-    ],
-    techStack: ['Next.js', 'Tailwind CSS', 'TypeScript', 'Motion', 'Cloudflare CDN'],
-    metrics: [
-      {
-        label: 'Consultas de proyecto',
-        value: '+190%',
-        detail: 'Incremento en prospectos con terreno y presupuesto definidos.',
-      },
-      {
-        label: 'Permanencia en sitio',
-        value: '3m 40s',
-        detail: 'Exploración profunda de fichas técnicas y galerías.',
-      },
-      {
-        label: 'Índice de velocidad',
-        value: '99 / 100',
-        detail: 'Carga ágil de fotografía arquitectónica en alta resolución.',
-      },
-    ],
-    timeline: '',
-  },
+  PORTFOLIO_PROJECTS[1],
 ];
 
 export interface ServiceItem {
@@ -1142,57 +986,57 @@ export const PROCESS_STAGES: ProcessStage[] = [
   {
     id: '01',
     number: '01.',
-    label: 'Exploración',
-    duration: '2 – 3 días',
-    title: 'Exploración',
+    label: 'Formulario y brief',
+    duration: '< 24 horas',
+    title: 'Revisión del formulario y brief',
     description:
-      'Entendemos tu negocio, tus clientes ideales y definimos el alcance exacto sin paquetes rígidos.',
+      'Primero revisamos el formulario que llenaste en el cotizador (rubro, funciones y colores) y en menos de 24 h conversamos en un brief 1 a 1 para aterrizar cada detalle.',
     deliverables: [
-      'Sesión de diagnóstico y objetivos',
-      'Definición de alcance y presupuesto claro',
-      'Calendario de trabajo por etapas',
+      'Revisión de tu formulario, estilo elegido y notas del cotizador',
+      'Sesión de briefing 1 a 1 para discutir objetivos y referencias',
+      'Alcance definitivo, tiempo estimado y presupuesto sin sorpresas',
     ],
   },
   {
     id: '02',
     number: '02.',
-    label: 'Estructura',
-    duration: '3 – 5 días',
-    title: 'Estructura',
+    label: 'Propuesta y diseño',
+    duration: '3 – 6 días',
+    title: 'Propuesta y diseño',
     description:
-      'Organizamos pantallas, flujos de navegación y jerarquía de mensajes para guiar al usuario sin fricción.',
+      'Convertimos la idea inicial en una propuesta visual completa para computadora y celular antes de empezar a programar.',
     deliverables: [
-      'Mapa de navegación y pantallas clave',
-      'Flujos completos de conversión o reserva',
-      'Validación de estructura antes de diseñar',
+      'Estructura de pantallas y flujo de conversión o reservas',
+      'Diseño visual a medida con tu marca, tipografía y fotografías',
+      'Ronda de revisión para validar cada pantalla antes de aprobar',
     ],
   },
   {
     id: '03',
     number: '03.',
-    label: 'Diseño Visual',
-    duration: '4 – 7 días',
-    title: 'Diseño Visual',
+    label: 'Desarrollo y ajustes',
+    duration: '1 – 3 sem.',
+    title: 'Desarrollo y ajustes',
     description:
-      'Creamos la identidad visual, tipografía, componentes y vistas reales tanto en escritorio como en celular.',
+      'Programamos desde cero sin plantillas, te enviamos enlaces en vivo para que pruebes desde tu teléfono y afinamos los últimos ajustes.',
     deliverables: [
-      'Prototipo interactivo en alta fidelidad',
-      'Sistema de componentes y estilos',
-      'Adaptación completa para lectura móvil',
+      'Código limpio a la medida rápido, seguro y listo para Google',
+      'Enlaces de prueba en vivo para validar directamente en celular',
+      'Rondas de ajustes finales y pruebas en móvil y escritorio',
     ],
   },
   {
     id: '04',
     number: '04.',
-    label: 'Desarrollo',
-    duration: 'Desde 1 sem.',
-    title: 'Desarrollo',
+    label: 'Entrega y soporte',
+    duration: 'Lanzamiento',
+    title: 'Entrega y soporte',
     description:
-      'Programamos, probamos en móvil/escritorio y dejamos listo para lanzar.',
+      'Publicamos en tu dominio, te entregamos accesos y código 100% a tu nombre sin mensualidades obligatorias y seguimos disponibles para soporte.',
     deliverables: [
-      'Sitio o app en producción',
-      'Revisión QA móvil',
-      'Entrega y acompañamiento',
+      'Publicación en tu dominio con SEO base y velocidad óptima',
+      'Código, cuentas y accesos 100% bajo tu control',
+      'Acompañamiento post-lanzamiento y soporte directo',
     ],
   },
 ];
@@ -1210,14 +1054,14 @@ export const DIFFERENTIATORS: Differentiator[] = [
     detail: 'Optimizado para redes móviles.',
   },
   {
-    metric: '1 – 3 sem.',
-    label: 'Entrega ágil',
-    detail: 'Avances semanales visibles.',
+    metric: '0%',
+    label: 'Plantillas',
+    detail: 'Diseño e ingeniería desde cero.',
   },
   {
-    metric: '100%',
-    label: 'Código tuyo',
-    detail: 'Sin rentas ocultas.',
+    metric: '95+',
+    label: 'SEO y rendimiento',
+    detail: 'Estructura limpia lista para Google.',
   },
   {
     metric: '1 a 1',

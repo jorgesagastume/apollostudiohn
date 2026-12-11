@@ -423,31 +423,19 @@ export default function App() {
         {/* Qué hacemos + Proceso + Proyecto a medida */}
         <ServicesSection onSelectQuoteType={scrollToQuoteWithType} />
 
-        {/* Quiénes Somos — Historia, Principios y Equipo de Apollo Studio */}
-        <AboutSection onQuoteClick={() => navigateHomeToRoute('cotizar')} />
+        {/* Quiénes Somos — Historia y Principios de Apollo Studio */}
+        <AboutSection />
 
         {/* Por qué elegirnos — Estándares medibles en cada entrega */}
-        <section id="diferencial" className="bg-[#080809] text-zinc-100 py-16 sm:py-24">
+        <section id="diferencial" className="bg-[#080809] text-zinc-100 py-16 sm:py-22">
           <div className="mx-auto max-w-6xl px-6">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-              <div>
-                <p className="text-xs uppercase tracking-[0.2em] text-zinc-400 font-semibold mb-2.5">
-                  {isEn ? 'Why choose us' : 'Por qué elegirnos'}
-                </p>
-                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-[-0.025em] text-white">
-                  {isEn ? 'Measurable standards in every delivery' : 'Estándares medibles en cada entrega'}
-                </h2>
-              </div>
-              <a
-                href={getRouteHref('cotizar')}
-                onClick={(e) => {
-                  e.preventDefault();
-                  navigateHomeToRoute('cotizar');
-                }}
-                className="text-xs font-semibold text-zinc-200 hover:text-white underline underline-offset-4 whitespace-nowrap shrink-0"
-              >
-                {isEn ? 'Book your project this month' : 'Agenda tu proyecto este mes'}
-              </a>
+            <div className="mb-10">
+              <p className="text-xs uppercase tracking-[0.2em] text-zinc-400 font-semibold mb-2.5">
+                {isEn ? 'Why choose us' : 'Por qué elegirnos'}
+              </p>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-[-0.025em] text-white">
+                {isEn ? 'Measurable standards in every delivery' : 'Estándares medibles en cada entrega'}
+              </h2>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -459,7 +447,7 @@ export default function App() {
                 return (
                   <div
                     key={item.label}
-                    className="rounded-2xl bg-[#101013] p-6 space-y-2"
+                    className="rounded-[28px] border border-white/[0.08] bg-gradient-to-b from-[#141418] to-[#0c0c0f] p-6 sm:p-7 space-y-2 shadow-[0_14px_36px_rgba(0,0,0,0.3)]"
                   >
                     <div className="text-2xl sm:text-3xl font-bold tracking-tight text-white font-mono tabular-nums">
                       {metric}
@@ -491,13 +479,13 @@ export default function App() {
                 return (
                   <div
                     key={faq.question}
-                    className="rounded-2xl bg-[#101013] px-6 transition-colors"
+                    className="rounded-3xl border border-white/[0.07] bg-[#101013]/90 hover:border-white/15 px-6 transition-colors"
                   >
                     <button
                       type="button"
                       aria-expanded={isOpen}
                       onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                      className="flex w-full items-center justify-between gap-4 py-5 text-left text-sm sm:text-base font-medium text-white hover:text-zinc-200 transition-colors"
+                      className="flex w-full items-center justify-between gap-4 py-5 text-left text-sm sm:text-base font-medium text-white hover:text-zinc-200 transition-colors cursor-pointer"
                     >
                       <span>{faq.question}</span>
                       <ChevronDown
@@ -517,7 +505,7 @@ export default function App() {
             </div>
 
             {/* Tarjeta de duda personalizada */}
-            <div className="mt-6 rounded-2xl bg-[#101013] border border-white/[0.08] p-6 sm:p-7">
+            <div className="mt-6 rounded-[28px] bg-gradient-to-br from-[#141418] to-[#0c0c0f] border border-white/[0.08] p-6 sm:p-8 shadow-[0_18px_45px_rgba(0,0,0,0.35)]">
               {customSubmitted ? (
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="flex items-start gap-3.5">

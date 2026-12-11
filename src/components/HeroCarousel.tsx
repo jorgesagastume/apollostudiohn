@@ -619,7 +619,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
           ].map((stat) => (
             <div
               key={stat.label}
-              className="rounded-xl border border-white/10 bg-[#0e0e11] px-2.5 sm:px-5 py-4 sm:py-5 text-center flex flex-col items-center justify-center"
+              className="rounded-2xl md:rounded-3xl border border-white/[0.09] bg-gradient-to-b from-white/[0.04] to-[#0c0c0f] px-2.5 sm:px-5 py-4 sm:py-5 text-center flex flex-col items-center justify-center shadow-[0_12px_30px_rgba(0,0,0,0.35)]"
             >
               <div className="text-lg sm:text-[26px] font-extrabold tracking-tight text-white tabular-nums leading-none whitespace-nowrap">
                 {stat.value}
@@ -664,81 +664,79 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
         </div>
       </div>
 
-      {/* 2 Seamless 50/50 Interleaved Showcase Rows (No Border Lines, Continuous #080809) */}
-      <div className="relative z-10 mx-auto mt-16 sm:mt-24 max-w-[1360px] px-0 sm:px-6">
-        <div className="bg-[#080809]">
-          {/* Row 1: AirPods Pro Card Left / Text Right */}
-          <div className="grid grid-cols-1 md:grid-cols-2">
-            <div className="relative block w-full aspect-[16/9] overflow-hidden bg-[#000000] order-1 md:order-1">
-              <PortfolioSlideArt
-                project={HERO_CAROUSEL_PROJECTS[0]}
-                isActive={true}
-                compact={false}
-              />
-            </div>
+      {/* 2 Fluid Interleaved Showcase Cards (Curved on desktop, seamless on mobile) */}
+      <div className="relative z-10 mx-auto mt-16 sm:mt-24 max-w-[1360px] px-0 sm:px-6 space-y-0 md:space-y-6">
+        {/* Row 1: AirPods Pro Card Left / Text Right */}
+        <div className="grid grid-cols-1 md:grid-cols-2 md:rounded-[32px] md:overflow-hidden md:border md:border-white/[0.08] md:bg-gradient-to-br md:from-[#121216] md:to-[#09090b] md:shadow-[0_24px_64px_rgba(0,0,0,0.45)]">
+          <div className="relative block w-full aspect-[16/9] overflow-hidden bg-[#000000] order-1 md:order-1">
+            <PortfolioSlideArt
+              project={HERO_CAROUSEL_PROJECTS[0]}
+              isActive={true}
+              compact={false}
+            />
+          </div>
 
-            <div className="flex flex-col justify-center bg-[#080809] px-7 py-9 sm:px-10 sm:py-12 lg:px-14 xl:px-16 text-left order-2 md:order-2">
-              <h2
-                className="text-2xl sm:text-3xl lg:text-[36px] xl:text-[40px] font-extrabold uppercase tracking-[-0.02em] text-white leading-[1.06]"
-                style={{ textWrap: 'balance' }}
+          <div className="flex flex-col justify-center bg-[#080809] md:bg-transparent px-7 py-9 sm:px-10 sm:py-12 lg:px-14 xl:px-16 text-left order-2 md:order-2">
+            <h2
+              className="text-2xl sm:text-3xl lg:text-[36px] xl:text-[40px] font-extrabold uppercase tracking-[-0.02em] text-white leading-[1.06]"
+              style={{ textWrap: 'balance' }}
+            >
+              {isEn ? 'Grow your business' : 'Haz crecer tu negocio'}
+            </h2>
+            <p className="mt-3 text-sm text-zinc-400 leading-relaxed max-w-sm">
+              {isEn
+                ? 'Digital storefronts designed to turn visits into sales.'
+                : 'Vitrinas digitales diseñadas para convertir visitas en ventas.'}
+            </p>
+            <div className="mt-5">
+              <button
+                type="button"
+                onClick={onOpenPortfolio}
+                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-zinc-200 hover:text-white transition-colors cursor-pointer"
               >
-                {isEn ? 'Grow your business' : 'Haz crecer tu negocio'}
-              </h2>
-              <p className="mt-3 text-sm text-zinc-400 leading-relaxed max-w-sm">
-                {isEn
-                  ? 'Digital storefronts designed to turn visits into sales.'
-                  : 'Vitrinas digitales diseñadas para convertir visitas en ventas.'}
-              </p>
-              <div className="mt-5">
-                <button
-                  type="button"
-                  onClick={onQuoteClick}
-                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-zinc-200 hover:text-white transition-colors cursor-pointer"
-                >
-                  <span>{isEn ? 'Quote now' : 'Cotizar ahora'}</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </button>
-              </div>
+                <span>{isEn ? 'View portfolio' : 'Ver portfolio'}</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Row 2: Text Left / Studio Image Right */}
+        <div className="grid grid-cols-1 md:grid-cols-2 md:rounded-[32px] md:overflow-hidden md:border md:border-white/[0.08] md:bg-gradient-to-br md:from-[#121216] md:to-[#09090b] md:shadow-[0_24px_64px_rgba(0,0,0,0.45)]">
+          <div className="flex flex-col justify-center bg-[#080809] md:bg-transparent px-7 py-9 sm:px-10 sm:py-12 lg:px-14 xl:px-16 text-left order-2 md:order-1">
+            <h2
+              className="text-2xl sm:text-3xl lg:text-[36px] xl:text-[40px] font-extrabold uppercase tracking-[-0.02em] text-white leading-[1.06]"
+              style={{ textWrap: 'balance' }}
+            >
+              {isEn ? 'Take your brand further' : 'Lleva tu marca más lejos'}
+            </h2>
+            <p className="mt-3 text-sm text-zinc-400 leading-relaxed max-w-sm">
+              {isEn
+                ? 'Custom design and engineering to close more clients.'
+                : 'Diseño e ingeniería a medida para cerrar más clientes.'}
+            </p>
+            <div className="mt-5">
+              <button
+                type="button"
+                onClick={onQuoteClick}
+                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-zinc-200 hover:text-white transition-colors cursor-pointer"
+              >
+                <span>{isEn ? 'Quote now' : 'Cotizar ahora'}</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
             </div>
           </div>
 
-          {/* Row 2: Text Left / Studio Image Right */}
-          <div className="grid grid-cols-1 md:grid-cols-2">
-            <div className="flex flex-col justify-center bg-[#080809] px-7 py-9 sm:px-10 sm:py-12 lg:px-14 xl:px-16 text-left order-2 md:order-1">
-              <h2
-                className="text-2xl sm:text-3xl lg:text-[36px] xl:text-[40px] font-extrabold uppercase tracking-[-0.02em] text-white leading-[1.06]"
-                style={{ textWrap: 'balance' }}
-              >
-                {isEn ? 'Take your brand further' : 'Lleva tu marca más lejos'}
-              </h2>
-              <p className="mt-3 text-sm text-zinc-400 leading-relaxed max-w-sm">
-                {isEn
-                  ? 'Custom design and engineering to close more clients.'
-                  : 'Diseño e ingeniería a medida para cerrar más clientes.'}
-              </p>
-              <div className="mt-5">
-                <button
-                  type="button"
-                  onClick={onQuoteClick}
-                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-zinc-200 hover:text-white transition-colors cursor-pointer"
-                >
-                  <span>{isEn ? 'Quote now' : 'Cotizar ahora'}</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </button>
-              </div>
-            </div>
-
-            <div className="relative block w-full aspect-[16/9] overflow-hidden bg-[#080809] order-1 md:order-2">
-              <img
-                src={apolloDarkStudioImg}
-                alt="Estudio de diseño web e ingeniería digital Apollo Studio"
-                className="h-full w-full object-cover object-center"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080809]/40 via-transparent to-[#080809]/25"
-              />
-            </div>
+          <div className="relative block w-full aspect-[16/9] overflow-hidden bg-[#080809] order-1 md:order-2">
+            <img
+              src={apolloDarkStudioImg}
+              alt="Estudio de diseño web e ingeniería digital Apollo Studio"
+              className="h-full w-full object-cover object-center"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080809]/40 via-transparent to-[#080809]/25"
+            />
           </div>
         </div>
       </div>
