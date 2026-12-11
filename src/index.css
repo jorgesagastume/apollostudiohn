@@ -7,10 +7,12 @@
 }
 
 @layer base {
-  html {
+  html,
+  body {
     background-color: #080809;
     color: #f4f4f5;
     font-family: var(--font-sans);
+    overscroll-behavior-y: none;
   }
 
   *:focus-visible {

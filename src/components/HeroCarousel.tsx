@@ -377,77 +377,69 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
     <section
       id="portafolio"
       aria-label="Portafolio 3D interactivo de Apollo Studio"
-      className="relative overflow-hidden bg-[#080809] pb-16 sm:pb-20"
+      className="relative overflow-x-clip bg-[#080809] pb-16 sm:pb-20"
     >
-      {/* Top Video Background Container */}
-      <div className="relative w-full overflow-hidden pt-24 sm:pt-28 md:pt-24 pb-10 sm:pb-12 md:pb-8">
-        {/* Seamless 4-Video Crossfading Background Loop */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 isolate overflow-hidden bg-[#080809]"
-        >
-          {HERO_VIDEOS.map((clip, idx) => {
-            const isClipActive = activeVideoIdx === idx;
-            return (
-              <video
-                key={clip.src}
-                ref={(el) => {
-                  videoRefs.current[idx] = el;
-                  if (el) {
-                    el.muted = true;
-                    el.defaultMuted = true;
-                    el.playsInline = true;
+      {/* Seamless 4-Video Crossfading Cinema Backdrop (Decoupled from 3D stage, alpha-masked bottom) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[560px] sm:h-[640px] md:h-[820px] lg:h-[900px] xl:h-[960px] overflow-hidden transform-gpu select-none"
+        style={{
+          maskImage:
+            'linear-gradient(180deg, #000000 0%, #000000 54%, rgba(0,0,0,0.72) 72%, rgba(0,0,0,0.24) 86%, transparent 98%)',
+          WebkitMaskImage:
+            'linear-gradient(180deg, #000000 0%, #000000 54%, rgba(0,0,0,0.72) 72%, rgba(0,0,0,0.24) 86%, transparent 98%)',
+        }}
+      >
+        {HERO_VIDEOS.map((clip, idx) => {
+          const isClipActive = activeVideoIdx === idx;
+          return (
+            <video
+              key={clip.src}
+              ref={(el) => {
+                videoRefs.current[idx] = el;
+                if (el) {
+                  el.muted = true;
+                  el.defaultMuted = true;
+                  el.playsInline = true;
+                }
+              }}
+              src={clip.src}
+              autoPlay={idx === 0}
+              muted
+              playsInline
+              preload="auto"
+              onCanPlay={(e) => {
+                if (isClipActive) {
+                  const v = e.currentTarget;
+                  v.playbackRate = clip.playbackRate;
+                  if (v.paused && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    v.play().catch(() => {});
                   }
-                }}
-                src={clip.src}
-                autoPlay={idx === 0}
-                muted
-                playsInline
-                preload="auto"
-                onCanPlay={(e) => {
-                  if (isClipActive) {
-                    const v = e.currentTarget;
-                    v.playbackRate = clip.playbackRate;
-                    if (v.paused && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                      v.play().catch(() => {});
-                    }
-                  }
-                }}
-                onEnded={() => {
-                  setActiveVideoIdx((prev) =>
-                    prev === idx ? (prev + 1) % HERO_VIDEOS.length : prev
-                  );
-                }}
-                className={`absolute inset-0 h-full w-full scale-[1.03] object-cover object-center transition-opacity duration-1000 ease-in-out ${
-                  isClipActive ? 'z-[1] opacity-80' : 'z-0 opacity-0'
-                }`}
-              />
-            );
-          })}
-          {/* 100% transparent top edge + seamless bottom fade into solid #080809 */}
-          <div
-            className="absolute inset-x-0 top-0 -bottom-2 z-[2]"
-            style={{
-              background:
-                'linear-gradient(180deg, rgba(8,8,9,0) 0%, rgba(8,8,9,0) 58%, rgba(8,8,9,0.62) 84%, #080809 96%, #080809 100%)',
-            }}
-          />
-        </div>
-        {/* Subpixel-proof bottom seam cover */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 -bottom-1 z-[1] h-16 bg-gradient-to-b from-transparent to-[#080809]"
-        />
+                }
+              }}
+              onEnded={() => {
+                setActiveVideoIdx((prev) =>
+                  prev === idx ? (prev + 1) % HERO_VIDEOS.length : prev
+                );
+              }}
+              className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-1000 ease-in-out transform-gpu ${
+                isClipActive ? 'z-[1] opacity-95' : 'z-0 opacity-0'
+              }`}
+            />
+          );
+        })}
 
         {/* Subtle warm radial spotlight */}
         <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-12 left-1/2 -translate-x-1/2 h-[500px] w-[1000px] rounded-full opacity-25 blur-3xl transition-colors duration-500"
+          className="pointer-events-none absolute top-16 left-1/2 z-[2] -translate-x-1/2 h-[520px] w-[1080px] rounded-full opacity-20 blur-3xl transition-colors duration-500"
           style={{
-            background: `radial-gradient(circle, ${activeProject.accentHex}24 0%, transparent 68%)`,
+            background: `radial-gradient(circle, ${activeProject.accentHex}28 0%, transparent 68%)`,
           }}
         />
+      </div>
 
+      {/* Top 3D Carousel Stage */}
+      <div className="relative z-10 isolate w-full pt-24 sm:pt-28 md:pt-32 lg:pt-36 pb-8 sm:pb-10 md:pb-12">
         {/* Level 3D 6-Card Orbital Carousel Wrapper */}
         <div className="relative mx-auto w-full max-w-[1440px]">
           <div
@@ -597,10 +589,10 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
         </div>
       </div>
 
-      {/* Centered Large White Headline + Short Description + Stacked CTAs + 4 Trust Guarantees on Solid Black Background */}
-      <div className="relative z-10 mx-auto mt-4 sm:mt-6 max-w-4xl px-6 text-center">
+      {/* Centered Large White Headline + Short Description + Stacked CTAs + 4 Trust Guarantees */}
+      <div className="relative z-10 mx-auto mt-2 sm:mt-4 max-w-4xl px-6 text-center">
         <h1
-          className="mx-auto max-w-3xl text-3xl sm:text-5xl lg:text-[56px] font-extrabold tracking-[-0.03em] text-white leading-[1.06]"
+          className="mx-auto max-w-3xl text-3xl sm:text-5xl lg:text-[56px] font-extrabold tracking-[-0.03em] text-white leading-[1.06] drop-shadow-[0_4px_24px_rgba(0,0,0,0.75)]"
           style={{ textWrap: 'balance' }}
         >
           {isEn
@@ -626,7 +618,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
           ].map((stat) => (
             <div
               key={stat.label}
-              className="rounded-xl border border-white/10 bg-[#0e0e11] px-2.5 sm:px-5 py-4 sm:py-5 text-center flex flex-col items-center justify-center"
+              className="rounded-xl border border-white/15 bg-[#0e0e11]/85 backdrop-blur-md px-2.5 sm:px-5 py-4 sm:py-5 text-center flex flex-col items-center justify-center"
             >
               <div className="text-lg sm:text-[26px] font-extrabold tracking-tight text-white tabular-nums leading-none whitespace-nowrap">
                 {stat.value}
