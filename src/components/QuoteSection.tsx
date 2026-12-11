@@ -1,5 +1,15 @@
 import React, { useEffect, useState } from 'react';
-import { Check, Copy, RotateCcw, Send } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  ChevronDown,
+  Copy,
+  Eye,
+  Palette,
+  RotateCcw,
+  Send,
+} from 'lucide-react';
 import { useLocale } from '../context/LocaleContext';
 import {
   QUOTE_ADDONS,
@@ -73,27 +83,15 @@ const PALETTE_PRESETS: ColorPalettePreset[] = [
 const COLOR_GAMUT = [
   { name: 'Negro', nameEn: 'Black', hex: '#000000' },
   { name: 'Grafito', nameEn: 'Graphite', hex: '#18181B' },
-  { name: 'Pizarra', nameEn: 'Slate', hex: '#3F3F46' },
   { name: 'Platino', nameEn: 'Platinum', hex: '#A1A1AA' },
   { name: 'Blanco', nameEn: 'White', hex: '#FFFFFF' },
   { name: 'Ámbar', nameEn: 'Amber', hex: '#F59E0B' },
-  { name: 'Oro', nameEn: 'Gold', hex: '#EAB308' },
   { name: 'Coral', nameEn: 'Coral', hex: '#F43F5E' },
-  { name: 'Rojo', nameEn: 'Red', hex: '#DC2626' },
-  { name: 'Terracota', nameEn: 'Terracotta', hex: '#9A3412' },
-  { name: 'Naranja', nameEn: 'Orange', hex: '#EA580C' },
   { name: 'Esmeralda', nameEn: 'Emerald', hex: '#10B981' },
-  { name: 'Menta', nameEn: 'Mint', hex: '#34D399' },
-  { name: 'Oliva', nameEn: 'Olive', hex: '#65A30D' },
-  { name: 'Bosque', nameEn: 'Forest', hex: '#065F46' },
   { name: 'Azul Vivo', nameEn: 'Bright Blue', hex: '#3B82F6' },
   { name: 'Cian', nameEn: 'Cyan', hex: '#38BDF8' },
-  { name: 'Cobalto', nameEn: 'Cobalt', hex: '#1D4ED8' },
-  { name: 'Azul Noche', nameEn: 'Midnight Blue', hex: '#1E3A8A' },
   { name: 'Violeta', nameEn: 'Violet', hex: '#8B5CF6' },
-  { name: 'Púrpura', nameEn: 'Purple', hex: '#A855F7' },
-  { name: 'Fucsia', nameEn: 'Fuchsia', hex: '#EC4899' },
-  { name: 'Rosa', nameEn: 'Pink', hex: '#F472B6' },
+  { name: 'Terracota', nameEn: 'Terracotta', hex: '#9A3412' },
   { name: 'Turquesa', nameEn: 'Teal', hex: '#06B6D4' },
 ];
 
@@ -151,14 +149,14 @@ const HexInputField: React.FC<HexInputFieldProps> = ({ id, label, value, isEn, o
   };
 
   return (
-    <div className="rounded-2xl bg-[#080809] border border-white/[0.1] p-3.5 space-y-2.5">
+    <div className="rounded-xl bg-[#080809] border border-white/[0.08] p-3 space-y-2">
       <label htmlFor={id} className="block text-[11px] font-medium text-zinc-400">
         {label}
       </label>
 
-      <div className="flex items-center gap-2.5">
+      <div className="flex items-center gap-2">
         <label
-          className="relative flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-xl border border-white/20 shadow-inner"
+          className="relative flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-lg border border-white/20"
           style={{ backgroundColor: value }}
         >
           <input
@@ -179,7 +177,7 @@ const HexInputField: React.FC<HexInputFieldProps> = ({ id, label, value, isEn, o
           maxLength={7}
           spellCheck={false}
           aria-label={isEn ? `HEX code for ${label}` : `Código HEX para ${label}`}
-          className="w-full min-w-0 rounded-xl bg-[#101013] px-3 py-2 text-xs font-mono tracking-wider text-white border border-white/[0.08] focus:border-white/40 focus:outline-none uppercase"
+          className="w-full min-w-0 rounded-lg bg-[#101013] px-2.5 py-1.5 text-xs font-mono tracking-wider text-white border border-white/[0.08] focus:border-white/40 focus:outline-none uppercase"
         />
       </div>
     </div>
@@ -189,6 +187,10 @@ const HexInputField: React.FC<HexInputFieldProps> = ({ id, label, value, isEn, o
 export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId }) => {
   const { language, currency, setCurrency, formatFromHnl } = useLocale();
   const isEn = language === 'en';
+
+  const [step, setStep] = useState<1 | 2 | 3>(1);
+  const [showCustomHex, setShowCustomHex] = useState(false);
+  const [showMobilePreview, setShowMobilePreview] = useState(false);
 
   // Core quote configuration (starting from L 3,500)
   const [projectTypeId, setProjectTypeId] = useState<string>('landing');
@@ -220,6 +222,7 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
       const exists = QUOTE_PROJECT_TYPES.some((t) => t.id === preselectedTypeId);
       setProjectTypeId(exists ? preselectedTypeId : 'corporativo');
       setSubmitted(false);
+      setStep(1);
     }
   }, [preselectedTypeId]);
 
@@ -359,24 +362,143 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
     setSubmitted(false);
     setCopied(false);
     setFormError('');
+    setStep(1);
   };
 
+  const previewMarkup = (
+    <div
+      className={`overflow-hidden rounded-2xl border transition-colors duration-200 ${activeFont.className}`}
+      style={{
+        backgroundColor: bgHex,
+        borderColor: previewBorder,
+        color: previewText,
+      }}
+    >
+      {/* Mini Browser Top Bar */}
+      <div
+        className="flex items-center justify-between px-4 py-2.5 border-b text-[10px]"
+        style={{ borderColor: previewBorder }}
+      >
+        <span className="font-bold tracking-tight truncate">{brandLabel}</span>
+        <div className="flex items-center gap-3" style={{ color: previewMuted }}>
+          <span>{isEn ? 'Home' : 'Inicio'}</span>
+          <span>
+            {activeType.id === 'ecommerce'
+              ? isEn
+                ? 'Catalog'
+                : 'Catálogo'
+              : activeType.id === 'amedida' || activeType.id === 'appmovil'
+              ? isEn
+                ? 'Dashboard'
+                : 'Panel'
+              : isEn
+              ? 'Services'
+              : 'Servicios'}
+          </span>
+          <span
+            className="rounded-full px-2.5 py-0.5 font-semibold"
+            style={{ backgroundColor: accentHex, color: accentText }}
+          >
+            {activeType.id === 'ecommerce'
+              ? isEn
+                ? 'Shop'
+                : 'Tienda'
+              : isEn
+              ? 'Contact'
+              : 'Contacto'}
+          </span>
+        </div>
+      </div>
+
+      {/* Dynamic Hero Preview */}
+      <div className="p-4 sm:p-5 space-y-3.5">
+        <div className="space-y-1.5">
+          <span
+            className="inline-block text-[10px] font-mono uppercase tracking-wider"
+            style={{ color: accentHex }}
+          >
+            {getTypeLabel(activeType)}
+          </span>
+          <h4 className="text-base sm:text-lg font-bold tracking-tight leading-tight">
+            {activeType.id === 'ecommerce'
+              ? isEn
+                ? `Shop direct at ${brandLabel}`
+                : `Compra directo en ${brandLabel}`
+              : activeType.id === 'appmovil' || activeType.id === 'amedida'
+              ? isEn
+                ? `${brandLabel}, all under control`
+                : `${brandLabel}, todo bajo control`
+              : isEn
+              ? `Elevate ${brandLabel}'s presence`
+              : `Eleva la presencia de ${brandLabel}`}
+          </h4>
+          <p className="text-[11px] leading-relaxed" style={{ color: previewMuted }}>
+            {getTypeDesc(activeType)}
+          </p>
+        </div>
+
+        {/* Surface Cards Preview */}
+        <div className="grid grid-cols-2 gap-2.5">
+          {[
+            activeType.id === 'ecommerce'
+              ? { title: isEn ? 'Product 01' : 'Producto 01', sub: formatMoney(850) }
+              : {
+                  title: isEn ? 'Service 01' : 'Servicio 01',
+                  sub: isEn ? 'Tailored scope' : 'Medida real',
+                },
+            activeType.id === 'ecommerce'
+              ? { title: isEn ? 'Product 02' : 'Producto 02', sub: formatMoney(1290) }
+              : {
+                  title: isEn ? 'Result' : 'Resultado',
+                  sub: isEn ? 'Fast load' : 'Carga rápida',
+                },
+          ].map((card) => (
+            <div
+              key={card.title}
+              className="rounded-xl p-2.5 border"
+              style={{
+                backgroundColor: surfaceHex,
+                borderColor: previewBorder,
+                color: surfaceText,
+              }}
+            >
+              <div
+                className="h-1 w-5 rounded-full mb-1.5"
+                style={{ backgroundColor: accentHex }}
+              />
+              <div className="text-[11px] font-semibold">{card.title}</div>
+              <div className="text-[10px] mt-0.5" style={{ color: surfaceMuted }}>
+                {card.sub}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+
+  const steps = [
+    { id: 1 as const, label: isEn ? '1. Project' : '1. Proyecto' },
+    { id: 2 as const, label: isEn ? '2. Style & Extras' : '2. Estilo y Extras' },
+    { id: 3 as const, label: isEn ? '3. Send Quote' : '3. Enviar' },
+  ];
+
   return (
-    <section id="cotizar" className="bg-[#080809] text-zinc-100 py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl px-6">
+    <section id="cotizar" className="bg-[#080809] text-zinc-100 py-16 sm:py-24">
+      <div className="mx-auto max-w-5xl px-6">
         {/* Header + Currency Toggle */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
           <div>
-            <p className="text-xs uppercase tracking-[0.2em] text-zinc-400 font-semibold mb-2.5">
+            <p className="text-xs uppercase tracking-[0.2em] text-zinc-400 font-semibold mb-2">
               {isEn
-                ? `Estimator from ${formatMoney(3500)}`
-                : `Cotizador desde ${formatMoney(3500)}`}
+                ? `Quick estimator · From ${formatMoney(3500)}`
+                : `Cotizador simple · Desde ${formatMoney(3500)}`}
             </p>
             <h2
               className="text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-white leading-[1.08]"
               style={{ textWrap: 'balance' }}
             >
-              {isEn ? 'Build the foundation of your website' : 'Arma las bases de tu sitio web'}
+              {isEn ? 'Quote your project in 3 steps' : 'Cotiza tu proyecto en 3 pasos'}
             </h2>
           </div>
 
@@ -402,723 +524,660 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* LEFT COLUMN: Site Foundation Builder */}
-          <div className="lg:col-span-7 space-y-5">
-            {/* 01. Tipo de proyecto */}
-            <div className="rounded-3xl bg-[#101013] border border-white/[0.08] p-6">
-              <div className="flex items-center justify-between gap-3 mb-4">
-                <h3 className="text-sm font-semibold text-white">
-                  {isEn ? '01. Project type' : '01. Tipo de proyecto'}
-                </h3>
-                <span className="text-[11px] font-mono text-zinc-400">
-                  {isEn ? `From ${formatMoney(3500)}` : `Desde ${formatMoney(3500)}`}
-                </span>
-              </div>
+        {/* Stepper Bar */}
+        <div className="mb-6 grid grid-cols-3 gap-2 rounded-2xl bg-[#101013] border border-white/[0.08] p-1.5">
+          {steps.map((s) => {
+            const active = step === s.id;
+            const completed = step > s.id;
+            return (
+              <button
+                key={s.id}
+                type="button"
+                onClick={() => {
+                  setSubmitted(false);
+                  setStep(s.id);
+                }}
+                className={`rounded-xl px-3 py-2.5 text-xs sm:text-sm font-semibold transition-all text-center whitespace-nowrap cursor-pointer ${
+                  active
+                    ? 'bg-white text-zinc-950 shadow-sm'
+                    : completed
+                    ? 'text-zinc-200 hover:bg-white/[0.06]'
+                    : 'text-zinc-400 hover:text-zinc-200'
+                }`}
+              >
+                {s.label}
+              </button>
+            );
+          })}
+        </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {QUOTE_PROJECT_TYPES.map((type) => {
-                  const selected = projectTypeId === type.id;
-                  return (
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* LEFT COLUMN: Active Step Card */}
+          <div className="lg:col-span-7">
+            <div className="rounded-3xl bg-[#101013] border border-white/[0.08] p-5 sm:p-7 space-y-6">
+              {step === 1 && (
+                <>
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-3.5">
+                      <h3 className="text-sm sm:text-base font-semibold text-white">
+                        {isEn ? 'What are we building?' : '¿Qué tipo de proyecto necesitas?'}
+                      </h3>
+                      <span className="text-[11px] font-mono text-zinc-400">
+                        {isEn ? `From ${formatMoney(3500)}` : `Desde ${formatMoney(3500)}`}
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      {QUOTE_PROJECT_TYPES.map((type) => {
+                        const selected = projectTypeId === type.id;
+                        return (
+                          <button
+                            key={type.id}
+                            type="button"
+                            onClick={() => setProjectTypeId(type.id)}
+                            className={`rounded-2xl p-4 text-left transition-all border cursor-pointer ${
+                              selected
+                                ? 'bg-white text-zinc-950 border-white'
+                                : 'bg-[#080809] text-zinc-200 border-white/[0.1] hover:border-white/30'
+                            }`}
+                          >
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="text-sm font-semibold">{getTypeLabel(type)}</span>
+                              <span
+                                className={`text-xs font-mono tabular-nums font-semibold ${
+                                  selected ? 'text-zinc-900' : 'text-zinc-300'
+                                }`}
+                              >
+                                {formatMoney(type.baseHnl)}
+                              </span>
+                            </div>
+                            <p
+                              className={`mt-1 text-xs leading-relaxed ${
+                                selected ? 'text-zinc-700' : 'text-zinc-400'
+                              }`}
+                            >
+                              {getTypeDesc(type)}
+                            </p>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div>
+                    <h3 className="text-sm font-semibold text-white mb-3">
+                      {isEn ? 'How big is the project?' : '¿Qué tamaño tendrá tu sitio?'}
+                    </h3>
+                    <div className="grid grid-cols-3 gap-2.5">
+                      {QUOTE_PAGE_SCALES.map((scale) => {
+                        const selected = scale.id === pageScaleId;
+                        return (
+                          <button
+                            key={scale.id}
+                            type="button"
+                            onClick={() => setPageScaleId(scale.id)}
+                            className={`rounded-2xl p-3.5 text-left transition-all border cursor-pointer ${
+                              selected
+                                ? 'bg-white text-zinc-950 border-white'
+                                : 'bg-[#080809] text-zinc-300 border-white/[0.1] hover:border-white/30'
+                            }`}
+                          >
+                            <div className="text-xs sm:text-sm font-semibold">
+                              {getScaleLabel(scale)}
+                            </div>
+                            <div
+                              className={`mt-0.5 text-[11px] font-mono tabular-nums ${
+                                selected ? 'text-zinc-700' : 'text-zinc-400'
+                              }`}
+                            >
+                              {getScaleScreens(scale)}
+                            </div>
+                            <div
+                              className={`mt-1.5 text-[11px] font-mono tabular-nums ${
+                                selected ? 'text-zinc-900 font-semibold' : 'text-zinc-500'
+                              }`}
+                            >
+                              {scale.extraHnl === 0
+                                ? isEn
+                                  ? 'Included'
+                                  : 'Incluido'
+                                : `+${formatMoney(scale.extraHnl)}`}
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div className="flex justify-end pt-2">
                     <button
-                      key={type.id}
                       type="button"
-                      onClick={() => setProjectTypeId(type.id)}
-                      className={`rounded-2xl p-4 text-left transition-all border cursor-pointer ${
-                        selected
-                          ? 'bg-white text-zinc-950 border-white'
-                          : 'bg-[#080809] text-zinc-200 border-white/[0.1] hover:border-white/30'
-                      }`}
+                      onClick={() => setStep(2)}
+                      className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 backdrop-blur-md px-6 py-3 text-xs sm:text-sm font-semibold text-white hover:bg-white/20 hover:border-white/45 transition-all cursor-pointer"
                     >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-sm font-semibold">{getTypeLabel(type)}</span>
-                        <span
-                          className={`text-xs font-mono tabular-nums font-semibold ${
-                            selected ? 'text-zinc-900' : 'text-zinc-300'
+                      <span>{isEn ? 'Next: Style & Extras' : 'Siguiente: Estilo y Extras'}</span>
+                      <ArrowRight className="h-4 w-4" />
+                    </button>
+                  </div>
+                </>
+              )}
+
+              {step === 2 && (
+                <>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <p className="text-xs font-medium text-zinc-400 mb-2">
+                        {isEn ? 'Visual tier' : 'Nivel visual'}
+                      </p>
+                      <div className="grid grid-cols-3 gap-2">
+                        {QUOTE_DESIGN_TIERS.map((tier) => {
+                          const selected = tier.id === designTierId;
+                          return (
+                            <button
+                              key={tier.id}
+                              type="button"
+                              onClick={() => setDesignTierId(tier.id)}
+                              className={`rounded-xl px-2.5 py-2.5 text-center text-xs font-medium transition-all border cursor-pointer ${
+                                selected
+                                  ? 'bg-white text-zinc-950 border-white font-semibold'
+                                  : 'bg-[#080809] text-zinc-300 border-white/[0.1] hover:border-white/30'
+                              }`}
+                            >
+                              {getTierLabel(tier).split(' ')[0]}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    <div>
+                      <p className="text-xs font-medium text-zinc-400 mb-2">
+                        {isEn ? 'Base typography' : 'Tipografía base'}
+                      </p>
+                      <div className="grid grid-cols-3 gap-2">
+                        {FONT_STYLES.map((font) => {
+                          const selected = font.id === fontStyleId;
+                          return (
+                            <button
+                              key={font.id}
+                              type="button"
+                              onClick={() => setFontStyleId(font.id)}
+                              className={`rounded-xl px-2.5 py-2.5 text-center text-xs font-medium transition-all border cursor-pointer ${
+                                selected
+                                  ? 'bg-white text-zinc-950 border-white font-semibold'
+                                  : 'bg-[#080809] text-zinc-300 border-white/[0.1] hover:border-white/30'
+                              }`}
+                            >
+                              {isEn ? font.labelEn : font.label}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <p className="text-xs font-medium text-zinc-400 mb-2.5">
+                      {isEn ? 'Optional add-ons' : 'Extras opcionales'}
+                    </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      {QUOTE_ADDONS.map((addon) => {
+                        const active = selectedAddons.includes(addon.id);
+                        return (
+                          <button
+                            key={addon.id}
+                            type="button"
+                            onClick={() => toggleAddon(addon.id)}
+                            className={`flex items-center justify-between gap-2 rounded-2xl px-4 py-3 text-left text-xs transition-all border cursor-pointer ${
+                              active
+                                ? 'bg-white/[0.1] text-white border-white/45'
+                                : 'bg-[#080809] text-zinc-300 border-white/[0.1] hover:border-white/30'
+                            }`}
+                          >
+                            <span className="truncate font-medium">{getAddonLabel(addon)}</span>
+                            <span className="font-mono tabular-nums text-[11px] text-zinc-400 shrink-0">
+                              +{formatMoney(addon.priceHnl)}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Clean Color Palette Selector */}
+                  <div className="space-y-3 pt-2 border-t border-white/[0.06]">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="text-xs font-medium text-zinc-400">
+                        {isEn ? 'Suggested color style' : 'Paleta de colores sugerida'}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => setShowCustomHex((prev) => !prev)}
+                        className="inline-flex items-center gap-1.5 text-[11px] font-medium text-zinc-300 hover:text-white transition-colors cursor-pointer"
+                      >
+                        <Palette className="h-3.5 w-3.5" />
+                        <span>
+                          {showCustomHex
+                            ? isEn
+                              ? 'Hide custom HEX'
+                              : 'Ocultar HEX'
+                            : isEn
+                            ? 'Customize HEX colors'
+                            : 'Personalizar HEX'}
+                        </span>
+                        <ChevronDown
+                          className={`h-3.5 w-3.5 transition-transform ${
+                            showCustomHex ? 'rotate-180' : ''
                           }`}
-                        >
-                          {formatMoney(type.baseHnl)}
+                        />
+                      </button>
+                    </div>
+
+                    <div className="flex flex-wrap gap-2">
+                      {PALETTE_PRESETS.map((preset) => {
+                        const isActive =
+                          bgHex === preset.bgHex &&
+                          surfaceHex === preset.surfaceHex &&
+                          accentHex === preset.accentHex;
+                        return (
+                          <button
+                            key={preset.id}
+                            type="button"
+                            onClick={() => applyPreset(preset)}
+                            className={`inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-medium transition-all border cursor-pointer ${
+                              isActive
+                                ? 'bg-white text-zinc-950 border-white font-semibold'
+                                : 'bg-[#080809] text-zinc-300 border-white/[0.1] hover:border-white/30'
+                            }`}
+                          >
+                            <span className="flex items-center -space-x-1">
+                              <span
+                                className="h-3 w-3 rounded-full ring-1 ring-white/20"
+                                style={{ backgroundColor: preset.bgHex }}
+                              />
+                              <span
+                                className="h-3 w-3 rounded-full ring-1 ring-white/20"
+                                style={{ backgroundColor: preset.accentHex }}
+                              />
+                            </span>
+                            <span>{isEn ? preset.nameEn : preset.name}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    {showCustomHex && (
+                      <div className="rounded-2xl bg-[#080809] border border-white/[0.08] p-4 space-y-4">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="inline-flex rounded-xl bg-[#101013] border border-white/[0.08] p-1">
+                            {(
+                              [
+                                { id: 'accent', label: isEn ? 'Accent' : 'Acento' },
+                                { id: 'bg', label: isEn ? 'Background' : 'Fondo' },
+                                { id: 'surface', label: isEn ? 'Cards' : 'Tarjetas' },
+                              ] as const
+                            ).map((tab) => (
+                              <button
+                                key={tab.id}
+                                type="button"
+                                onClick={() => setColorTarget(tab.id)}
+                                className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-colors cursor-pointer ${
+                                  colorTarget === tab.id
+                                    ? 'bg-white text-zinc-950'
+                                    : 'text-zinc-400 hover:text-white'
+                                }`}
+                              >
+                                {tab.label}
+                              </button>
+                            ))}
+                          </div>
+
+                          <button
+                            type="button"
+                            onClick={() => applyPreset(PALETTE_PRESETS[0])}
+                            className="inline-flex items-center gap-1 text-[11px] text-zinc-400 hover:text-white cursor-pointer"
+                          >
+                            <RotateCcw className="h-3 w-3" />
+                            <span>{isEn ? 'Reset' : 'Reiniciar'}</span>
+                          </button>
+                        </div>
+
+                        <div className="grid grid-cols-6 sm:grid-cols-12 gap-2">
+                          {COLOR_GAMUT.map((c) => (
+                            <button
+                              key={c.hex}
+                              type="button"
+                              title={`${isEn ? c.nameEn : c.name} (${c.hex})`}
+                              onClick={() => {
+                                if (colorTarget === 'accent') setAccentHex(c.hex);
+                                if (colorTarget === 'bg') setBgHex(c.hex);
+                                if (colorTarget === 'surface') setSurfaceHex(c.hex);
+                              }}
+                              className="aspect-square rounded-lg ring-1 ring-white/15 transition-transform hover:scale-105 cursor-pointer"
+                              style={{ backgroundColor: c.hex }}
+                            />
+                          ))}
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                          <HexInputField
+                            id="hex-bg"
+                            label={isEn ? 'Background' : 'Fondo'}
+                            value={bgHex}
+                            isEn={isEn}
+                            onChange={setBgHex}
+                          />
+                          <HexInputField
+                            id="hex-surface"
+                            label={isEn ? 'Cards' : 'Tarjetas'}
+                            value={surfaceHex}
+                            isEn={isEn}
+                            onChange={setSurfaceHex}
+                          />
+                          <HexInputField
+                            id="hex-accent"
+                            label={isEn ? 'Accent' : 'Acento'}
+                            value={accentHex}
+                            isEn={isEn}
+                            onChange={setAccentHex}
+                          />
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="flex items-center justify-between gap-3 pt-2">
+                    <button
+                      type="button"
+                      onClick={() => setStep(1)}
+                      className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition-colors cursor-pointer"
+                    >
+                      <ArrowLeft className="h-4 w-4" />
+                      <span>{isEn ? 'Back' : 'Atrás'}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setStep(3)}
+                      className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 backdrop-blur-md px-6 py-3 text-xs sm:text-sm font-semibold text-white hover:bg-white/20 hover:border-white/45 transition-all cursor-pointer"
+                    >
+                      <span>{isEn ? 'Next: Contact & Send' : 'Siguiente: Enviar'}</span>
+                      <ArrowRight className="h-4 w-4" />
+                    </button>
+                  </div>
+                </>
+              )}
+
+              {step === 3 && (
+                <>
+                  {submitted ? (
+                    <div className="space-y-4 py-2">
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-zinc-950">
+                          <Check className="h-5 w-5" />
+                        </div>
+                        <span className="font-mono text-xs text-zinc-300">
+                          {isEn ? `Ref ${referenceFolio}` : `Folio ${referenceFolio}`}
                         </span>
                       </div>
-                      <p
-                        className={`mt-1 text-xs ${
-                          selected ? 'text-zinc-700' : 'text-zinc-400'
-                        }`}
-                      >
-                        {getTypeDesc(type)}
-                      </p>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
 
-            {/* 02. Estructura, acabado y módulos */}
-            <div className="rounded-3xl bg-[#101013] border border-white/[0.08] p-6 space-y-5">
-              <div>
-                <h3 className="text-sm font-semibold text-white mb-3">
-                  {isEn ? '02. Views & style' : '02. Vistas y estilo'}
-                </h3>
-                <div className="grid grid-cols-3 gap-2.5">
-                  {QUOTE_PAGE_SCALES.map((scale) => {
-                    const selected = scale.id === pageScaleId;
-                    return (
-                      <button
-                        key={scale.id}
-                        type="button"
-                        onClick={() => setPageScaleId(scale.id)}
-                        className={`rounded-2xl p-3.5 text-left transition-all border cursor-pointer ${
-                          selected
-                            ? 'bg-white text-zinc-950 border-white'
-                            : 'bg-[#080809] text-zinc-300 border-white/[0.1] hover:border-white/30'
-                        }`}
-                      >
-                        <div className="text-xs sm:text-sm font-semibold">{getScaleLabel(scale)}</div>
-                        <div
-                          className={`mt-0.5 text-[11px] font-mono tabular-nums ${
-                            selected ? 'text-zinc-700' : 'text-zinc-400'
-                          }`}
-                        >
-                          {getScaleScreens(scale)}
-                        </div>
-                        <div
-                          className={`mt-1.5 text-[11px] font-mono tabular-nums ${
-                            selected ? 'text-zinc-900 font-semibold' : 'text-zinc-500'
-                          }`}
-                        >
-                          {scale.extraHnl === 0
-                            ? isEn
-                              ? 'Included'
-                              : 'Incluido'
-                            : `+${formatMoney(scale.extraHnl)}`}
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
+                      <div>
+                        <h3 className="text-xl font-bold text-white">
+                          {isEn ? `Quote ready, ${name}` : `Cotización lista, ${name}`}
+                        </h3>
+                        <p className="mt-1.5 text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                          {isEn ? (
+                            <>
+                              We saved your{' '}
+                              <span className="text-white font-medium">
+                                {getTypeLabel(activeType)}
+                              </span>{' '}
+                              estimate. We&apos;ll message <span className="text-white">{phone}</span>{' '}
+                              within 24 hours.
+                            </>
+                          ) : (
+                            <>
+                              Guardamos tu cotización de{' '}
+                              <span className="text-white font-medium">
+                                {getTypeLabel(activeType)}
+                              </span>
+                              . Te escribimos a <span className="text-white">{phone}</span> en
+                              menos de 24 horas.
+                            </>
+                          )}
+                        </p>
+                      </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <p className="text-xs font-medium text-zinc-400 mb-2">
-                    {isEn ? 'Visual tier' : 'Nivel visual'}
-                  </p>
-                  <div className="grid grid-cols-3 gap-2">
-                    {QUOTE_DESIGN_TIERS.map((tier) => {
-                      const selected = tier.id === designTierId;
-                      return (
+                      <div className="flex flex-wrap items-center gap-3 pt-1">
                         <button
-                          key={tier.id}
                           type="button"
-                          onClick={() => setDesignTierId(tier.id)}
-                          className={`rounded-xl px-2.5 py-2.5 text-center text-xs font-medium transition-all border cursor-pointer ${
-                            selected
-                              ? 'bg-white text-zinc-950 border-white font-semibold'
-                              : 'bg-[#080809] text-zinc-300 border-white/[0.1] hover:border-white/30'
-                          }`}
+                          onClick={handleCopySummary}
+                          className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 hover:border-white/45 px-5 py-2.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
                         >
-                          {getTierLabel(tier).split(' ')[0]}
+                          <Copy className="h-4 w-4" />
+                          <span>
+                            {copied
+                              ? isEn
+                                ? 'Copied'
+                                : 'Copiado'
+                              : isEn
+                              ? 'Copy summary'
+                              : 'Copiar resumen'}
+                          </span>
                         </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                <div>
-                  <p className="text-xs font-medium text-zinc-400 mb-2">
-                    {isEn ? 'Base typography' : 'Tipografía base'}
-                  </p>
-                  <div className="grid grid-cols-3 gap-2">
-                    {FONT_STYLES.map((font) => {
-                      const selected = font.id === fontStyleId;
-                      return (
                         <button
-                          key={font.id}
                           type="button"
-                          onClick={() => setFontStyleId(font.id)}
-                          className={`rounded-xl px-2.5 py-2.5 text-center text-xs font-medium transition-all border cursor-pointer ${
-                            selected
-                              ? 'bg-white text-zinc-950 border-white font-semibold'
-                              : 'bg-[#080809] text-zinc-300 border-white/[0.1] hover:border-white/30'
-                          }`}
+                          onClick={resetQuote}
+                          className="rounded-full px-3 py-2.5 text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition-colors cursor-pointer"
                         >
-                          {isEn ? font.labelEn : font.label}
+                          {isEn ? 'Edit quote' : 'Editar cotización'}
                         </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
+                      </div>
+                    </div>
+                  ) : (
+                    <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+                      <div>
+                        <h3 className="text-base font-semibold text-white">
+                          {isEn ? 'Where should we send your proposal?' : '¿Dónde enviamos tu propuesta?'}
+                        </h3>
+                        <p className="mt-0.5 text-xs text-zinc-400">
+                          {isEn
+                            ? 'No commitments. We reply in under 24 hours.'
+                            : 'Sin compromiso. Respondemos en menos de 24 horas.'}
+                        </p>
+                      </div>
 
-              <div>
-                <p className="text-xs font-medium text-zinc-400 mb-2.5">
-                  {isEn ? 'Optional features' : 'Funciones opcionales'}
-                </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  {QUOTE_ADDONS.map((addon) => {
-                    const active = selectedAddons.includes(addon.id);
-                    return (
-                      <button
-                        key={addon.id}
-                        type="button"
-                        onClick={() => toggleAddon(addon.id)}
-                        className={`flex items-center justify-between gap-2 rounded-2xl px-4 py-3 text-left text-xs transition-all border cursor-pointer ${
-                          active
-                            ? 'bg-white/[0.08] text-white border-white/50'
-                            : 'bg-[#080809] text-zinc-300 border-white/[0.1] hover:border-white/30'
-                        }`}
-                      >
-                        <span className="truncate font-medium">{getAddonLabel(addon)}</span>
-                        <span className="font-mono tabular-nums text-[11px] text-zinc-400 shrink-0">
-                          +{formatMoney(addon.priceHnl)}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                          <label htmlFor="quote-name" className="block text-xs text-zinc-400 mb-1">
+                            {isEn ? 'Name *' : 'Nombre *'}
+                          </label>
+                          <input
+                            id="quote-name"
+                            type="text"
+                            value={name}
+                            onChange={(e) => setName(e.target.value)}
+                            placeholder="Carlos Mendoza"
+                            className="w-full rounded-xl bg-[#080809] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-600 border border-white/[0.1] focus:border-white/40 focus:outline-none"
+                          />
+                        </div>
+                        <div>
+                          <label htmlFor="quote-company" className="block text-xs text-zinc-400 mb-1">
+                            {isEn ? 'Brand name' : 'Nombre de tu marca'}
+                          </label>
+                          <input
+                            id="quote-company"
+                            type="text"
+                            value={company}
+                            onChange={(e) => setCompany(e.target.value)}
+                            placeholder={isEn ? 'Valley Roasters' : 'Café del Valle'}
+                            className="w-full rounded-xl bg-[#080809] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-600 border border-white/[0.1] focus:border-white/40 focus:outline-none"
+                          />
+                        </div>
+                      </div>
 
-            {/* 03. Paleta de colores con base HEX */}
-            <div className="rounded-3xl bg-[#101013] border border-white/[0.08] p-6 space-y-5">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <h3 className="text-sm font-semibold text-white">
-                    {isEn ? '03. Color palette (HEX base)' : '03. Paleta de colores (Base HEX)'}
-                  </h3>
-                  <p className="mt-0.5 text-xs text-zinc-400">
-                    {isEn
-                      ? 'Pick a preset or enter your HEX codes to preview how your site would look.'
-                      : 'Elige una combinación o escribe tus códigos HEX para ver cómo luciría.'}
-                  </p>
-                </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                          <label htmlFor="quote-email" className="block text-xs text-zinc-400 mb-1">
+                            {isEn ? 'Email *' : 'Correo *'}
+                          </label>
+                          <input
+                            id="quote-email"
+                            type="email"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            placeholder={isEn ? 'name@company.com' : 'nombre@empresa.com'}
+                            className="w-full rounded-xl bg-[#080809] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-600 border border-white/[0.1] focus:border-white/40 focus:outline-none"
+                          />
+                        </div>
+                        <div>
+                          <label htmlFor="quote-phone" className="block text-xs text-zinc-400 mb-1">
+                            WhatsApp *
+                          </label>
+                          <input
+                            id="quote-phone"
+                            type="tel"
+                            value={phone}
+                            onChange={(e) => setPhone(e.target.value)}
+                            placeholder="+504 9999-9999"
+                            className="w-full rounded-xl bg-[#080809] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-600 border border-white/[0.1] focus:border-white/40 focus:outline-none"
+                          />
+                        </div>
+                      </div>
 
-                <button
-                  type="button"
-                  onClick={() => applyPreset(PALETTE_PRESETS[0])}
-                  className="inline-flex items-center gap-1.5 text-[11px] text-zinc-400 hover:text-white transition-colors cursor-pointer"
-                >
-                  <RotateCcw className="h-3 w-3" />
-                  <span>{isEn ? 'Reset' : 'Reiniciar'}</span>
-                </button>
-              </div>
-
-              {/* Preset swatches */}
-              <div className="flex flex-wrap gap-2">
-                {PALETTE_PRESETS.map((preset) => {
-                  const isActive =
-                    bgHex === preset.bgHex &&
-                    surfaceHex === preset.surfaceHex &&
-                    accentHex === preset.accentHex;
-                  return (
-                    <button
-                      key={preset.id}
-                      type="button"
-                      onClick={() => applyPreset(preset)}
-                      className={`inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-medium transition-all border cursor-pointer ${
-                        isActive
-                          ? 'bg-white text-zinc-950 border-white font-semibold'
-                          : 'bg-[#080809] text-zinc-300 border-white/[0.1] hover:border-white/30'
-                      }`}
-                    >
-                      <span className="flex items-center -space-x-1">
-                        <span
-                          className="h-3 w-3 rounded-full ring-1 ring-white/20"
-                          style={{ backgroundColor: preset.bgHex }}
+                      <div>
+                        <label htmlFor="quote-notes" className="block text-xs text-zinc-400 mb-1">
+                          {isEn ? 'Notes (optional)' : 'Notas adicionales (opcional)'}
+                        </label>
+                        <input
+                          id="quote-notes"
+                          type="text"
+                          value={notes}
+                          onChange={(e) => setNotes(e.target.value)}
+                          placeholder={
+                            isEn
+                              ? 'E.g. 20-product catalog and WhatsApp orders'
+                              : 'Ej. Catálogo de 20 productos y pedidos por WhatsApp'
+                          }
+                          className="w-full rounded-xl bg-[#080809] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-600 border border-white/[0.1] focus:border-white/40 focus:outline-none"
                         />
-                        <span
-                          className="h-3 w-3 rounded-full ring-1 ring-white/20"
-                          style={{ backgroundColor: preset.accentHex }}
-                        />
-                      </span>
-                      <span>{isEn ? preset.nameEn : preset.name}</span>
-                    </button>
-                  );
-                })}
-              </div>
+                      </div>
 
-              {/* Full Color Gamut Spectrum Picker */}
-              <div className="space-y-3 pt-2 border-t border-white/[0.06]">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                  <span className="text-xs font-medium text-zinc-300">
-                    {isEn
-                      ? 'Full color gamut (click to apply to):'
-                      : 'Gama completa de colores (clic para aplicar a):'}
-                  </span>
-                  <div className="inline-flex rounded-xl bg-[#080809] border border-white/[0.1] p-1 self-start sm:self-auto">
-                    <button
-                      type="button"
-                      onClick={() => setColorTarget('accent')}
-                      className={`rounded-lg px-3 py-1 text-[11px] font-semibold transition-colors cursor-pointer ${
-                        colorTarget === 'accent'
-                          ? 'bg-white text-zinc-950'
-                          : 'text-zinc-400 hover:text-white'
-                      }`}
-                    >
-                      {isEn ? 'Accent' : 'Acento'}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setColorTarget('bg')}
-                      className={`rounded-lg px-3 py-1 text-[11px] font-semibold transition-colors cursor-pointer ${
-                        colorTarget === 'bg'
-                          ? 'bg-white text-zinc-950'
-                          : 'text-zinc-400 hover:text-white'
-                      }`}
-                    >
-                      {isEn ? 'Background' : 'Fondo'}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setColorTarget('surface')}
-                      className={`rounded-lg px-3 py-1 text-[11px] font-semibold transition-colors cursor-pointer ${
-                        colorTarget === 'surface'
-                          ? 'bg-white text-zinc-950'
-                          : 'text-zinc-400 hover:text-white'
-                      }`}
-                    >
-                      {isEn ? 'Cards' : 'Tarjetas'}
-                    </button>
-                  </div>
-                </div>
+                      {formError && (
+                        <p role="alert" className="text-xs text-rose-400">
+                          {formError}
+                        </p>
+                      )}
 
-                <div className="grid grid-cols-6 sm:grid-cols-8 md:grid-cols-12 gap-2">
-                  {COLOR_GAMUT.map((c) => {
-                    const isSelected =
-                      (colorTarget === 'accent' && accentHex === c.hex) ||
-                      (colorTarget === 'bg' && bgHex === c.hex) ||
-                      (colorTarget === 'surface' && surfaceHex === c.hex);
-                    return (
-                      <button
-                        key={c.hex}
-                        type="button"
-                        title={`${isEn ? c.nameEn : c.name} (${c.hex})`}
-                        onClick={() => {
-                          if (colorTarget === 'accent') setAccentHex(c.hex);
-                          if (colorTarget === 'bg') setBgHex(c.hex);
-                          if (colorTarget === 'surface') setSurfaceHex(c.hex);
-                        }}
-                        className={`group relative aspect-square rounded-xl transition-transform hover:scale-105 active:scale-95 shadow-inner cursor-pointer ${
-                          isSelected ? 'ring-2 ring-white ring-offset-2 ring-offset-[#101013]' : 'ring-1 ring-white/15'
-                        }`}
-                        style={{ backgroundColor: c.hex }}
-                      />
-                    );
-                  })}
-                </div>
-              </div>
+                      <div className="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3 pt-2">
+                        <button
+                          type="button"
+                          onClick={() => setStep(2)}
+                          className="inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition-colors py-2 cursor-pointer"
+                        >
+                          <ArrowLeft className="h-4 w-4" />
+                          <span>{isEn ? 'Back' : 'Atrás'}</span>
+                        </button>
 
-              {/* 3 Interactive HEX Pickers */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-                <HexInputField
-                  id="hex-bg"
-                  label={isEn ? 'Primary background' : 'Fondo principal'}
-                  value={bgHex}
-                  isEn={isEn}
-                  onChange={setBgHex}
-                />
-                <HexInputField
-                  id="hex-surface"
-                  label={isEn ? 'Cards / Blocks' : 'Tarjetas / Bloques'}
-                  value={surfaceHex}
-                  isEn={isEn}
-                  onChange={setSurfaceHex}
-                />
-                <HexInputField
-                  id="hex-accent"
-                  label={isEn ? 'Accent color' : 'Color de acento'}
-                  value={accentHex}
-                  isEn={isEn}
-                  onChange={setAccentHex}
-                />
-              </div>
+                        <button
+                          type="submit"
+                          className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 backdrop-blur-md px-7 py-3.5 text-sm font-semibold text-white hover:bg-white/20 hover:border-white/45 transition-all whitespace-nowrap cursor-pointer"
+                        >
+                          <span>{isEn ? 'Send quote' : 'Enviar cotización'}</span>
+                          <Send className="h-4 w-4" />
+                        </button>
+                      </div>
+                    </form>
+                  )}
+                </>
+              )}
             </div>
           </div>
 
-          {/* RIGHT COLUMN: Live Site Preview + Quote Summary & Submit */}
-          <div className="lg:col-span-5 space-y-5 lg:sticky lg:top-24">
-            {/* Live Interactive Website Preview */}
-            <div className="rounded-3xl bg-[#101013] border border-white/[0.08] p-5 space-y-3">
+          {/* RIGHT COLUMN: Clean Summary + Optional Preview */}
+          <div className="lg:col-span-5 space-y-4 lg:sticky lg:top-24">
+            {/* Quote Summary Card */}
+            <div className="rounded-3xl bg-[#101013] border border-white/[0.08] p-6 space-y-4">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs uppercase tracking-[0.16em] text-zinc-400 font-semibold">
+                  {isEn ? 'Estimated investment' : 'Inversión estimada'}
+                </span>
+                <span className="text-xs font-mono text-zinc-300">
+                  {getTypeWeeks(activeType)}
+                </span>
+              </div>
+
+              <div>
+                <div className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white font-mono tabular-nums">
+                  {formattedPrice}
+                </div>
+                <p className="mt-1 text-xs text-zinc-400">
+                  {isEn ? '50% upfront:' : 'Anticipo 50%:'}{' '}
+                  <span className="text-zinc-200 font-mono">{formattedDeposit}</span>
+                </p>
+              </div>
+
+              <dl className="rounded-2xl bg-[#080809] border border-white/[0.06] p-3.5 space-y-1.5 text-xs">
+                <div className="flex items-center justify-between gap-2">
+                  <dt className="text-zinc-400">
+                    {getTypeLabel(activeType)} · {getScaleLabel(activeScale)}
+                  </dt>
+                  <dd className="font-mono tabular-nums text-zinc-200">
+                    {formatMoney(baseAndScaleHnl)}
+                  </dd>
+                </div>
+                {activeTier.multiplier > 1 && (
+                  <div className="flex items-center justify-between gap-2">
+                    <dt className="text-zinc-400">
+                      {isEn ? `${getTierLabel(activeTier)} tier` : `Acabado ${getTierLabel(activeTier)}`}
+                    </dt>
+                    <dd className="font-mono tabular-nums text-zinc-200">
+                      +{formatMoney(baseAndTierHnl - baseAndScaleHnl)}
+                    </dd>
+                  </div>
+                )}
+                {activeAddonItems.map((addon) => (
+                  <div key={addon.id} className="flex items-center justify-between gap-2">
+                    <dt className="text-zinc-400 truncate">+ {getAddonLabel(addon)}</dt>
+                    <dd className="font-mono tabular-nums text-zinc-200 shrink-0">
+                      {formatMoney(addon.priceHnl)}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+
+              {/* Mobile preview toggle button so mobile stays clean */}
+              <button
+                type="button"
+                onClick={() => setShowMobilePreview((prev) => !prev)}
+                className="flex lg:hidden w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#080809] py-2.5 text-xs font-medium text-zinc-200 hover:text-white transition-colors cursor-pointer"
+              >
+                <Eye className="h-3.5 w-3.5" />
+                <span>
+                  {showMobilePreview
+                    ? isEn
+                      ? 'Hide live preview'
+                      : 'Ocultar vista previa'
+                    : isEn
+                    ? 'Show live preview'
+                    : 'Ver vista previa del sitio'}
+                </span>
+              </button>
+
+              {showMobilePreview && <div className="lg:hidden pt-1">{previewMarkup}</div>}
+            </div>
+
+            {/* Desktop Live Site Preview (clean & uncluttered) */}
+            <div className="hidden lg:block rounded-3xl bg-[#101013] border border-white/[0.08] p-5 space-y-3">
               <div className="flex items-center justify-between gap-2 text-xs">
                 <span className="font-semibold text-white">
                   {isEn ? 'Live site preview' : 'Vista previa de tu sitio'}
                 </span>
                 <span className="font-mono text-[11px] text-zinc-400">
-                  {getTypeLabel(activeType)} · {isEn ? activeFont.labelEn : activeFont.label}
+                  {getTypeLabel(activeType)}
                 </span>
               </div>
-
-              {/* Browser Window Mockup */}
-              <div
-                className={`overflow-hidden rounded-2xl border transition-colors duration-200 ${activeFont.className}`}
-                style={{
-                  backgroundColor: bgHex,
-                  borderColor: previewBorder,
-                  color: previewText,
-                }}
-              >
-                {/* Mini Browser Top Bar */}
-                <div
-                  className="flex items-center justify-between px-4 py-2.5 border-b text-[10px]"
-                  style={{ borderColor: previewBorder }}
-                >
-                  <span className="font-bold tracking-tight truncate">{brandLabel}</span>
-                  <div className="flex items-center gap-3" style={{ color: previewMuted }}>
-                    <span>{isEn ? 'Home' : 'Inicio'}</span>
-                    <span>
-                      {activeType.id === 'ecommerce'
-                        ? isEn
-                          ? 'Catalog'
-                          : 'Catálogo'
-                        : activeType.id === 'amedida' || activeType.id === 'appmovil'
-                        ? isEn
-                          ? 'Dashboard'
-                          : 'Panel'
-                        : isEn
-                        ? 'Services'
-                        : 'Servicios'}
-                    </span>
-                    <span
-                      className="rounded-full px-2.5 py-0.5 font-semibold"
-                      style={{ backgroundColor: accentHex, color: accentText }}
-                    >
-                      {activeType.id === 'ecommerce'
-                        ? isEn
-                          ? 'Shop'
-                          : 'Tienda'
-                        : isEn
-                        ? 'Contact'
-                        : 'Contacto'}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Dynamic Hero Preview */}
-                <div className="p-5 space-y-4">
-                  <div className="space-y-2">
-                    <span
-                      className="inline-block text-[10px] font-mono uppercase tracking-wider"
-                      style={{ color: accentHex }}
-                    >
-                      {getTypeLabel(activeType)}
-                    </span>
-                    <h4 className="text-lg font-bold tracking-tight leading-tight">
-                      {activeType.id === 'ecommerce'
-                        ? isEn
-                          ? `Shop direct at ${brandLabel}`
-                          : `Compra directo en ${brandLabel}`
-                        : activeType.id === 'appmovil' || activeType.id === 'amedida'
-                        ? isEn
-                          ? `${brandLabel}, all under control`
-                          : `${brandLabel}, todo bajo control`
-                        : isEn
-                        ? `Elevate ${brandLabel}'s presence`
-                        : `Eleva la presencia de ${brandLabel}`}
-                    </h4>
-                    <p className="text-[11px] leading-relaxed" style={{ color: previewMuted }}>
-                      {getTypeDesc(activeType)}{' '}
-                      {isEn
-                        ? `${getTierLabel(activeTier)} design in your colors.`
-                        : `Diseño ${getTierLabel(activeTier).toLowerCase()} en tus colores.`}
-                    </p>
-                    <div className="pt-1 flex items-center gap-2">
-                      <span
-                        className="inline-flex rounded-full px-3.5 py-1.5 text-[11px] font-semibold"
-                        style={{ backgroundColor: accentHex, color: accentText }}
-                      >
-                        {activeType.id === 'ecommerce'
-                          ? isEn
-                            ? 'View products'
-                            : 'Ver productos'
-                          : isEn
-                          ? 'Quote now'
-                          : 'Cotizar ahora'}
-                      </span>
-                      <span
-                        className="inline-flex rounded-full px-3 py-1.5 text-[11px] border"
-                        style={{ borderColor: previewBorder, color: previewText }}
-                      >
-                        {isEn ? 'Explore' : 'Explorar'}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Surface Cards Preview */}
-                  <div className="grid grid-cols-2 gap-2.5 pt-1">
-                    {[
-                      activeType.id === 'ecommerce'
-                        ? { title: isEn ? 'Product 01' : 'Producto 01', sub: formatMoney(850) }
-                        : {
-                            title: isEn ? 'Service 01' : 'Servicio 01',
-                            sub: isEn ? 'Tailored scope' : 'Medida real',
-                          },
-                      activeType.id === 'ecommerce'
-                        ? { title: isEn ? 'Product 02' : 'Producto 02', sub: formatMoney(1290) }
-                        : {
-                            title: isEn ? 'Result' : 'Resultado',
-                            sub: isEn ? 'Fast load' : 'Carga rápida',
-                          },
-                    ].map((card) => (
-                      <div
-                        key={card.title}
-                        className="rounded-xl p-3 border"
-                        style={{
-                          backgroundColor: surfaceHex,
-                          borderColor: previewBorder,
-                          color: surfaceText,
-                        }}
-                      >
-                        <div
-                          className="h-1.5 w-6 rounded-full mb-2"
-                          style={{ backgroundColor: accentHex }}
-                        />
-                        <div className="text-[11px] font-semibold">{card.title}</div>
-                        <div className="text-[10px] mt-0.5" style={{ color: surfaceMuted }}>
-                          {card.sub}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
-                  {activeAddonItems.length > 0 && (
-                    <div
-                      className="flex flex-wrap items-center gap-2 pt-2 border-t text-[10px]"
-                      style={{ borderColor: previewBorder, color: previewMuted }}
-                    >
-                      {activeAddonItems.map((addon) => (
-                        <span key={addon.id} className="inline-flex items-center gap-1">
-                          <span
-                            className="h-1.5 w-1.5 rounded-full"
-                            style={{ backgroundColor: accentHex }}
-                          />
-                          {getAddonLabel(addon)}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {/* Active HEX codes pill-free bar */}
-              <div className="flex items-center justify-between text-[11px] font-mono text-zinc-400 pt-0.5">
-                <span>
-                  {isEn ? 'Bg' : 'Fondo'} {bgHex}
-                </span>
-                <span>
-                  {isEn ? 'Cards' : 'Tarjetas'} {surfaceHex}
-                </span>
-                <span>
-                  {isEn ? 'Accent' : 'Acento'} {accentHex}
-                </span>
-              </div>
-            </div>
-
-            {/* Quote Total & Contact Submission Card */}
-            <div className="rounded-3xl bg-[#101013] border border-white/[0.08] p-6 space-y-5">
-              {/* Price Breakdown */}
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs uppercase tracking-[0.16em] text-zinc-400 font-semibold">
-                    {isEn ? 'Estimated investment' : 'Inversión estimada'}
-                  </span>
-                  <span className="text-xs font-mono text-zinc-300">
-                    {getTypeWeeks(activeType)}
-                  </span>
-                </div>
-
-                <div className="mt-1.5 text-3xl sm:text-4xl font-extrabold tracking-tight text-white font-mono tabular-nums">
-                  {formattedPrice}
-                </div>
-                <p className="mt-1 text-xs text-zinc-400">
-                  {isEn ? '50% deposit:' : 'Anticipo 50%:'}{' '}
-                  <span className="text-zinc-200 font-mono">{formattedDeposit}</span>
-                </p>
-
-                <dl className="mt-4 rounded-2xl bg-[#080809] border border-white/[0.06] p-3.5 space-y-1.5 text-xs">
-                  <div className="flex items-center justify-between gap-2">
-                    <dt className="text-zinc-400">
-                      {getTypeLabel(activeType)} · {getScaleLabel(activeScale)}
-                    </dt>
-                    <dd className="font-mono tabular-nums text-zinc-200">
-                      {formatMoney(baseAndScaleHnl)}
-                    </dd>
-                  </div>
-                  {activeTier.multiplier > 1 && (
-                    <div className="flex items-center justify-between gap-2">
-                      <dt className="text-zinc-400">
-                        {isEn
-                          ? `${getTierLabel(activeTier)} tier`
-                          : `Acabado ${getTierLabel(activeTier)}`}
-                      </dt>
-                      <dd className="font-mono tabular-nums text-zinc-200">
-                        +{formatMoney(baseAndTierHnl - baseAndScaleHnl)}
-                      </dd>
-                    </div>
-                  )}
-                  {activeAddonItems.map((addon) => (
-                    <div key={addon.id} className="flex items-center justify-between gap-2">
-                      <dt className="text-zinc-400 truncate">+ {getAddonLabel(addon)}</dt>
-                      <dd className="font-mono tabular-nums text-zinc-200 shrink-0">
-                        {formatMoney(addon.priceHnl)}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-
-              {submitted ? (
-                <div className="space-y-4 pt-1">
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-zinc-950">
-                      <Check className="h-4 w-4" />
-                    </div>
-                    <span className="font-mono text-xs text-zinc-300">
-                      {isEn ? `Ref ${referenceFolio}` : `Folio ${referenceFolio}`}
-                    </span>
-                  </div>
-
-                  <div>
-                    <h3 className="text-lg font-bold text-white">
-                      {isEn ? `Quote ready, ${name}` : `Cotización lista, ${name}`}
-                    </h3>
-                    <p className="mt-1 text-xs text-zinc-400 leading-relaxed">
-                      {isEn ? (
-                        <>
-                          We saved your{' '}
-                          <span className="text-white font-medium">{getTypeLabel(activeType)}</span>{' '}
-                          foundation with your palette ({bgHex} / {accentHex}). We&apos;ll message{' '}
-                          <span className="text-white">{phone}</span> within 24 hours.
-                        </>
-                      ) : (
-                        <>
-                          Guardamos tu base de{' '}
-                          <span className="text-white font-medium">{getTypeLabel(activeType)}</span>{' '}
-                          con tu paleta ({bgHex} / {accentHex}). Te escribimos a{' '}
-                          <span className="text-white">{phone}</span> en menos de 24 horas.
-                        </>
-                      )}
-                    </p>
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    <button
-                      type="button"
-                      onClick={handleCopySummary}
-                      className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 hover:border-white/45 px-4 py-2.5 text-xs font-semibold transition-colors cursor-pointer"
-                    >
-                      <Copy className="h-3.5 w-3.5" />
-                      <span>
-                        {copied
-                          ? isEn
-                            ? 'Copied'
-                            : 'Copiado'
-                          : isEn
-                          ? 'Copy summary'
-                          : 'Copiar resumen'}
-                      </span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={resetQuote}
-                      className="rounded-full px-3 py-2.5 text-xs font-medium text-zinc-400 hover:text-white transition-colors cursor-pointer"
-                    >
-                      {isEn ? 'Keep editing' : 'Seguir editando'}
-                    </button>
-                  </div>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-3" noValidate>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                      <label htmlFor="quote-name" className="block text-xs text-zinc-400 mb-1">
-                        {isEn ? 'Name *' : 'Nombre *'}
-                      </label>
-                      <input
-                        id="quote-name"
-                        type="text"
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        placeholder={isEn ? 'Carlos Mendoza' : 'Carlos Mendoza'}
-                        className="w-full rounded-xl bg-[#080809] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-600 border border-white/[0.1] focus:border-white/40 focus:outline-none"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="quote-company" className="block text-xs text-zinc-400 mb-1">
-                        {isEn ? 'Brand name' : 'Nombre de tu marca'}
-                      </label>
-                      <input
-                        id="quote-company"
-                        type="text"
-                        value={company}
-                        onChange={(e) => setCompany(e.target.value)}
-                        placeholder={isEn ? 'Valley Roasters' : 'Café del Valle'}
-                        className="w-full rounded-xl bg-[#080809] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-600 border border-white/[0.1] focus:border-white/40 focus:outline-none"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                      <label htmlFor="quote-email" className="block text-xs text-zinc-400 mb-1">
-                        {isEn ? 'Email *' : 'Correo *'}
-                      </label>
-                      <input
-                        id="quote-email"
-                        type="email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder={isEn ? 'name@company.com' : 'nombre@empresa.com'}
-                        className="w-full rounded-xl bg-[#080809] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-600 border border-white/[0.1] focus:border-white/40 focus:outline-none"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="quote-phone" className="block text-xs text-zinc-400 mb-1">
-                        WhatsApp *
-                      </label>
-                      <input
-                        id="quote-phone"
-                        type="tel"
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        placeholder="+504 9999-9999"
-                        className="w-full rounded-xl bg-[#080809] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-600 border border-white/[0.1] focus:border-white/40 focus:outline-none"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label htmlFor="quote-notes" className="block text-xs text-zinc-400 mb-1">
-                      {isEn ? 'What would you like to include? (optional)' : '¿Qué quieres incluir? (opcional)'}
-                    </label>
-                    <input
-                      id="quote-notes"
-                      type="text"
-                      value={notes}
-                      onChange={(e) => setNotes(e.target.value)}
-                      placeholder={
-                        isEn
-                          ? 'E.g. 20-product catalog and direct WhatsApp checkout'
-                          : 'Ej. Catálogo de 20 productos y botón a WhatsApp'
-                      }
-                      className="w-full rounded-xl bg-[#080809] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-600 border border-white/[0.1] focus:border-white/40 focus:outline-none"
-                    />
-                  </div>
-
-                  {formError && (
-                    <p role="alert" className="text-xs text-rose-400">
-                      {formError}
-                    </p>
-                  )}
-
-                  <button
-                    type="submit"
-                    className="mt-1 flex w-full items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 backdrop-blur-md px-6 py-3.5 text-sm font-semibold text-white hover:bg-white/20 hover:border-white/45 transition-all whitespace-nowrap cursor-pointer"
-                  >
-                    <span>{isEn ? 'Send quote' : 'Enviar cotización'}</span>
-                    <Send className="h-4 w-4" />
-                  </button>
-                </form>
-              )}
+              {previewMarkup}
             </div>
           </div>
         </div>

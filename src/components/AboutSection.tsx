@@ -162,14 +162,15 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onQuoteClick }) => {
   const { language } = useLocale();
   const isEn = language === 'en';
   const [expandedMember, setExpandedMember] = useState<string | null>(null);
+  const [aboutTab, setAboutTab] = useState<'story' | 'principles'>('story');
 
   const toggleMember = (initials: string) => {
     setExpandedMember((prev) => (prev === initials ? null : initials));
   };
 
   return (
-    <section id="quienes-somos" className="bg-[#080809] text-zinc-100 py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl px-6 space-y-20 sm:space-y-24">
+    <section id="quienes-somos" className="bg-[#080809] text-zinc-100 py-16 sm:py-24">
+      <div className="mx-auto max-w-6xl px-6 space-y-16 sm:space-y-20">
         {/* 1. Intro Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="max-w-2xl">
@@ -199,67 +200,73 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onQuoteClick }) => {
           </button>
         </div>
 
-        {/* 2. Historia y origen */}
+        {/* 2. Historia y Principios (Tabbed to keep layout clean) */}
         <div>
-          <div className="max-w-2xl mb-10">
-            <p className="text-xs uppercase tracking-[0.2em] text-zinc-400 font-semibold mb-2">
-              {isEn ? 'Story & origin' : 'Historia y origen'}
-            </p>
-            <h3
-              className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-[-0.025em] text-white"
-              style={{ textWrap: 'balance' }}
-            >
-              {isEn ? 'How our way of working began' : 'Cómo nació nuestra forma de trabajar'}
-            </h3>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <p className="text-xs uppercase tracking-[0.2em] text-zinc-400 font-semibold mb-2">
+                {aboutTab === 'story'
+                  ? isEn
+                    ? 'Story & origin'
+                    : 'Historia y origen'
+                  : isEn
+                    ? 'Work principles'
+                    : 'Principios de trabajo'}
+              </p>
+              <h3
+                className="text-2xl sm:text-3xl font-extrabold tracking-[-0.025em] text-white"
+                style={{ textWrap: 'balance' }}
+              >
+                {aboutTab === 'story'
+                  ? isEn
+                    ? 'How our way of working began'
+                    : 'Cómo nació nuestra forma de trabajar'
+                  : isEn
+                    ? 'Clear judgment on every screen'
+                    : 'Criterio claro en cada pantalla'}
+              </h3>
+            </div>
+
+            <div className="inline-flex rounded-xl bg-[#101013] border border-white/10 p-1 self-start shrink-0">
+              <button
+                type="button"
+                onClick={() => setAboutTab('story')}
+                className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                  aboutTab === 'story' ? 'bg-white text-zinc-950' : 'text-zinc-400 hover:text-white'
+                }`}
+              >
+                {isEn ? 'Our story' : 'Historia'}
+              </button>
+              <button
+                type="button"
+                onClick={() => setAboutTab('principles')}
+                className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                  aboutTab === 'principles'
+                    ? 'bg-white text-zinc-950'
+                    : 'text-zinc-400 hover:text-white'
+                }`}
+              >
+                {isEn ? 'Principles' : 'Principios'}
+              </button>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-            {ORIGIN_STORY.map((item) => (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {(aboutTab === 'story' ? ORIGIN_STORY : WORK_PRINCIPLES).map((item) => (
               <article
                 key={item.number}
-                className="rounded-2xl bg-[#101013] p-6 sm:p-7 flex flex-col gap-3"
+                className="rounded-2xl bg-[#101013] border border-white/[0.06] p-6 flex flex-col gap-2.5"
               >
-                <span className="font-mono tabular-nums text-xs font-semibold text-amber-300">
+                <span className="font-mono tabular-nums text-xs font-semibold text-zinc-400">
                   {item.number}
                 </span>
-                <h4 className="text-lg font-semibold tracking-tight text-white">
+                <h4 className="text-base sm:text-lg font-semibold tracking-tight text-white">
                   {isEn ? item.titleEn : item.title}
                 </h4>
                 <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
                   {isEn ? item.bodyEn : item.body}
                 </p>
               </article>
-            ))}
-          </div>
-        </div>
-
-        {/* 3. Principios de trabajo */}
-        <div>
-          <div className="max-w-2xl mb-10">
-            <p className="text-xs uppercase tracking-[0.2em] text-zinc-400 font-semibold mb-2">
-              {isEn ? 'Work principles' : 'Principios de trabajo'}
-            </p>
-            <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-[-0.025em] text-white">
-              {isEn ? 'Clear judgment on every screen' : 'Criterio claro en cada pantalla'}
-            </h3>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {WORK_PRINCIPLES.map((principle) => (
-              <div
-                key={principle.number}
-                className="rounded-2xl bg-[#101013] p-6 space-y-2.5"
-              >
-                <span className="font-mono tabular-nums text-xs font-semibold text-zinc-400">
-                  {principle.number}
-                </span>
-                <h4 className="text-base sm:text-lg font-bold tracking-tight text-white">
-                  {isEn ? principle.titleEn : principle.title}
-                </h4>
-                <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
-                  {isEn ? principle.bodyEn : principle.body}
-                </p>
-              </div>
             ))}
           </div>
         </div>

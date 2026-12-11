@@ -449,10 +449,11 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
             onPointerUp={handlePointerUp}
             onPointerCancel={handlePointerUp}
             onWheel={handleWheel}
-            className={`relative z-10 isolate flex h-[280px] sm:h-[310px] md:h-[330px] lg:h-[390px] xl:h-[445px] min-[1400px]:h-[495px] w-full items-center justify-center select-none touch-pan-y ${
+            className={`relative z-10 isolate flex w-full items-center justify-center select-none touch-pan-y ${
               isDragging ? 'cursor-grabbing' : 'cursor-grab'
             }`}
             style={{
+              height: `${cardHeight + 48}px`,
               perspective: stagePerspective,
               perspectiveOrigin: '50% 50%',
             }}
@@ -541,13 +542,13 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
           </div>
           </div>
 
-          {/* Desktop & Laptop (>= 768px): Paired Floating Anterior / Siguiente Controls Over the Carousel */}
-          <div className="pointer-events-none hidden md:flex absolute inset-x-0 bottom-6 z-30 items-center justify-center gap-3 px-6">
+          {/* Desktop & Laptop (>= 768px): Floating Translucent Blurry Anterior / Siguiente Controls Inside the Carousel */}
+          <div className="pointer-events-none hidden md:flex absolute inset-x-0 bottom-11 z-30 items-center justify-center gap-3 px-4">
             <button
               type="button"
               onClick={() => rotateBySteps(-1)}
               aria-label={isEn ? 'Previous project' : 'Proyecto anterior'}
-              className="pointer-events-auto inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/25 bg-white/10 backdrop-blur-xl px-5 py-2.5 text-sm font-medium text-white shadow-[0_12px_32px_rgba(0,0,0,0.45)] hover:bg-white/20 hover:border-white/45 active:scale-[0.98] transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer"
+              className="pointer-events-auto inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-white/25 bg-white/10 backdrop-blur-xl px-5 py-2.5 text-sm font-medium text-white shadow-[0_12px_32px_rgba(0,0,0,0.45)] hover:bg-white/20 hover:border-white/45 active:scale-[0.98] transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer"
             >
               <ArrowLeft className="h-4 w-4 shrink-0" />
               <span>{isEn ? 'Previous' : 'Anterior'}</span>
@@ -557,7 +558,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
               type="button"
               onClick={() => rotateBySteps(1)}
               aria-label={isEn ? 'Next project' : 'Proyecto siguiente'}
-              className="pointer-events-auto inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/25 bg-white/10 backdrop-blur-xl px-5 py-2.5 text-sm font-medium text-white shadow-[0_12px_32px_rgba(0,0,0,0.45)] hover:bg-white/20 hover:border-white/45 active:scale-[0.98] transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer"
+              className="pointer-events-auto inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-white/25 bg-white/10 backdrop-blur-xl px-5 py-2.5 text-sm font-medium text-white shadow-[0_12px_32px_rgba(0,0,0,0.45)] hover:bg-white/20 hover:border-white/45 active:scale-[0.98] transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span>{isEn ? 'Next' : 'Siguiente'}</span>
               <ArrowRight className="h-4 w-4 shrink-0" />
@@ -565,7 +566,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
           </div>
         </div>
 
-        {/* Mobile (< 768px): Translucent Blurry Anterior / Siguiente Controls */}
+        {/* Mobile (< 768px): Translucent Blurry Anterior / Siguiente Controls Below the Carousel */}
         <div className="relative z-10 mt-3 flex md:hidden items-center justify-center gap-3 px-6">
           <button
             type="button"

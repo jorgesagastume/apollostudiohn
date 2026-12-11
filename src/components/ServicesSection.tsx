@@ -17,11 +17,11 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectQuoteT
   const translatedStage = isEn ? EN_PROCESS_STAGES[activeStage.id] : undefined;
 
   return (
-    <section id="servicios" className="bg-[#080809] text-zinc-100 py-20 sm:py-24">
-      <div className="mx-auto max-w-6xl px-6 space-y-20 sm:space-y-24">
+    <section id="servicios" className="bg-[#080809] text-zinc-100 py-16 sm:py-22">
+      <div className="mx-auto max-w-6xl px-6 space-y-16 sm:space-y-20">
         {/* Qué hacemos — 4 Service Cards */}
         <div>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div>
               <p className="text-xs uppercase tracking-[0.2em] text-zinc-400 font-semibold mb-2.5">
                 {isEn ? 'What we do' : 'Qué hacemos'}
@@ -74,8 +74,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectQuoteT
                       {description}
                     </p>
 
-                    <ul className="mt-6 space-y-2.5">
-                      {highlights.map((item) => (
+                    <ul className="mt-5 space-y-2">
+                      {highlights.slice(0, 3).map((item) => (
                         <li
                           key={item}
                           className="flex items-start gap-2.5 text-xs sm:text-[13px] text-zinc-300 leading-relaxed"
@@ -207,20 +207,21 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectQuoteT
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <div className="flex flex-wrap items-center gap-4 shrink-0">
             <button
               type="button"
               onClick={() => onSelectQuoteType('amedida')}
-              className="inline-flex items-center justify-center rounded-full border border-white/25 bg-white/10 backdrop-blur-md px-6 py-3 text-xs sm:text-sm font-semibold text-white hover:bg-white/20 hover:border-white/45 transition-colors whitespace-nowrap"
+              className="inline-flex items-center justify-center rounded-full border border-white/25 bg-white/10 backdrop-blur-md px-6 py-3 text-xs sm:text-sm font-semibold text-white hover:bg-white/20 hover:border-white/45 transition-colors whitespace-nowrap cursor-pointer"
             >
               {isEn ? 'Custom quote' : 'Cotizar a medida'}
             </button>
             <button
               type="button"
               onClick={() => onSelectQuoteType('corporativo')}
-              className="inline-flex items-center justify-center rounded-full border border-white/20 bg-transparent px-6 py-3 text-xs sm:text-sm font-semibold text-white hover:bg-white/10 transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-zinc-300 hover:text-white transition-colors whitespace-nowrap cursor-pointer"
             >
-              {isEn ? 'Quote expansion' : 'Cotizar ampliación'}
+              <span>{isEn ? 'Quote expansion' : 'Cotizar ampliación'}</span>
+              <ArrowRight className="h-3.5 w-3.5" />
             </button>
           </div>
         </div>
