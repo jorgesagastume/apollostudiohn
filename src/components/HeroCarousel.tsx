@@ -19,24 +19,14 @@ function normalizeAngle(deg: number): number {
 
 const HERO_VIDEOS = [
   {
-    src: `${import.meta.env.BASE_URL}assets/aistudio/17435798_2160_3840_30fps_90770a22.mp4`,
+    src: `${import.meta.env.BASE_URL}assets/aistudio/21c0dce5a2d02838ea270d9bd828f452_bcdac552.mp4`,
     playbackRate: 1,
-    clipMs: 10000,
+    clipMs: 13000,
   },
   {
-    src: `${import.meta.env.BASE_URL}assets/aistudio/853969-hd_1920_1080_25fps__1__7e9fb0ef.mp4`,
-    playbackRate: 1.25,
-    clipMs: 10000,
-  },
-  {
-    src: `${import.meta.env.BASE_URL}assets/aistudio/12939254_1080_1920_30fps_1cd807d4.mp4`,
-    playbackRate: 1.6,
-    clipMs: 10000,
-  },
-  {
-    src: `${import.meta.env.BASE_URL}assets/aistudio/15370422_3840_2160_30fps_2ebd20de.mp4`,
-    playbackRate: 0.7,
-    clipMs: 9500,
+    src: `${import.meta.env.BASE_URL}assets/aistudio/f45cdb1cecb5950000b1d52c9b28624f_1bb5c6d2.mp4`,
+    playbackRate: 1,
+    clipMs: 39000,
   },
 ] as const;
 
@@ -74,7 +64,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
 
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
 
-  // Loop cleanly through all 4 videos (~10s each) with smooth 1s crossfades
+  // Loop cleanly through both videos with smooth 1s crossfades
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const activeClip = HERO_VIDEOS[activeVideoIdx];
@@ -381,7 +371,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
     >
       {/* Top 3D Carousel + Video Stage (Video exclusive to carousel & 2 nav buttons) */}
       <div className="relative w-full pt-24 sm:pt-28 md:pt-32 lg:pt-36 pb-10 sm:pb-12 md:pb-14">
-        {/* Seamless 4-Video Crossfading Cinema Backdrop (Decoupled from 3D stage, alpha-masked bottom) */}
+        {/* Seamless 2-Video Crossfading Cinema Backdrop (Decoupled from 3D stage, alpha-masked bottom) */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-0 overflow-hidden transform-gpu select-none"
