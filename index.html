@@ -3,22 +3,119 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Apollo Studio — Diseño y Desarrollo Web a Medida</title>
-    <meta name="description" content="Estudio de diseño y desarrollo web a medida. Creamos sitios web de alto impacto visual y conversión para marcas ambiciosas." />
-    <meta property="og:title" content="Apollo Studio — Diseño y Desarrollo Web a Medida" />
-    <meta property="og:description" content="Estudio de diseño y desarrollo web a medida. Creamos sitios web de alto impacto visual y conversión para marcas ambiciosas." />
+    <title>Apollo Studio — Diseño web en Tegucigalpa, Honduras</title>
+    <meta
+      name="description"
+      content="Diseño web en Tegucigalpa, desarrollo de aplicaciones móviles en Honduras y sistemas web a la medida. Cotiza tu proyecto en línea con Apollo Studio."
+    />
+    <link rel="canonical" href="https://apollostudiohn.com/" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Apollo Studio" />
+    <meta property="og:locale" content="es_HN" />
+    <meta property="og:url" content="https://apollostudiohn.com/" />
+    <meta property="og:title" content="Apollo Studio — Diseño web en Tegucigalpa, Honduras" />
+    <meta
+      property="og:description"
+      content="Diseño web en Tegucigalpa, desarrollo de aplicaciones móviles en Honduras y sistemas web a la medida. Cotiza tu proyecto en línea con Apollo Studio."
+    />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Apollo Studio — Diseño web en Tegucigalpa, Honduras" />
+    <meta
+      name="twitter:description"
+      content="Diseño web en Tegucigalpa, desarrollo de aplicaciones móviles en Honduras y sistemas web a la medida. Cotiza tu proyecto en línea con Apollo Studio."
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": ["ProfessionalService", "LocalBusiness"],
+        "name": "Apollo Studio",
+        "url": "https://apollostudiohn.com",
+        "email": "contacto@apollostudiohn.com",
+        "description": "Estudio especializado en diseño web en Tegucigalpa, desarrollo de aplicaciones móviles en Honduras, tiendas Shopify y sistemas web a la medida.",
+        "priceRange": "$$",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Tegucigalpa",
+          "addressRegion": "Francisco Morazán",
+          "addressCountry": "HN"
+        },
+        "areaServed": [
+          {
+            "@type": "City",
+            "name": "Tegucigalpa"
+          },
+          {
+            "@type": "Country",
+            "name": "Honduras"
+          }
+        ],
+        "sameAs": [
+          "https://www.instagram.com/apollostudiohn/"
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Servicios digitales de Apollo Studio",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Diseño web en Tegucigalpa"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Desarrollo de aplicaciones móviles en Honduras"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Sistemas web a la medida y tiendas en línea"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Sistemas de diseño y auditoría UX"
+              }
+            }
+          ]
+        }
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <meta name="theme-color" content="#080809" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('apollo_theme');
+          if (t === 'light' || t === 'dark') {
+            document.documentElement.dataset.theme = t;
+            document.documentElement.classList.add(t);
+            if (t === 'light') {
+              var m = document.querySelector('meta[name="theme-color"]');
+              if (m) m.setAttribute('content', '#fafafa');
+            }
+          } else {
+            document.documentElement.dataset.theme = 'dark';
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="bg-[#080809] text-zinc-100 antialiased selection:bg-amber-400/20 selection:text-amber-200">
+  <body class="antialiased selection:bg-amber-400/25">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { useLocale } from '../context/LocaleContext';
+import { useTheme } from '../context/ThemeContext';
 import { PORTFOLIO_PROJECTS, PortfolioProject } from '../data/portfolioData';
 import { EN_PORTFOLIO_OVERRIDES } from '../data/translations';
 import { PortfolioSlideArt } from './PortfolioSlideArt';
@@ -26,6 +27,7 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
   onQuoteProject,
 }) => {
   const { language } = useLocale();
+  const { isLight } = useTheme();
   const isEn = language === 'en';
   const [activeFilter, setActiveFilter] = useState<FilterKey>('all');
 
@@ -37,14 +39,18 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
   return (
     <section
       aria-label={isEn ? 'Full Apollo Studio Portfolio' : 'Portfolio completo de Apollo Studio'}
-      className="min-h-screen bg-[#080809] text-zinc-100 pt-28 pb-20 sm:pt-32 sm:pb-24"
+      className={`min-h-screen pt-28 pb-20 sm:pt-32 sm:pb-24 transition-colors duration-200 ${
+        isLight ? 'bg-[#fafafa] text-zinc-950' : 'bg-[#080809] text-zinc-100'
+      }`}
     >
       <div className="mx-auto max-w-6xl px-6">
         {/* Top Back Navigation Link */}
         <button
           type="button"
           onClick={onBackHome}
-          className="group inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition-colors mb-8 cursor-pointer"
+          className={`group inline-flex items-center gap-2 text-xs sm:text-sm font-medium transition-colors mb-8 cursor-pointer ${
+            isLight ? 'text-zinc-500 hover:text-zinc-950' : 'text-zinc-400 hover:text-white'
+          }`}
         >
           <ArrowLeft className="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-1" />
           <span>{isEn ? 'Back to home' : 'Volver al inicio'}</span>
@@ -53,18 +59,28 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
         {/* Page Header + Filter Controls */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
           <div className="max-w-2xl">
-            <p className="text-xs uppercase tracking-[0.22em] text-zinc-400 font-semibold mb-2">
+            <p
+              className={`text-xs uppercase tracking-[0.22em] font-semibold mb-2 ${
+                isLight ? 'text-zinc-500' : 'text-zinc-400'
+              }`}
+            >
               Portfolio
             </p>
             <h1
-              className="text-3xl sm:text-5xl font-semibold tracking-tight text-white leading-[1.08]"
+              className={`text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.08] ${
+                isLight ? 'text-zinc-950' : 'text-white'
+              }`}
               style={{ textWrap: 'balance' }}
             >
               {isEn
                 ? 'Custom websites and digital platforms'
                 : 'Sitios web y plataformas diseñadas a medida'}
             </h1>
-            <p className="mt-4 text-sm sm:text-base text-zinc-400 leading-relaxed">
+            <p
+              className={`mt-4 text-sm sm:text-base leading-relaxed ${
+                isLight ? 'text-zinc-600' : 'text-zinc-400'
+              }`}
+            >
               {isEn
                 ? 'Explore a curated selection of digital experiences built to elevate brands, accelerate load speeds, and multiply real conversions.'
                 : 'Explora una selección de experiencias digitales construidas para destacar marcas, acelerar tiempos de carga y multiplicar conversiones reales.'}
@@ -82,8 +98,12 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
                   onClick={() => setActiveFilter(filter.key)}
                   className={`rounded-full px-4 py-2 text-xs font-medium transition-all whitespace-nowrap cursor-pointer ${
                     isSelected
-                      ? 'border border-white/40 bg-white/20 backdrop-blur-md text-white font-semibold'
-                      : 'border border-white/10 bg-[#101013] text-zinc-300 hover:bg-white/10 hover:text-white'
+                      ? isLight
+                        ? 'border border-zinc-950 bg-zinc-950 text-white font-semibold shadow-sm'
+                        : 'border border-white/40 bg-white/20 backdrop-blur-md text-white font-semibold'
+                      : isLight
+                        ? 'border border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300 hover:text-zinc-950'
+                        : 'border border-white/10 bg-[#101013] text-zinc-300 hover:bg-white/10 hover:text-white'
                   }`}
                 >
                   {isEn ? filter.labelEn : filter.label}
@@ -106,11 +126,19 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
               <article
                 key={project.id}
                 onClick={() => onSelectProject(project)}
-                className="group cursor-pointer rounded-2xl bg-[#101013] overflow-hidden flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1"
+                className={`group cursor-pointer rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 border ${
+                  isLight
+                    ? 'bg-white border-zinc-200/90 shadow-[0_12px_30px_rgba(0,0,0,0.05)] hover:border-zinc-300'
+                    : 'bg-[#101013] border-transparent'
+                }`}
               >
                 <div>
                   {/* Desktop Aspect Preview */}
-                  <div className="relative aspect-[1440/928] w-full overflow-hidden bg-[#0a0a0c]">
+                  <div
+                    className={`relative aspect-[1440/928] w-full overflow-hidden ${
+                      isLight ? 'bg-zinc-100' : 'bg-[#0a0a0c]'
+                    }`}
+                  >
                     <div className="h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.03]">
                       <PortfolioSlideArt project={project} isActive={true} compact={true} />
                     </div>
@@ -118,29 +146,57 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
 
                   {/* Card Copy */}
                   <div className="p-6 space-y-3">
-                    <div className="flex items-center justify-between gap-2 text-xs text-zinc-400">
+                    <div
+                      className={`flex items-center justify-between gap-2 text-xs ${
+                        isLight ? 'text-zinc-500' : 'text-zinc-400'
+                      }`}
+                    >
                       <span className="truncate">{category}</span>
-                      <span className="font-mono tabular-nums text-zinc-500 shrink-0">
+                      <span
+                        className={`font-mono tabular-nums shrink-0 ${
+                          isLight ? 'text-zinc-400' : 'text-zinc-500'
+                        }`}
+                      >
                         {project.year}
                       </span>
                     </div>
 
                     <div>
-                      <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-white group-hover:text-zinc-200 transition-colors">
+                      <h2
+                        className={`text-lg sm:text-xl font-semibold tracking-tight transition-colors ${
+                          isLight
+                            ? 'text-zinc-950 group-hover:text-zinc-700'
+                            : 'text-white group-hover:text-zinc-200'
+                        }`}
+                      >
                         {project.title}
                       </h2>
-                      <p className="text-xs text-zinc-400 mt-0.5">{subtitle}</p>
+                      <p
+                        className={`text-xs mt-0.5 ${
+                          isLight ? 'text-zinc-500' : 'text-zinc-400'
+                        }`}
+                      >
+                        {subtitle}
+                      </p>
                     </div>
 
-                    <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed line-clamp-3">
+                    <p
+                      className={`text-xs sm:text-sm leading-relaxed line-clamp-3 ${
+                        isLight ? 'text-zinc-600' : 'text-zinc-300'
+                      }`}
+                    >
                       {summary}
                     </p>
                   </div>
                 </div>
 
-                {/* Card Footer Actions (Zero Dividing Line) */}
+                {/* Card Footer Actions */}
                 <div className="px-6 pb-6 pt-2 flex items-center justify-between gap-3">
-                  <span className="text-xs font-medium text-zinc-200 truncate">
+                  <span
+                    className={`text-xs font-medium truncate ${
+                      isLight ? 'text-zinc-800' : 'text-zinc-200'
+                    }`}
+                  >
                     {outcomeMetric}
                   </span>
 
@@ -156,13 +212,21 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
                             ? `Open live site for ${project.title}`
                             : `Abrir sitio en vivo de ${project.title}`
                         }
-                        className="inline-flex items-center gap-1 text-xs font-medium text-zinc-400 hover:text-white transition-colors"
+                        className={`inline-flex items-center gap-1 text-xs font-medium transition-colors ${
+                          isLight ? 'text-zinc-500 hover:text-zinc-950' : 'text-zinc-400 hover:text-white'
+                        }`}
                       >
                         <span>{isEn ? 'Site' : 'Sitio'}</span>
                         <ArrowUpRight className="h-3.5 w-3.5" />
                       </a>
                     )}
-                    <span className="inline-flex items-center gap-1 text-xs font-medium text-white group-hover:text-zinc-200 transition-colors">
+                    <span
+                      className={`inline-flex items-center gap-1 text-xs font-medium transition-colors ${
+                        isLight
+                          ? 'text-zinc-950 group-hover:text-zinc-700'
+                          : 'text-white group-hover:text-zinc-200'
+                      }`}
+                    >
                       <span>{isEn ? 'View' : 'Ver'}</span>
                       <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
                     </span>
@@ -174,14 +238,26 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
         </div>
 
         {/* Bottom Call To Action */}
-        <div className="mt-16 rounded-2xl bg-[#101013] border border-white/[0.08] p-8 sm:p-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div
+          className={`mt-16 rounded-2xl border p-8 sm:p-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 ${
+            isLight
+              ? 'bg-white border-zinc-200/90 shadow-[0_14px_36px_rgba(0,0,0,0.05)]'
+              : 'bg-[#101013] border-white/[0.08]'
+          }`}
+        >
           <div className="max-w-xl">
-            <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-white">
+            <h2
+              className={`text-xl sm:text-2xl font-semibold tracking-tight ${
+                isLight ? 'text-zinc-950' : 'text-white'
+              }`}
+            >
               {isEn
                 ? 'Want results like these for your brand?'
                 : '¿Quieres resultados así para tu marca?'}
             </h2>
-            <p className="mt-2 text-sm text-zinc-400">
+            <p
+              className={`mt-2 text-sm ${isLight ? 'text-zinc-600' : 'text-zinc-400'}`}
+            >
               {isEn
                 ? 'Estimate your project investment in seconds and receive a formal proposal within 24 hours.'
                 : 'Calcula la inversión estimada de tu proyecto en segundos y recibe una propuesta formal en menos de 24 horas.'}
@@ -191,7 +267,11 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
           <button
             type="button"
             onClick={() => onQuoteProject()}
-            className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 backdrop-blur-md px-6 py-3 text-sm font-semibold text-white hover:bg-white/20 hover:border-white/45 transition-all whitespace-nowrap shrink-0 cursor-pointer"
+            className={`inline-flex items-center gap-2 rounded-full border px-6 py-3 text-sm font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+              isLight
+                ? 'border-zinc-950 bg-zinc-950 text-white hover:bg-zinc-800'
+                : 'border-white/25 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 hover:border-white/45'
+            }`}
           >
             <span>{isEn ? 'Quote project' : 'Cotizar proyecto'}</span>
             <ArrowRight className="h-4 w-4" />

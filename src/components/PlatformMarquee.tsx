@@ -1,4 +1,5 @@
 import React from 'react';
+import { useLocale } from '../context/LocaleContext';
 
 interface PlatformItem {
   id: string;
@@ -143,8 +144,6 @@ const PLATFORMS: PlatformItem[] = [
   },
 ];
 
-import { useLocale } from '../context/LocaleContext';
-
 export const PlatformMarquee: React.FC = () => {
   const { language } = useLocale();
   const isEn = language === 'en';
@@ -157,7 +156,7 @@ export const PlatformMarquee: React.FC = () => {
           ? 'Technologies and platforms we work with'
           : 'Tecnologías y plataformas con las que trabajamos'
       }
-      className="bg-[#080809] text-zinc-100 py-16 sm:py-20 overflow-hidden"
+      className="py-16 sm:py-20 overflow-hidden bg-[#080809] text-zinc-100"
     >
       {/* Centered Header */}
       <div className="mx-auto max-w-4xl px-6 text-center">
@@ -171,7 +170,7 @@ export const PlatformMarquee: React.FC = () => {
 
       {/* Infinite Smooth Horizontal Marquee */}
       <div className="marquee-container relative mt-10 sm:mt-12 w-full overflow-hidden">
-        {/* Soft Fade Edges to Black Background */}
+        {/* Soft Fade Edges matching active background */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 sm:w-32 bg-gradient-to-r from-[#080809] via-[#080809]/85 to-transparent"
@@ -192,7 +191,7 @@ export const PlatformMarquee: React.FC = () => {
               {PLATFORMS.map((platform) => (
                 <div
                   key={`${copyIdx}-${platform.id}`}
-                  className="flex shrink-0 items-center gap-3 text-zinc-200 hover:text-white transition-colors duration-200 select-none"
+                  className="flex shrink-0 items-center gap-3 transition-colors duration-200 select-none text-zinc-300 hover:text-white"
                 >
                   {platform.logo}
                   <span className="text-lg sm:text-xl font-semibold tracking-tight whitespace-nowrap">

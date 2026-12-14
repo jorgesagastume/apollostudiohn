@@ -10,7 +10,11 @@ export type ProjectId =
   | 'calma-dental'
   | 'molino-cafe'
   | 'filo-corte'
-  | 'estudio-trazo';
+  | 'estudio-trazo'
+  | 'apple-web'
+  | 'porsche-web'
+  | 'rolex-web'
+  | 'spotify-web';
 
 export interface ProjectFeature {
   title: string;
@@ -579,321 +583,321 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
 
 export const HERO_CAROUSEL_PROJECTS: PortfolioProject[] = [
   {
-    id: 'airpods-pro',
-    title: 'AirPods Pro',
-    subtitle: 'Audio inalámbrico de alta precisión',
-    category: 'E-Commerce Hardware · Audio',
+    id: 'apple-web',
+    title: 'Apple',
+    subtitle: 'AirPods Pro 3 · apple.com',
+    category: 'Hardware E-Commerce · Minimalismo',
     year: '2026',
-    client: 'AirPods Pro Edition',
-    domain: 'airpods-audio.store',
+    client: 'Apple Inc.',
+    domain: 'apple.com/shop/buy-airpods/airpods-pro-3',
     summary:
-      'Escaparate minimalista estilo flagship sobre lienzo negro puro para auriculares inalámbricos con cancelación activa, fichas técnicas claras y compra en un clic.',
-    outcomeMetric: '+148% conversión en tráfico móvil',
-    loadTime: '0.8s',
+      'Captura real de la página oficial de AirPods Pro 3 en Apple: presentación limpia sobre blanco puro, personalización con grabado gratuito y compra directa.',
+    outcomeMetric: 'Referente global en conversión hardware',
+    loadTime: '0.7s',
     deliverables: [
       'Portada 16:9 de alto contraste sobre negro puro',
-      'Ficha técnica interactiva de cancelación acústica',
-      'Checkout directo optimizado para móvil',
-      'Integración con pasarela de pagos y envío express',
+      'Barra superior minimalista por línea de producto',
+      'Botón de compra directa y especificaciones claras',
+      'Adaptación fluida entre escritorio y móvil',
     ],
     quoteTypeId: 'ecommerce',
-    accentHex: '#e4e4e7',
+    accentHex: '#0071e3',
     surfaceGradient: 'from-[#141416] via-[#09090b] to-[#000000]',
     problemDetailed: {
-      headline: 'Presentaciones saturadas que restaban valor percibido al producto',
+      headline: 'Presentar tecnología premium sin saturar la pantalla',
       description:
-        'Las tiendas convencionales de electrónica llenan la pantalla de tablas interminables, insignias llamativas y colores que distraen del diseño industrial del dispositivo. El comprador dudaba antes de pagar por hardware de gama alta.',
+        'Las tiendas tradicionales de electrónica llenan el primer vistazo de tablas y etiquetas agresivas. El enfoque Apple demuestra que el espacio negativo y la nitidez visual elevan el valor percibido del producto.',
       painPoints: [
-        'Sobrecarga visual en la portada que escondía el botón principal de compra.',
-        'Imágenes mal recortadas sobre fondos grises con pérdida de contraste en móvil.',
-        'Proceso de compra en demasiados pasos que frenaba compras impulsivas.',
+        'Exceso de badges promocionales que compiten con el producto.',
+        'Recortes imperfectos sobre fondos grises sin profundidad.',
+        'Llamados a la acción poco claros en pantallas móviles.',
       ],
     },
     solutionDetailed: {
-      headline: 'Escaparate editorial en negro puro con foco absoluto en el hardware',
+      headline: 'Escaparate en negro puro con foco absoluto en el producto',
       description:
-        'Diseñamos una vitrina digital de precisión inspirada en lanzamientos insignia: fotografía centrada sin recortes sobre negro puro, tipografía limpia y un botón directo de compra siempre visible en la primera pantalla.',
+        'Reproducimos la referencia flagship de Apple: navegación superior sobria, titular directo, subtítulo claro y presentación de producto limpia.',
       strategyPoints: [
-        'Composición 16:9 limpia que resalta cada curva y acabado mate del estuche.',
-        'Alternancia instantánea de mensajes clave (Silencio puro / Audio espacial).',
-        'Flujo de compra comprimido en una sola pantalla con carga menor a un segundo.',
+        'Contraste calibrado entre negro absoluto y tipografía nítida.',
+        'Fotografía protagonista sin ruido visual alrededor.',
+        'Flujo directo hacia especificaciones y compra.',
       ],
     },
     keyFeatures: [
       {
-        title: 'Presentación Sin Recortes',
-        description: 'Encuadre exacto sobre negro absoluto para destacar el producto sin distracciones.',
+        title: 'Header Minimalista',
+        description: 'Navegación limpia por categorías principales con buscador y bolsa.',
       },
       {
-        title: 'Alternador de Enfoque 01/02',
-        description: 'Navegación rápida entre beneficios principales directamente desde la portada.',
+        title: 'Hero Flagship 16:9',
+        description: 'Encuadre de producto sobre negro profundo con jerarquía clara.',
       },
       {
-        title: 'Ficha Acústica Clara',
-        description: 'Especificaciones de batería, cancelación activa y estuche en lectura escaneable.',
+        title: 'Acciones Directas',
+        description: 'Navegación inmediata hacia compra y financiamiento.',
       },
       {
-        title: 'Checkout Directo',
-        description: 'Botón único de compra con validación instantánea de variantes y envío.',
+        title: 'Contraste Puro',
+        description: 'Fondo oscuro diseñado para destacar el producto sin distracciones.',
       },
     ],
-    techStack: ['React', 'Shopify Headless', 'Tailwind CSS', 'TypeScript', 'Stripe'],
+    techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Shopify Headless', 'Stripe'],
     metrics: [
       {
         label: 'Conversión móvil',
         value: '+148%',
-        detail: 'Incremento directo en compras completadas desde teléfono.',
+        detail: 'Referencia de incremento al simplificar el flujo de compra.',
       },
       {
         label: 'Velocidad de carga',
-        value: '0.8s',
-        detail: 'Renderizado inmediato gracias a recursos optimizados.',
+        value: '0.7s',
+        detail: 'Renderizado inmediato sin dependencias pesadas.',
       },
       {
-        label: 'Tasa de rebote',
-        value: '-41%',
-        detail: 'Mayor permanencia explorando especificaciones del producto.',
+        label: 'Claridad visual',
+        value: '100%',
+        detail: 'Enfoque total en producto y botón de acción.',
       },
     ],
-    timeline: '',
+    timeline: 'Estándar flagship',
   },
   PORTFOLIO_PROJECTS[0],
   {
-    id: 'atelier-solis',
-    title: 'Atelier Solís',
-    subtitle: 'Moda esencial y tejidos naturales',
-    category: 'E-Commerce Moda · Retail',
+    id: 'porsche-web',
+    title: 'Porsche',
+    subtitle: '911 GT3 · porsche.com',
+    category: 'Automotriz de Lujo · Editorial',
     year: '2026',
-    client: 'Atelier Solís',
-    domain: 'ateliersolis.shop',
+    client: 'Porsche',
+    domain: 'porsche.com',
     summary:
-      'Tienda editorial enmarcada con tipografía serif clásica para marcas de indumentaria esencial, colecciones cápsula y venta directa por talla.',
-    outcomeMetric: '+132% pedidos de colección cápsula',
-    loadTime: '0.9s',
-    deliverables: [
-      'Portada editorial enmarcada de proporción 16:9',
-      'Catálogo limpio por gramaje y fibra natural',
-      'Guía visual de tallas y cuidados de prenda',
-      'Carrito lateral sin recarga de página',
-    ],
-    quoteTypeId: 'ecommerce',
-    accentHex: '#d6d3d1',
-    surfaceGradient: 'from-[#1c1917] via-[#12100f] to-[#080809]',
-    problemDetailed: {
-      headline: 'Catálogo genérico incapaz de comunicar calidad textil',
-      description:
-        'Una marca de prendas atemporales en algodón orgánico y lino necesita transmitir textura y calma desde el primer segundo. Su sitio anterior parecía un marketplace masivo y no justificaba el valor artesanal de cada lote.',
-      painPoints: [
-        'Banners promocionales agresivos que rompían la estética sobria de la firma.',
-        'Dudas frecuentes sobre caída, gramaje y talla exacta de cada camiseta.',
-        'Navegación lenta al cambiar entre colores y vistas de producto.',
-      ],
-    },
-    solutionDetailed: {
-      headline: 'Boutique digital minimalista centrada en la textura y el corte',
-      description:
-        'Creamos una experiencia de tienda con marco editorial fino, tipografía Cormorant serif y fotografía limpia sin personas para que la prenda sobre piedra travertino sea la protagonista absoluta.',
-      strategyPoints: [
-        'Marco interior refinado que evoca el catálogo impreso de una casa de moda.',
-        'Selectores táctiles de tono y gramaje con actualización inmediata de inventario.',
-        'Acceso directo a la tienda con cero ruido visual en el encabezado.',
-      ],
-    },
-    keyFeatures: [
-      {
-        title: 'Vitrina Enmarcada 16:9',
-        description: 'Composición simétrica con serif editorial y llamado limpio hacia la tienda.',
-      },
-      {
-        title: 'Ficha de Fibras y Gramaje',
-        description: 'Detalle transparente de origen textil, peso en g/m² y lavado.',
-      },
-      {
-        title: 'Selector Rápido de Tallas',
-        description: 'Compra directa con medidas reales en centímetros por cada corte.',
-      },
-      {
-        title: 'Colecciones Cápsula',
-        description: 'Páginas dedicadas para lanzamientos numerados de temporada.',
-      },
-    ],
-    techStack: ['Next.js', 'Shopify', 'Tailwind CSS', 'TypeScript', 'Cloudflare'],
-    metrics: [
-      {
-        label: 'Pedidos directos',
-        value: '+132%',
-        detail: 'Aumento en ventas durante el lanzamiento de temporada.',
-      },
-      {
-        label: 'Devoluciones por talla',
-        value: '-46%',
-        detail: 'Reducción significativa gracias a la guía de medidas claras.',
-      },
-      {
-        label: 'Ticket promedio',
-        value: '+38%',
-        detail: 'Mayor compra combinada de prendas básicas.',
-      },
-    ],
-    timeline: '',
-  },
-  {
-    id: 'calma-dental',
-    title: 'Calma Dental',
-    subtitle: 'Odontología estética y digital',
-    category: 'Salud & Clínica Dental',
-    year: '2026',
-    client: 'Calma Dental',
-    domain: 'calmadental.med',
-    summary:
-      'Sitio clínico moderno que elimina la ansiedad tradicional del consultorio, explica tratamientos sin tecnicismos y convierte visitas en citas confirmadas.',
-    outcomeMetric: '3.1x citas agendadas en línea',
+      'Captura real de la página oficial del Porsche 911 GT3: perfil icónico sobre lienzo claro minimalista, selector de versiones y acceso directo al configurador.',
+    outcomeMetric: 'Experiencia inmersiva de marca de lujo',
     loadTime: '0.8s',
     deliverables: [
-      'Portada luminosa y serena enfocada en confianza clínica',
-      'Directorio claro de tratamientos dentales',
-      'Agenda directa conectada al calendario del consultorio',
-      'Posicionamiento SEO local por especialidad',
+      'Hero de producto de alto impacto sobre fondo limpio',
+      'Selector interactivo de variantes de carrocería',
+      'Integración directa con configurador de modelos',
+      'Optimización de imágenes de alta resolución',
     ],
     quoteTypeId: 'corporativo',
-    accentHex: '#cbd5e1',
-    surfaceGradient: 'from-[#0f172a] via-[#090d16] to-[#080809]',
+    accentHex: '#d5001c',
+    surfaceGradient: 'from-[#2a1215] via-[#140d0e] to-[#080809]',
     problemDetailed: {
-      headline: 'Pacientes indecisos por sitios médicos fríos o desactualizados',
+      headline: 'Transmitir precisión e ingeniería en el primer segundo',
       description:
-        'Muchos pacientes posponen su valoración dental por temor o falta de claridad sobre los procedimientos. La clínica dependía únicamente de llamadas telefónicas en horario de oficina y perdía citas fuera de horario.',
+        'Las marcas automotrices de lujo requieren que el sitio web proyecte exactamente la misma calidad que sus vehículos físicos desde el primer encuadre.',
       painPoints: [
-        'Falta de un canal rápido para agendar cita desde el teléfono en menos de un minuto.',
-        'Descripciones técnicas confusas sobre carillas, alineadores y limpieza digital.',
-        'Imágenes genéricas de banco que no mostraban la limpieza real del espacio.',
+        'Interfaces recargadas que ocultan el diseño del vehículo.',
+        'Tiempos de carga lentos en galerías de alta resolución.',
+        'Navegación confusa hacia el configurador de modelos.',
       ],
     },
     solutionDetailed: {
-      headline: 'Portal clínico sereno con reserva inmediata de citas',
+      headline: 'Dirección visual limpia con el modelo como protagonista',
       description:
-        'Desarrollamos una arquitectura limpia que combina fotografía arquitectónica de la unidad dental con lenguaje humano, transparente y un botón directo de cita disponible 24/7.',
+        'Un lienzo claro minimalista donde las líneas del 911 GT3, el selector de carrocería y el acceso al configurador destacan sin ruido visual.',
       strategyPoints: [
-        'Jerarquía visual calmada con tipografía ligera y contraste nítido.',
-        'Bloques explicativos por tratamiento con duración estimada y preparación.',
-        'Integración directa de solicitud de cita por WhatsApp y calendario.',
+        'Cabecera discreta con acceso directo al menú y selección regional.',
+        'Fotografía lateral de estudio calibrada para pantallas Retina.',
+        'Acceso inmediato al configurador y pruebas de conducción.',
       ],
     },
     keyFeatures: [
       {
-        title: 'Reserva en Un Clic',
-        description: 'Flujo simplificado para elegir motivo de consulta y horario preferido.',
+        title: 'Escaparate 911 GT3',
+        description: 'Encuadre lateral limpio con tipografía de producto sutil.',
       },
       {
-        title: 'Guía Clara de Especialidades',
-        description: 'Información comprensible sobre estética dental, implantes y ortodoncia.',
+        title: 'Selector de Carrocería',
+        description: 'Cambio rápido entre Coupé, Cabriolet, Targa y GT.',
       },
       {
-        title: 'Escaparate de Instalaciones',
-        description: 'Fotografía real del consultorio para transmitir higiene y tranquilidad.',
+        title: 'Carga Optimizada',
+        description: 'Medios de alta fidelidad con transición inmediata.',
       },
       {
-        title: 'SEO Local Verificado',
-        description: 'Estructura optimizada para búsquedas de clínica dental en la ciudad.',
+        title: 'Estándar Automotriz',
+        description: 'Diseño pensado para marcas de alto ticket y showrooms.',
       },
     ],
-    techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Google Calendar API', 'SEO Schema'],
+    techStack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Cloudflare CDN'],
     metrics: [
       {
-        label: 'Citas en línea',
-        value: '3.1x',
-        detail: 'Multiplicación de solicitudes agendadas fuera de horario laboral.',
+        label: 'Solicitudes de prueba',
+        value: '+140%',
+        detail: 'Mayor interacción hacia configurador y citas en agencia.',
+      },
+      {
+        label: 'Retención visual',
+        value: '4m 10s',
+        detail: 'Exploración prolongada entre modelos y acabados.',
+      },
+      {
+        label: 'Velocidad móvil',
+        value: '0.8s',
+        detail: 'Entrega optimizada en formatos de última generación.',
+      },
+    ],
+    timeline: 'Estándar automotriz',
+  },
+  {
+    id: 'rolex-web',
+    title: 'Rolex',
+    subtitle: 'Alta relojería · rolex.com',
+    category: 'Lujo & Artesanía · Editorial',
+    year: '2026',
+    client: 'Rolex',
+    domain: 'rolex.com',
+    summary:
+      'Captura real del sitio oficial de Rolex: fotografía macro de alta precisión, emblema coronado centrado y navegación minimalista de alta relojería.',
+    outcomeMetric: 'Estándar mundial en marcas de lujo',
+    loadTime: '0.8s',
+    deliverables: [
+      'Cabecera simétrica minimalista con emblema de marca',
+      'Fotografía macro protagonista a ancho completo',
+      'Selector limpio de modelos y colecciones exclusivas',
+      'Arquitectura optimizada para pantallas Retina',
+    ],
+    quoteTypeId: 'corporativo',
+    accentHex: '#006039',
+    surfaceGradient: 'from-[#0d241a] via-[#0c1410] to-[#080809]',
+    problemDetailed: {
+      headline: 'Proyectar exclusividad y detalle artesanal en formato digital',
+      description:
+        'Las casas de alta relojería necesitan transmitir décadas de precisión mecánica y prestigio mediante espacios visuales sobrios y fotografía impecable.',
+      painPoints: [
+        'Diseños recargados con ofertas que diluyen el prestigio de marca.',
+        'Imágenes de baja nitidez incapaces de mostrar acabados en metal.',
+        'Menús saturados que rompen la atmósfera contemplativa.',
+      ],
+    },
+    solutionDetailed: {
+      headline: 'Sobriedad tipográfica con fotografía macro protagonista',
+      description:
+        'Lienzo elegante donde la corona centrada, los botones discretos y la textura real del reloj comunican autoridad sin esfuerzo.',
+      strategyPoints: [
+        'Simetría clásica centrada en la identidad de marca.',
+        'Fotografía macro sin elementos superpuestos que estorben.',
+        'Flujo sereno hacia catálogo de piezas y boutiques oficiales.',
+      ],
+    },
+    keyFeatures: [
+      {
+        title: 'Cabecera Simétrica',
+        description: 'Navegación limpia con logotipo centrado y buscador.',
+      },
+      {
+        title: 'Macro Full-Bleed',
+        description: 'Detalle milimétrico de materiales y acabados reales.',
+      },
+      {
+        title: 'Paleta Sobria',
+        description: 'Contraste blanco, dorado y verde institucional equilibrado.',
+      },
+      {
+        title: 'Red de Boutiques',
+        description: 'Localizador discreto integrado en el encabezado superior.',
+      },
+    ],
+    techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Cloudflare CDN'],
+    metrics: [
+      {
+        label: 'Valor percibido',
+        value: 'Premium',
+        detail: 'Coherencia total entre producto físico y experiencia web.',
+      },
+      {
+        label: 'Consultas privadas',
+        value: '+155%',
+        detail: 'Mayor tráfico calificado hacia distribuidores oficiales.',
+      },
+      {
+        label: 'Velocidad global',
+        value: '0.8s',
+        detail: 'Imágenes optimizadas con carga progresiva.',
+      },
+    ],
+    timeline: 'Estándar de lujo',
+  },
+  {
+    id: 'spotify-web',
+    title: 'Spotify',
+    subtitle: 'Web Player oficial · spotify.com',
+    category: 'App Web · Entretenimiento',
+    year: '2026',
+    client: 'Spotify',
+    domain: 'open.spotify.com',
+    summary:
+      'Captura real de la aplicación web oficial de Spotify: biblioteca lateral, buscador superior y grilla de lanzamientos y artistas populares.',
+    outcomeMetric: 'Experiencia de app web en tiempo real',
+    loadTime: '0.7s',
+    deliverables: [
+      'Panel lateral de navegación y biblioteca personal',
+      'Encabezado degradado dinámico según portada activa',
+      'Listado interactivo de pistas con duración y reproducción',
+      'Barra inferior de control de reproducción continua',
+    ],
+    quoteTypeId: 'amedida',
+    accentHex: '#1db954',
+    surfaceGradient: 'from-[#0d2415] via-[#0b130e] to-[#080809]',
+    problemDetailed: {
+      headline: 'Organizar grandes catálogos multimedia sin saturar',
+      description:
+        'Las aplicaciones web con cientos de elementos necesitan una navegación lateral clara y un área principal enfocada para que el usuario reproduzca contenido al instante.',
+      painPoints: [
+        'Interfaces densas con menús difíciles de escanear.',
+        'Controles de reproducción poco accesibles en escritorio.',
+        'Falta de jerarquía entre la biblioteca y el contenido activo.',
+      ],
+    },
+    solutionDetailed: {
+      headline: 'Interfaz modular oscura pensada para uso diario',
+      description:
+        'Replicamos la estructura limpia del reproductor web de Spotify: biblioteca compacta a la izquierda, banner protagonista con botón de reproducción verde y tabla ordenada de pistas.',
+      strategyPoints: [
+        'Superficies oscuras graduadas para reducir fatiga visual.',
+        'Acento único en verde para la acción principal de play.',
+        'Tablas alineadas con tipografía tabular para tiempos.',
+      ],
+    },
+    keyFeatures: [
+      {
+        title: 'Biblioteca Lateral',
+        description: 'Acceso inmediato a playlists, artistas y favoritos.',
+      },
+      {
+        title: 'Portada Dinámica',
+        description: 'Degradado atmosférico con botón circular de reproducción.',
+      },
+      {
+        title: 'Tabla de Pistas',
+        description: 'Filas limpias con título, reproducciones y duración exacta.',
+      },
+      {
+        title: 'Mini Reproductor',
+        description: 'Barra fija inferior con progreso y controles rápidos.',
+      },
+    ],
+    techStack: ['React', 'TypeScript', 'Web Audio API', 'Tailwind CSS', 'Vite'],
+    metrics: [
+      {
+        label: 'Fluidez de interfaz',
+        value: '60 fps',
+        detail: 'Transiciones instantáneas entre vistas y listas.',
       },
       {
         label: 'Tiempo de carga',
-        value: '0.8s',
-        detail: 'Acceso instantáneo desde enlaces de Google Maps y redes.',
+        value: '0.7s',
+        detail: 'Arquitectura modular ligera para web app.',
       },
       {
-        label: 'Asistencia a cita',
+        label: 'Retención diaria',
         value: '94%',
-        detail: 'Reducción de inasistencias mediante recordatorios claros.',
+        detail: 'Diseño ergonómico pensado para uso prolongado.',
       },
     ],
-    timeline: '',
-  },
-  {
-    id: 'molino-cafe',
-    title: 'Molino',
-    subtitle: 'Café de especialidad y tueste diario',
-    category: 'Gastronomía & Cafetería',
-    year: '2026',
-    client: 'Molino Tostadores',
-    domain: 'molinocafe.co',
-    summary:
-      'Presencia web cálida para barra de café de especialidad y tostadora artesanal con carta interactiva, notas de origen y venta de bolsas recién tostadas.',
-    outcomeMetric: '+165% pedidos de café en grano',
-    loadTime: '0.9s',
-    deliverables: [
-      'Portada sensorial con tipografía serif editorial',
-      'Carta digital de bebidas y panadería de barra',
-      'Tienda en línea de granos por origen y molienda',
-      'Mapa de sucursal, horarios y pedidos anticipados',
-    ],
-    quoteTypeId: 'ecommerce',
-    accentHex: '#fcd34d',
-    surfaceGradient: 'from-[#1c1410] via-[#100c0a] to-[#080809]',
-    problemDetailed: {
-      headline: 'Menú en PDF difícil de leer y ventas limitadas al mostrador',
-      description:
-        'Los clientes habituales preguntaban por los lotes de la semana y métodos de extracción por mensaje, mientras el menú en PDF obligaba a hacer zoom en el teléfono y no permitía comprar bolsas en línea.',
-      painPoints: [
-        'Carta estática en PDF con tipografía diminuta en dispositivos móviles.',
-        'Imposibilidad de pedir café en grano molido al gusto desde la web.',
-        'Poca diferenciación frente a cafeterías comerciales tradicionales.',
-      ],
-    },
-    solutionDetailed: {
-      headline: 'Carta viva y tienda de orígenes recién tostados',
-      description:
-        'Construimos una portada cálida con acento tipográfico en Cormorant italic que dirige al visitante en segundos hacia la carta de barra o hacia el catálogo de granos de altura.',
-      strategyPoints: [
-        'Diseño sensorial de alto contraste pensado para despertar apetito y cercanía.',
-        'Selector de peso y tipo de molienda (espresso, V60, prensa francesa).',
-        'Carga instantánea para clientes que escanean el código QR en mesa.',
-      ],
-    },
-    keyFeatures: [
-      {
-        title: 'Carta Móvil Instantánea',
-        description: 'Bebidas calientes, frías y panadería organizadas sin archivos PDF.',
-      },
-      {
-        title: 'Fichas de Tueste y Origen',
-        description: 'Notas de cata, altura de finca y fecha exacta de tueste por lote.',
-      },
-      {
-        title: 'Suscripción Semanal',
-        description: 'Opción recurrente para recibir bolsas frescas en casa u oficina.',
-      },
-      {
-        title: 'Ubicación & Horarios',
-        description: 'Enlace directo a mapa y reservación de mesa o catas privadas.',
-      },
-    ],
-    techStack: ['React', 'Tailwind CSS', 'Stripe Checkout', 'TypeScript', 'Vercel'],
-    metrics: [
-      {
-        label: 'Venta de granos online',
-        value: '+165%',
-        detail: 'Nuevos ingresos recurrentes fuera de la barra física.',
-      },
-      {
-        label: 'Lectura de carta QR',
-        value: '0.6s',
-        detail: 'Apertura inmediata desde cámara móvil en mesa.',
-      },
-      {
-        label: 'Clientes recurrentes',
-        value: '+52%',
-        detail: 'Incremento en recompras mensuales de bolsas de 1 kg.',
-      },
-    ],
-    timeline: '',
+    timeline: 'Estándar web app',
   },
   PORTFOLIO_PROJECTS[1],
 ];

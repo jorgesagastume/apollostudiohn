@@ -1,5 +1,13 @@
 import React from 'react';
-import { ArrowRight, Calendar, ChevronDown, Search, ShoppingCart, Star, Zap } from 'lucide-react';
+import {
+  ArrowRight,
+  Calendar,
+  ChevronDown,
+  Search,
+  ShoppingCart,
+  Star,
+  Zap,
+} from 'lucide-react';
 import { PortfolioProject } from '../data/portfolioData';
 import airpodsImg from '../assets/images/airpods_pro_only_black_1796919804799.jpg';
 import atelierModaImg from '../assets/images/carousel_atelier_moda_1796919357594.jpg';
@@ -102,13 +110,13 @@ export const PortfolioSlideArt: React.FC<PortfolioSlideArtProps> = ({
             </div>
 
             <div>
-              <h3
+              <div
                 className={`font-sans font-bold tracking-[-0.03em] text-white leading-[0.96] ${
                   compact ? 'text-base sm:text-xl' : 'text-2xl sm:text-[34px] lg:text-[38px]'
                 }`}
               >
                 AirPods Pro
-              </h3>
+              </div>
               <p
                 className={`font-sans font-normal tracking-[-0.02em] text-zinc-300 leading-[1.06] mt-0.5 ${
                   compact ? 'text-[11px] sm:text-sm' : 'text-sm sm:text-xl lg:text-[22px]'
@@ -239,13 +247,13 @@ export const PortfolioSlideArt: React.FC<PortfolioSlideArtProps> = ({
                 >
                   Cápsula Otoño · Lote Numerado
                 </p>
-                <h3
+                <div
                   className={`font-serif font-medium tracking-tight text-white leading-[1.02] ${
                     compact ? 'text-base sm:text-xl' : 'text-xl sm:text-3xl'
                   }`}
                 >
                   Prendas esenciales en lino y algodón orgánico.
-                </h3>
+                </div>
                 {!compact && (
                   <p className="hidden sm:block text-[10px] text-stone-200 max-w-[38ch] leading-snug">
                     Gramaje pesado 280 g/m² confeccionado en cortes atemporales con envío en 24h.
@@ -351,13 +359,13 @@ export const PortfolioSlideArt: React.FC<PortfolioSlideArtProps> = ({
                   <Star className="h-2.5 w-2.5 fill-amber-400 text-amber-400" />
                   <span>4.9 en Google Maps · Sin listas de espera</span>
                 </div>
-                <h3
+                <div
                   className={`font-sans font-extrabold tracking-tight text-slate-950 leading-[1.05] ${
                     compact ? 'text-sm sm:text-lg' : 'text-lg sm:text-[26px]'
                   }`}
                 >
                   Odontología digital sin dolor ni esperas.
-                </h3>
+                </div>
                 {!compact && (
                   <p className="hidden sm:block text-[10px] text-slate-600 leading-snug max-w-[34ch]">
                     Ortodoncia invisible, diseño de sonrisa y limpieza ultrasónica con reserva inmediata en línea.
@@ -476,13 +484,13 @@ export const PortfolioSlideArt: React.FC<PortfolioSlideArtProps> = ({
               <div className="text-[8px] uppercase tracking-[0.2em] text-amber-300 font-semibold">
                 Cosecha 2026 · Tueste Semanal
               </div>
-              <h3
+              <div
                 className={`font-serif font-semibold text-white leading-[1.02] ${
                   compact ? 'text-base sm:text-xl' : 'text-2xl sm:text-[32px]'
                 }`}
               >
                 Café de especialidad directo de finca a tu taza.
-              </h3>
+              </div>
               {!compact && (
                 <p className="hidden sm:block text-[10px] text-stone-300 max-w-[38ch] leading-snug">
                   Lotes de Marcala y Copán molidos al instante para espresso, V60 o prensa francesa.
@@ -557,13 +565,13 @@ export const PortfolioSlideArt: React.FC<PortfolioSlideArtProps> = ({
           </div>
 
           <div className="relative z-10 px-3.5 sm:px-5 my-auto flex items-end justify-between gap-2">
-            <h3
+            <div
               className={`font-sans font-bold tracking-tight text-white uppercase leading-none ${
                 compact ? 'text-base sm:text-xl' : 'text-xl sm:text-3xl'
               }`}
             >
               Corte preciso.
-            </h3>
+            </div>
 
             <span className="inline-block bg-white px-2.5 py-1 sm:px-3.5 sm:py-1.5 text-[8px] sm:text-[10px] font-bold uppercase tracking-[0.16em] text-black shrink-0">
               Reservar
@@ -604,13 +612,13 @@ export const PortfolioSlideArt: React.FC<PortfolioSlideArtProps> = ({
               </div>
 
               <div className="space-y-1.5 sm:space-y-2">
-                <h3
+                <div
                   className={`font-sans font-medium tracking-tight text-white leading-[1.04] ${
                     compact ? 'text-base sm:text-xl' : 'text-xl sm:text-3xl'
                   }`}
                 >
                   Forma y luz.
-                </h3>
+                </div>
                 <div>
                   <span className="inline-block border border-white/75 px-2.5 py-0.5 sm:px-3.5 sm:py-1 font-mono text-[8px] sm:text-[10px] uppercase tracking-[0.16em] text-white">
                     Ver obras
@@ -717,7 +725,7 @@ export const PortfolioSlideArt: React.FC<PortfolioSlideArtProps> = ({
           {/* Center Editorial Title */}
           <div className={`relative z-10 px-4 sm:px-8 ${compact ? 'pt-3' : 'pt-5 sm:pt-6'}`}>
             <div className="mx-auto max-w-[260px] sm:max-w-[300px]">
-              <h3
+              <div
                 className={`font-sans font-medium tracking-tight text-zinc-900 leading-[1.03] ${
                   compact ? 'text-lg sm:text-xl' : 'text-xl sm:text-2xl md:text-[1.7rem]'
                 }`}
@@ -725,7 +733,7 @@ export const PortfolioSlideArt: React.FC<PortfolioSlideArtProps> = ({
                 The mountain
                 <br />
                 is the measure.
-              </h3>
+              </div>
               <p className="mt-1.5 text-[9px] sm:text-[10px] text-zinc-500 leading-snug max-w-[195px]">
                 Precision-built outerwear for when conditions decide the outcome.
               </p>
@@ -796,13 +804,13 @@ export const PortfolioSlideArt: React.FC<PortfolioSlideArtProps> = ({
           {/* Left Bold Display Text + Right Frosted Info Overlay */}
           <div className="relative z-10 flex items-end justify-between gap-3 px-4 sm:px-7 pt-10 sm:pt-12">
             <div>
-              <h3 className="font-sans font-bold tracking-tight text-white leading-[0.94] text-2xl sm:text-3xl">
+              <div className="font-sans font-bold tracking-tight text-white leading-[0.94] text-2xl sm:text-3xl">
                 Nos
                 <br />
                 –talgic
                 <br />
                 Cars.
-              </h3>
+              </div>
             </div>
 
             <div className="w-[140px] sm:w-[165px] rounded-md border border-white/25 bg-black/45 backdrop-blur-md p-2.5 sm:p-3 text-left">
@@ -870,13 +878,13 @@ export const PortfolioSlideArt: React.FC<PortfolioSlideArtProps> = ({
             </div>
 
             <div className="my-auto">
-              <h3
+              <div
                 className={`font-sans font-bold tracking-[-0.03em] text-stone-100 leading-[0.88] ${
                   compact ? 'text-2xl' : 'text-3xl sm:text-4xl'
                 }`}
               >
                 BARBLOB
-              </h3>
+              </div>
               <p className="font-serif italic text-amber-100/90 text-right pr-2 text-sm sm:text-lg">
                 El arte del corte
               </p>
@@ -940,12 +948,67 @@ export const PortfolioSlideArt: React.FC<PortfolioSlideArtProps> = ({
               <div className="text-[9px] uppercase tracking-[0.22em] text-zinc-400">
                 Serie Studio
               </div>
-              <h3 className="mt-1 text-xl sm:text-2xl font-semibold tracking-tight text-white">
+              <div className="mt-1 text-xl sm:text-2xl font-semibold tracking-tight text-white">
                 Claridad sin ruido.
-              </h3>
+              </div>
             </div>
           </div>
         </div>
       );
+
+    /* APPLE.COM — Captura real de AirPods Pro 3 */
+    case 'apple-web':
+      return (
+        <div className="relative h-full w-full overflow-hidden bg-white select-none">
+          <img
+            src={`${import.meta.env.BASE_URL}assets/apple-desktop.png`}
+            alt="Captura real de escritorio de AirPods Pro 3 en el sitio oficial de Apple (apple.com/shop/buy-airpods/airpods-pro-3)"
+            draggable={false}
+            className="pointer-events-none h-full w-full object-cover object-top"
+          />
+        </div>
+      );
+
+    /* PORSCHE.COM — Captura real del Porsche 911 GT3 en sitio oficial */
+    case 'porsche-web':
+      return (
+        <div className="relative h-full w-full overflow-hidden bg-[#f4f4f4] select-none">
+          <img
+            src={`${import.meta.env.BASE_URL}assets/porsche-desktop.png`}
+            alt="Captura real de escritorio del Porsche 911 GT3 en el sitio oficial de Porsche (porsche.com)"
+            draggable={false}
+            className="pointer-events-none h-full w-full object-cover object-top"
+          />
+        </div>
+      );
+
+    /* ROLEX.COM — Captura real del sitio oficial de Rolex */
+    case 'rolex-web':
+      return (
+        <div className="relative h-full w-full overflow-hidden bg-[#f5f5f3] select-none">
+          <img
+            src={`${import.meta.env.BASE_URL}assets/rolex-desktop.png`}
+            alt="Captura real de escritorio del sitio web oficial de Rolex (rolex.com)"
+            draggable={false}
+            className="pointer-events-none h-full w-full object-cover object-top"
+          />
+        </div>
+      );
+
+    /* SPOTIFY.COM — Captura real del reproductor web oficial de Spotify */
+    case 'spotify-web':
+      return (
+        <div className="relative h-full w-full overflow-hidden bg-[#121212] select-none">
+          <img
+            src={`${import.meta.env.BASE_URL}assets/spotify-desktop.png`}
+            alt="Captura real de escritorio de la aplicación web oficial de Spotify (open.spotify.com)"
+            draggable={false}
+            className="pointer-events-none h-full w-full object-cover object-top"
+          />
+        </div>
+      );
+
+    default:
+      return null;
   }
 };

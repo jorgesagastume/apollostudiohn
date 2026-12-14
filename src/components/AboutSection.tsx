@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useLocale } from '../context/LocaleContext';
+import { useTheme } from '../context/ThemeContext';
 
 interface StoryStep {
   number: string;
@@ -67,24 +68,40 @@ const WORK_PRINCIPLES: PrincipleItem[] = [
 
 export const AboutSection: React.FC = () => {
   const { language } = useLocale();
+  const { isLight } = useTheme();
   const isEn = language === 'en';
   const [aboutTab, setAboutTab] = useState<'story' | 'principles'>('story');
 
   return (
-    <section id="quienes-somos" className="bg-[#080809] text-zinc-100 py-16 sm:py-22">
+    <section
+      id="quienes-somos"
+      className={`py-16 sm:py-22 transition-colors duration-200 ${
+        isLight ? 'bg-[#fafafa] text-zinc-950' : 'bg-[#080809] text-zinc-100'
+      }`}
+    >
       <div className="mx-auto max-w-6xl px-6 space-y-12">
         {/* Intro Header */}
         <div className="max-w-2xl">
-          <p className="text-xs uppercase tracking-[0.2em] text-zinc-400 font-semibold mb-3">
+          <p
+            className={`text-xs uppercase tracking-[0.2em] font-semibold mb-3 ${
+              isLight ? 'text-zinc-500' : 'text-zinc-400'
+            }`}
+          >
             {isEn ? 'About us' : 'Quiénes somos'}
           </p>
           <h2
-            className="text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-white leading-[1.08]"
+            className={`text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] leading-[1.08] ${
+              isLight ? 'text-zinc-950' : 'text-white'
+            }`}
             style={{ textWrap: 'balance' }}
           >
             {isEn ? 'Digital studio in Tegucigalpa' : 'Estudio digital en Tegucigalpa'}
           </h2>
-          <p className="mt-4 text-sm sm:text-base text-zinc-300 leading-relaxed">
+          <p
+            className={`mt-4 text-sm sm:text-base leading-relaxed ${
+              isLight ? 'text-zinc-600' : 'text-zinc-300'
+            }`}
+          >
             {isEn
               ? 'Custom websites, apps, and systems. Never generic templates.'
               : 'Webs, apps y sistemas a la medida. Sin plantillas genéricas.'}
@@ -95,7 +112,11 @@ export const AboutSection: React.FC = () => {
         <div>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
             <div>
-              <p className="text-xs uppercase tracking-[0.2em] text-zinc-400 font-semibold mb-2">
+              <p
+                className={`text-xs uppercase tracking-[0.2em] font-semibold mb-2 ${
+                  isLight ? 'text-zinc-500' : 'text-zinc-400'
+                }`}
+              >
                 {aboutTab === 'story'
                   ? isEn
                     ? 'Story & origin'
@@ -105,7 +126,9 @@ export const AboutSection: React.FC = () => {
                     : 'Principios de trabajo'}
               </p>
               <h3
-                className="text-2xl sm:text-3xl font-extrabold tracking-[-0.025em] text-white"
+                className={`text-2xl sm:text-3xl font-extrabold tracking-[-0.025em] ${
+                  isLight ? 'text-zinc-950' : 'text-white'
+                }`}
                 style={{ textWrap: 'balance' }}
               >
                 {aboutTab === 'story'
@@ -118,12 +141,24 @@ export const AboutSection: React.FC = () => {
               </h3>
             </div>
 
-            <div className="inline-flex rounded-full bg-[#101013] border border-white/10 p-1 self-start shrink-0">
+            <div
+              className={`inline-flex rounded-full p-1 self-start shrink-0 border ${
+                isLight
+                  ? 'bg-zinc-200/75 border-zinc-200'
+                  : 'bg-[#101013] border-white/10'
+              }`}
+            >
               <button
                 type="button"
                 onClick={() => setAboutTab('story')}
                 className={`rounded-full px-4 py-2 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
-                  aboutTab === 'story' ? 'bg-white text-zinc-950' : 'text-zinc-400 hover:text-white'
+                  aboutTab === 'story'
+                    ? isLight
+                      ? 'bg-zinc-950 text-white shadow-sm'
+                      : 'bg-white text-zinc-950'
+                    : isLight
+                      ? 'text-zinc-600 hover:text-zinc-950'
+                      : 'text-zinc-400 hover:text-white'
                 }`}
               >
                 {isEn ? 'Our story' : 'Historia'}
@@ -133,8 +168,12 @@ export const AboutSection: React.FC = () => {
                 onClick={() => setAboutTab('principles')}
                 className={`rounded-full px-4 py-2 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                   aboutTab === 'principles'
-                    ? 'bg-white text-zinc-950'
-                    : 'text-zinc-400 hover:text-white'
+                    ? isLight
+                      ? 'bg-zinc-950 text-white shadow-sm'
+                      : 'bg-white text-zinc-950'
+                    : isLight
+                      ? 'text-zinc-600 hover:text-zinc-950'
+                      : 'text-zinc-400 hover:text-white'
                 }`}
               >
                 {isEn ? 'Principles' : 'Principios'}
@@ -146,15 +185,31 @@ export const AboutSection: React.FC = () => {
             {(aboutTab === 'story' ? ORIGIN_STORY : WORK_PRINCIPLES).map((item) => (
               <article
                 key={item.number}
-                className="rounded-[28px] bg-gradient-to-b from-[#141418] to-[#0c0c0f] border border-white/[0.08] p-6 sm:p-7 flex flex-col gap-2.5 shadow-[0_16px_40px_rgba(0,0,0,0.3)]"
+                className={`rounded-[28px] border p-6 sm:p-7 flex flex-col gap-2.5 ${
+                  isLight
+                    ? 'bg-white border-zinc-200/90 shadow-[0_12px_32px_rgba(0,0,0,0.05)]'
+                    : 'bg-gradient-to-b from-[#141418] to-[#0c0c0f] border-white/[0.08] shadow-[0_16px_40px_rgba(0,0,0,0.3)]'
+                }`}
               >
-                <span className="font-mono tabular-nums text-xs font-semibold text-zinc-400">
+                <span
+                  className={`font-mono tabular-nums text-xs font-semibold ${
+                    isLight ? 'text-zinc-500' : 'text-zinc-400'
+                  }`}
+                >
                   {item.number}
                 </span>
-                <h4 className="text-base sm:text-lg font-semibold tracking-tight text-white">
+                <h4
+                  className={`text-base sm:text-lg font-semibold tracking-tight ${
+                    isLight ? 'text-zinc-950' : 'text-white'
+                  }`}
+                >
                   {isEn ? item.titleEn : item.title}
                 </h4>
-                <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                <p
+                  className={`text-xs sm:text-sm leading-relaxed ${
+                    isLight ? 'text-zinc-600' : 'text-zinc-300'
+                  }`}
+                >
                   {isEn ? item.bodyEn : item.body}
                 </p>
               </article>

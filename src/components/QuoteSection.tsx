@@ -19,6 +19,7 @@ import {
   ShoppingBag,
 } from 'lucide-react';
 import { useLocale } from '../context/LocaleContext';
+import { useTheme } from '../context/ThemeContext';
 import {
   QUOTE_ADDONS,
   QUOTE_DESIGN_TIERS,
@@ -354,6 +355,7 @@ const ColorSpectrumSlider: React.FC<ColorSpectrumSliderProps> = ({
   isEn,
   onChange,
 }) => {
+  const { isLight } = useTheme();
   const [hsl, setHsl] = useState(() => hexToHsl(value));
 
   useEffect(() => {
@@ -377,12 +379,20 @@ const ColorSpectrumSlider: React.FC<ColorSpectrumSliderProps> = ({
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
           <span
-            className="h-7 w-7 rounded-full border border-white/25 shadow-inner shrink-0"
+            className={`h-7 w-7 rounded-full border shadow-inner shrink-0 ${
+              isLight ? 'border-zinc-900/20' : 'border-white/25'
+            }`}
             style={{ backgroundColor: value }}
           />
-          <span className="text-xs font-medium text-zinc-200">{targetLabel}</span>
+          <span
+            className={`text-xs font-medium ${
+              isLight ? 'text-zinc-800' : 'text-zinc-200'
+            }`}
+          >
+            {targetLabel}
+          </span>
         </div>
-        <span className="text-[11px] text-zinc-400">
+        <span className={`text-[11px] ${isLight ? 'text-zinc-500' : 'text-zinc-400'}`}>
           {isEn ? 'Slide to pick any color' : 'Desliza para elegir cualquier color'}
         </span>
       </div>
@@ -391,7 +401,9 @@ const ColorSpectrumSlider: React.FC<ColorSpectrumSliderProps> = ({
       <div className="space-y-1.5">
         <label
           htmlFor="slider-hue"
-          className="block text-[11px] font-medium text-zinc-400"
+          className={`block text-[11px] font-medium ${
+            isLight ? 'text-zinc-600' : 'text-zinc-400'
+          }`}
         >
           {isEn ? 'Color spectrum' : 'Todos los colores'}
         </label>
@@ -409,7 +421,9 @@ const ColorSpectrumSlider: React.FC<ColorSpectrumSliderProps> = ({
             })
           }
           aria-label={isEn ? 'Color spectrum slider' : 'Selector deslizable de todos los colores'}
-          className="color-range-slider w-full border border-white/15"
+          className={`color-range-slider w-full border ${
+            isLight ? 'border-zinc-300' : 'border-white/15'
+          }`}
           style={{
             background:
               'linear-gradient(to right, #FF0000 0%, #FFFF00 17%, #00FF00 33%, #00FFFF 50%, #0000FF 67%, #FF00FF 83%, #FF0000 100%)',
@@ -422,7 +436,9 @@ const ColorSpectrumSlider: React.FC<ColorSpectrumSliderProps> = ({
         <div className="space-y-1.5">
           <label
             htmlFor="slider-saturation"
-            className="block text-[11px] font-medium text-zinc-400"
+            className={`block text-[11px] font-medium ${
+              isLight ? 'text-zinc-600' : 'text-zinc-400'
+            }`}
           >
             {isEn ? 'Color intensity' : 'Intensidad'}
           </label>
@@ -434,7 +450,9 @@ const ColorSpectrumSlider: React.FC<ColorSpectrumSliderProps> = ({
             value={hsl.s}
             onChange={(e) => updateHsl({ ...hsl, s: Number(e.target.value) })}
             aria-label={isEn ? 'Color intensity slider' : 'Selector de intensidad'}
-            className="color-range-slider w-full border border-white/15"
+            className={`color-range-slider w-full border ${
+              isLight ? 'border-zinc-300' : 'border-white/15'
+            }`}
             style={{
               background: `linear-gradient(to right, ${satStartColor}, ${satEndColor})`,
             }}
@@ -444,7 +462,9 @@ const ColorSpectrumSlider: React.FC<ColorSpectrumSliderProps> = ({
         <div className="space-y-1.5">
           <label
             htmlFor="slider-lightness"
-            className="block text-[11px] font-medium text-zinc-400"
+            className={`block text-[11px] font-medium ${
+              isLight ? 'text-zinc-600' : 'text-zinc-400'
+            }`}
           >
             {isEn ? 'Brightness (dark to light)' : 'Brillo (oscuro a claro)'}
           </label>
@@ -456,7 +476,9 @@ const ColorSpectrumSlider: React.FC<ColorSpectrumSliderProps> = ({
             value={hsl.l}
             onChange={(e) => updateHsl({ ...hsl, l: Number(e.target.value) })}
             aria-label={isEn ? 'Brightness slider' : 'Selector de brillo'}
-            className="color-range-slider w-full border border-white/15"
+            className={`color-range-slider w-full border ${
+              isLight ? 'border-zinc-300' : 'border-white/15'
+            }`}
             style={{
               background: `linear-gradient(to right, #050507 0%, ${pureHueColor} 50%, #FFFFFF 100%)`,
             }}
@@ -469,6 +491,7 @@ const ColorSpectrumSlider: React.FC<ColorSpectrumSliderProps> = ({
 
 export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId }) => {
   const { language, formatFromHnl } = useLocale();
+  const { isLight } = useTheme();
   const isEn = language === 'en';
 
   const [step, setStep] = useState<1 | 2 | 3>(1);
@@ -900,7 +923,7 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
             <div className={`relative h-full w-full overflow-hidden ${isEditorial ? 'rounded-[2px]' : ''}`}>
               <img
                 src={activeRubro.heroImg}
-                alt={isEn ? activeRubro.labelEn : activeRubro.label}
+                alt={`Vista previa de diseño web para ${isEn ? activeRubro.labelEn : activeRubro.label} en Tegucigalpa — Apollo Studio`}
                 referrerPolicy="no-referrer"
                 className={`h-full w-full object-cover object-center transition-transform duration-500 ${
                   isFlagship ? 'scale-[1.06]' : ''
@@ -949,13 +972,13 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
                 >
                   {isEn ? activeRubro.labelEn : activeRubro.label}
                 </span>
-                <h4
+                <div
                   className={`leading-tight text-white ${headingTypographyClass} ${
                     isMonoFont ? 'text-xs sm:text-sm' : 'text-sm sm:text-base'
                   }`}
                 >
                   {previewHeroTitle}
-                </h4>
+                </div>
                 <p className="text-[10px] leading-snug text-zinc-200 line-clamp-2 max-w-[36ch]">
                   {previewHeroSub}
                 </p>
@@ -1110,7 +1133,7 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
                 <div className="h-16 sm:h-20 w-full overflow-hidden bg-zinc-900">
                   <img
                     src={activeRubro.secondaryImg}
-                    alt={isEn ? activeRubro.card1TitleEn : activeRubro.card1Title}
+                    alt={`${isEn ? activeRubro.card1TitleEn : activeRubro.card1Title} — ejemplo de tarjeta de servicio Apollo Studio`}
                     referrerPolicy="no-referrer"
                     className="h-full w-full object-cover object-center"
                   />
@@ -1366,7 +1389,11 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
       </div>
 
       {/* Informative preview disclaimer */}
-      <p className="text-[11px] leading-relaxed text-zinc-400 px-1">
+      <p
+        className={`text-[11px] leading-relaxed px-1 ${
+          isLight ? 'text-zinc-500' : 'text-zinc-400'
+        }`}
+      >
         {isEn
           ? 'Informative preview only — not the final deliverable. Your website or app is designed and built 100% custom for your brand.'
           : 'Vista previa únicamente informativa, no es el resultado final. Tu sitio o app se diseña y programa 100% a la medida de tu marca.'}
@@ -1381,17 +1408,28 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
   ];
 
   return (
-    <section id="cotizar" className="bg-[#080809] text-zinc-100 py-16 sm:py-24">
+    <section
+      id="cotizar"
+      className={`py-16 sm:py-24 transition-colors duration-200 ${
+        isLight ? 'bg-[#fafafa] text-zinc-950' : 'bg-[#080809] text-zinc-100'
+      }`}
+    >
       <div className="mx-auto max-w-5xl px-6">
         {/* Header */}
         <div className="mb-8">
-          <p className="text-xs uppercase tracking-[0.2em] text-zinc-400 font-semibold mb-2">
+          <p
+            className={`text-xs uppercase tracking-[0.2em] font-semibold mb-2 ${
+              isLight ? 'text-zinc-500' : 'text-zinc-400'
+            }`}
+          >
             {isEn
               ? `Quick estimator · From ${formatMoney(3500)}`
               : `Cotizador simple · Desde ${formatMoney(3500)}`}
           </p>
           <h2
-            className="text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-white leading-[1.08]"
+            className={`text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] leading-[1.08] ${
+              isLight ? 'text-zinc-950' : 'text-white'
+            }`}
             style={{ textWrap: 'balance' }}
           >
             {isEn ? 'Quote your project in 3 steps' : 'Cotiza tu proyecto en 3 pasos'}
@@ -1399,7 +1437,13 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
         </div>
 
         {/* Stepper Bar */}
-        <div className="mb-6 grid grid-cols-3 gap-2 rounded-2xl sm:rounded-full bg-[#101013] border border-white/[0.08] p-1.5">
+        <div
+          className={`mb-6 grid grid-cols-3 gap-2 rounded-2xl sm:rounded-full border p-1.5 ${
+            isLight
+              ? 'bg-white border-zinc-200 shadow-xs'
+              : 'bg-[#101013] border-white/[0.08]'
+          }`}
+        >
           {steps.map((s) => {
             const active = step === s.id;
             const completed = step > s.id;
@@ -1413,10 +1457,16 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
                 }}
                 className={`rounded-xl sm:rounded-full px-3 py-2.5 text-xs sm:text-sm font-semibold transition-all text-center whitespace-nowrap cursor-pointer ${
                   active
-                    ? 'bg-white text-zinc-950 shadow-sm'
+                    ? isLight
+                      ? 'bg-zinc-950 text-white shadow-sm'
+                      : 'bg-white text-zinc-950 shadow-sm'
                     : completed
-                    ? 'text-zinc-200 hover:bg-white/[0.06]'
-                    : 'text-zinc-400 hover:text-zinc-200'
+                      ? isLight
+                        ? 'text-zinc-700 hover:bg-zinc-100'
+                        : 'text-zinc-200 hover:bg-white/[0.06]'
+                      : isLight
+                        ? 'text-zinc-500 hover:text-zinc-950'
+                        : 'text-zinc-400 hover:text-zinc-200'
                 }`}
               >
                 {s.label}
@@ -1428,15 +1478,29 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* LEFT COLUMN: Active Step Card */}
           <div className="lg:col-span-7">
-            <div className="rounded-[28px] sm:rounded-[32px] bg-gradient-to-b from-[#141418] to-[#0c0c0f] border border-white/[0.08] p-5 sm:p-7 space-y-6 shadow-[0_20px_50px_rgba(0,0,0,0.4)]">
+            <div
+              className={`rounded-[28px] sm:rounded-[32px] border p-5 sm:p-7 space-y-6 ${
+                isLight
+                  ? 'bg-white border-zinc-200/90 shadow-[0_20px_50px_rgba(0,0,0,0.06)]'
+                  : 'bg-gradient-to-b from-[#141418] to-[#0c0c0f] border-white/[0.08] shadow-[0_20px_50px_rgba(0,0,0,0.4)]'
+              }`}
+            >
               {step === 1 && (
                 <>
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-3.5">
-                      <h3 className="text-sm sm:text-base font-semibold text-white">
+                      <h3
+                        className={`text-sm sm:text-base font-semibold ${
+                          isLight ? 'text-zinc-950' : 'text-white'
+                        }`}
+                      >
                         {isEn ? 'What are we building?' : '¿Qué tipo de proyecto necesitas?'}
                       </h3>
-                      <span className="text-[11px] font-mono text-zinc-400">
+                      <span
+                        className={`text-[11px] font-mono ${
+                          isLight ? 'text-zinc-500' : 'text-zinc-400'
+                        }`}
+                      >
                         {isEn ? `From ${formatMoney(3500)}` : `Desde ${formatMoney(3500)}`}
                       </span>
                     </div>
@@ -1451,15 +1515,25 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
                             onClick={() => setProjectTypeId(type.id)}
                             className={`rounded-2xl p-4 text-left transition-all border cursor-pointer ${
                               selected
-                                ? 'bg-white text-zinc-950 border-white'
-                                : 'bg-[#080809] text-zinc-200 border-white/[0.1] hover:border-white/30'
+                                ? isLight
+                                  ? 'bg-zinc-950 text-white border-zinc-950'
+                                  : 'bg-white text-zinc-950 border-white'
+                                : isLight
+                                  ? 'bg-zinc-50 text-zinc-800 border-zinc-200 hover:border-zinc-400'
+                                  : 'bg-[#080809] text-zinc-200 border-white/[0.1] hover:border-white/30'
                             }`}
                           >
                             <div className="flex items-center justify-between gap-2">
                               <span className="text-sm font-semibold">{getTypeLabel(type)}</span>
                               <span
                                 className={`text-xs font-mono tabular-nums font-semibold ${
-                                  selected ? 'text-zinc-900' : 'text-zinc-300'
+                                  selected
+                                    ? isLight
+                                      ? 'text-zinc-200'
+                                      : 'text-zinc-900'
+                                    : isLight
+                                      ? 'text-zinc-600'
+                                      : 'text-zinc-300'
                                 }`}
                               >
                                 {formatMoney(type.baseHnl)}
@@ -1467,7 +1541,13 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
                             </div>
                             <p
                               className={`mt-1 text-xs leading-relaxed ${
-                                selected ? 'text-zinc-700' : 'text-zinc-400'
+                                selected
+                                  ? isLight
+                                    ? 'text-zinc-300'
+                                    : 'text-zinc-700'
+                                  : isLight
+                                    ? 'text-zinc-500'
+                                    : 'text-zinc-400'
                               }`}
                             >
                               {getTypeDesc(type)}
@@ -1479,7 +1559,11 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
                   </div>
 
                   <div>
-                    <h3 className="text-sm font-semibold text-white mb-3">
+                    <h3
+                      className={`text-sm font-semibold mb-3 ${
+                        isLight ? 'text-zinc-950' : 'text-white'
+                      }`}
+                    >
                       {isEn ? 'What industry is your business in?' : '¿De qué rubro es tu negocio?'}
                     </h3>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -1492,8 +1576,12 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
                             onClick={() => setRubroId(rubro.id)}
                             className={`rounded-xl px-3 py-2.5 text-left text-xs font-medium transition-all border cursor-pointer truncate ${
                               selected
-                                ? 'bg-white text-zinc-950 border-white font-semibold'
-                                : 'bg-[#080809] text-zinc-300 border-white/[0.1] hover:border-white/30'
+                                ? isLight
+                                  ? 'bg-zinc-950 text-white border-zinc-950 font-semibold'
+                                  : 'bg-white text-zinc-950 border-white font-semibold'
+                                : isLight
+                                  ? 'bg-zinc-50 text-zinc-700 border-zinc-200 hover:border-zinc-400'
+                                  : 'bg-[#080809] text-zinc-300 border-white/[0.1] hover:border-white/30'
                             }`}
                           >
                             {isEn ? rubro.labelEn : rubro.label}
@@ -1504,7 +1592,11 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
                   </div>
 
                   <div>
-                    <h3 className="text-sm font-semibold text-white mb-3">
+                    <h3
+                      className={`text-sm font-semibold mb-3 ${
+                        isLight ? 'text-zinc-950' : 'text-white'
+                      }`}
+                    >
                       {isEn ? 'How big is the project?' : '¿Qué tamaño tendrá tu sitio?'}
                     </h3>
                     <div className="grid grid-cols-3 gap-2.5">
@@ -1517,8 +1609,12 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
                             onClick={() => setPageScaleId(scale.id)}
                             className={`rounded-2xl p-3.5 text-left transition-all border cursor-pointer ${
                               selected
-                                ? 'bg-white text-zinc-950 border-white'
-                                : 'bg-[#080809] text-zinc-300 border-white/[0.1] hover:border-white/30'
+                                ? isLight
+                                  ? 'bg-zinc-950 text-white border-zinc-950'
+                                  : 'bg-white text-zinc-950 border-white'
+                                : isLight
+                                  ? 'bg-zinc-50 text-zinc-800 border-zinc-200 hover:border-zinc-400'
+                                  : 'bg-[#080809] text-zinc-300 border-white/[0.1] hover:border-white/30'
                             }`}
                           >
                             <div className="text-xs sm:text-sm font-semibold">
@@ -1526,14 +1622,24 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
                             </div>
                             <div
                               className={`mt-0.5 text-[11px] font-mono tabular-nums ${
-                                selected ? 'text-zinc-700' : 'text-zinc-400'
+                                selected
+                                  ? isLight
+                                    ? 'text-zinc-300'
+                                    : 'text-zinc-700'
+                                  : isLight
+                                    ? 'text-zinc-500'
+                                    : 'text-zinc-400'
                               }`}
                             >
                               {getScaleScreens(scale)}
                             </div>
                             <div
                               className={`mt-1.5 text-[11px] font-mono tabular-nums ${
-                                selected ? 'text-zinc-900 font-semibold' : 'text-zinc-500'
+                                selected
+                                  ? isLight
+                                    ? 'text-zinc-200 font-semibold'
+                                    : 'text-zinc-900 font-semibold'
+                                  : 'text-zinc-500'
                               }`}
                             >
                               {scale.extraHnl === 0
@@ -1552,7 +1658,11 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
                     <button
                       type="button"
                       onClick={() => setStep(2)}
-                      className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 backdrop-blur-md px-6 py-3 text-xs sm:text-sm font-semibold text-white hover:bg-white/20 hover:border-white/45 transition-all cursor-pointer"
+                      className={`inline-flex items-center gap-2 rounded-full border px-6 py-3 text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+                        isLight
+                          ? 'border-zinc-950 bg-zinc-950 text-white hover:bg-zinc-800'
+                          : 'border-white/25 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 hover:border-white/45'
+                      }`}
                     >
                       <span>{isEn ? 'Next: Style & Extras' : 'Siguiente: Estilo y Extras'}</span>
                       <ArrowRight className="h-4 w-4" />
@@ -1565,7 +1675,11 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
                 <>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <p className="text-xs font-medium text-zinc-400 mb-2">
+                      <p
+                        className={`text-xs font-medium mb-2 ${
+                          isLight ? 'text-zinc-600' : 'text-zinc-400'
+                        }`}
+                      >
                         {isEn ? 'Visual tier' : 'Nivel visual'}
                       </p>
                       <div className="grid grid-cols-3 gap-2">
@@ -1578,8 +1692,12 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
                               onClick={() => setDesignTierId(tier.id)}
                               className={`rounded-xl px-2.5 py-2.5 text-center text-xs font-medium transition-all border cursor-pointer ${
                                 selected
-                                  ? 'bg-white text-zinc-950 border-white font-semibold'
-                                  : 'bg-[#080809] text-zinc-300 border-white/[0.1] hover:border-white/30'
+                                  ? isLight
+                                    ? 'bg-zinc-950 text-white border-zinc-950 font-semibold'
+                                    : 'bg-white text-zinc-950 border-white font-semibold'
+                                  : isLight
+                                    ? 'bg-zinc-50 text-zinc-700 border-zinc-200 hover:border-zinc-400'
+                                    : 'bg-[#080809] text-zinc-300 border-white/[0.1] hover:border-white/30'
                               }`}
                             >
                               {getTierLabel(tier).split(' ')[0]}
@@ -1590,7 +1708,11 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
                     </div>
 
                     <div>
-                      <p className="text-xs font-medium text-zinc-400 mb-2">
+                      <p
+                        className={`text-xs font-medium mb-2 ${
+                          isLight ? 'text-zinc-600' : 'text-zinc-400'
+                        }`}
+                      >
                         {isEn ? 'Base typography' : 'Tipografía base'}
                       </p>
                       <div className="grid grid-cols-3 gap-2">
@@ -1603,8 +1725,12 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
                               onClick={() => setFontStyleId(font.id)}
                               className={`rounded-xl px-2.5 py-2.5 text-center text-xs font-medium transition-all border cursor-pointer ${
                                 selected
-                                  ? 'bg-white text-zinc-950 border-white font-semibold'
-                                  : 'bg-[#080809] text-zinc-300 border-white/[0.1] hover:border-white/30'
+                                  ? isLight
+                                    ? 'bg-zinc-950 text-white border-zinc-950 font-semibold'
+                                    : 'bg-white text-zinc-950 border-white font-semibold'
+                                  : isLight
+                                    ? 'bg-zinc-50 text-zinc-700 border-zinc-200 hover:border-zinc-400'
+                                    : 'bg-[#080809] text-zinc-300 border-white/[0.1] hover:border-white/30'
                               }`}
                             >
                               {isEn ? font.labelEn : font.label}
@@ -1616,7 +1742,11 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
                   </div>
 
                   <div>
-                    <p className="text-xs font-medium text-zinc-400 mb-2.5">
+                    <p
+                      className={`text-xs font-medium mb-2.5 ${
+                        isLight ? 'text-zinc-600' : 'text-zinc-400'
+                      }`}
+                    >
                       {isEn ? 'Optional add-ons' : 'Extras opcionales'}
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -1629,12 +1759,24 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
                             onClick={() => toggleAddon(addon.id)}
                             className={`flex items-center justify-between gap-2 rounded-2xl px-4 py-3 text-left text-xs transition-all border cursor-pointer ${
                               active
-                                ? 'bg-white/[0.1] text-white border-white/45'
-                                : 'bg-[#080809] text-zinc-300 border-white/[0.1] hover:border-white/30'
+                                ? isLight
+                                  ? 'bg-zinc-950/[0.06] text-zinc-950 border-zinc-950 font-semibold'
+                                  : 'bg-white/[0.1] text-white border-white/45'
+                                : isLight
+                                  ? 'bg-zinc-50 text-zinc-700 border-zinc-200 hover:border-zinc-400'
+                                  : 'bg-[#080809] text-zinc-300 border-white/[0.1] hover:border-white/30'
                             }`}
                           >
                             <span className="truncate font-medium">{getAddonLabel(addon)}</span>
-                            <span className="font-mono tabular-nums text-[11px] text-zinc-400 shrink-0">
+                            <span
+                              className={`font-mono tabular-nums text-[11px] shrink-0 ${
+                                isLight
+                                  ? active
+                                    ? 'text-zinc-900'
+                                    : 'text-zinc-500'
+                                  : 'text-zinc-400'
+                              }`}
+                            >
                               +{formatMoney(addon.priceHnl)}
                             </span>
                           </button>
@@ -1644,15 +1786,27 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
                   </div>
 
                   {/* Clean Color Palette Selector + Full-Spectrum Slider */}
-                  <div className="space-y-3 pt-2 border-t border-white/[0.06]">
+                  <div
+                    className={`space-y-3 pt-2 border-t ${
+                      isLight ? 'border-zinc-200' : 'border-white/[0.06]'
+                    }`}
+                  >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <p className="text-xs font-medium text-zinc-400">
+                      <p
+                        className={`text-xs font-medium ${
+                          isLight ? 'text-zinc-600' : 'text-zinc-400'
+                        }`}
+                      >
                         {isEn ? 'Suggested color style' : 'Paleta de colores sugerida'}
                       </p>
                       <button
                         type="button"
                         onClick={() => setShowCustomColors((prev) => !prev)}
-                        className="inline-flex items-center gap-1.5 text-[11px] font-medium text-zinc-300 hover:text-white transition-colors cursor-pointer"
+                        className={`inline-flex items-center gap-1.5 text-[11px] font-medium transition-colors cursor-pointer ${
+                          isLight
+                            ? 'text-zinc-700 hover:text-zinc-950'
+                            : 'text-zinc-300 hover:text-white'
+                        }`}
                       >
                         <Palette className="h-3.5 w-3.5" />
                         <span>
@@ -1685,17 +1839,25 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
                             onClick={() => applyPreset(preset)}
                             className={`inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-medium transition-all border cursor-pointer ${
                               isActive
-                                ? 'bg-white text-zinc-950 border-white font-semibold'
-                                : 'bg-[#080809] text-zinc-300 border-white/[0.1] hover:border-white/30'
+                                ? isLight
+                                  ? 'bg-zinc-950 text-white border-zinc-950 font-semibold'
+                                  : 'bg-white text-zinc-950 border-white font-semibold'
+                                : isLight
+                                  ? 'bg-zinc-50 text-zinc-700 border-zinc-200 hover:border-zinc-400'
+                                  : 'bg-[#080809] text-zinc-300 border-white/[0.1] hover:border-white/30'
                             }`}
                           >
                             <span className="flex items-center -space-x-1">
                               <span
-                                className="h-3 w-3 rounded-full ring-1 ring-white/20"
+                                className={`h-3 w-3 rounded-full ring-1 ${
+                                  isLight ? 'ring-black/15' : 'ring-white/20'
+                                }`}
                                 style={{ backgroundColor: preset.bgHex }}
                               />
                               <span
-                                className="h-3 w-3 rounded-full ring-1 ring-white/20"
+                                className={`h-3 w-3 rounded-full ring-1 ${
+                                  isLight ? 'ring-black/15' : 'ring-white/20'
+                                }`}
                                 style={{ backgroundColor: preset.accentHex }}
                               />
                             </span>
@@ -1706,9 +1868,21 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
                     </div>
 
                     {showCustomColors && (
-                      <div className="rounded-2xl bg-[#080809] border border-white/[0.08] p-4 space-y-4">
+                      <div
+                        className={`rounded-2xl border p-4 space-y-4 ${
+                          isLight
+                            ? 'bg-zinc-50 border-zinc-200'
+                            : 'bg-[#080809] border-white/[0.08]'
+                        }`}
+                      >
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <div className="inline-flex rounded-full bg-[#101013] border border-white/[0.08] p-1">
+                          <div
+                            className={`inline-flex rounded-full border p-1 ${
+                              isLight
+                                ? 'bg-white border-zinc-200'
+                                : 'bg-[#101013] border-white/[0.08]'
+                            }`}
+                          >
                             {(
                               [
                                 { id: 'accent', label: isEn ? 'Accent' : 'Acento', dot: accentHex },
@@ -1722,8 +1896,12 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
                                 onClick={() => setColorTarget(tab.id)}
                                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold transition-colors cursor-pointer ${
                                   colorTarget === tab.id
-                                    ? 'bg-white text-zinc-950'
-                                    : 'text-zinc-400 hover:text-white'
+                                    ? isLight
+                                      ? 'bg-zinc-950 text-white'
+                                      : 'bg-white text-zinc-950'
+                                    : isLight
+                                      ? 'text-zinc-600 hover:text-zinc-950'
+                                      : 'text-zinc-400 hover:text-white'
                                 }`}
                               >
                                 <span
@@ -1738,7 +1916,11 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
                           <button
                             type="button"
                             onClick={() => applyPreset(PALETTE_PRESETS[0])}
-                            className="inline-flex items-center gap-1 text-[11px] text-zinc-400 hover:text-white cursor-pointer"
+                            className={`inline-flex items-center gap-1 text-[11px] cursor-pointer ${
+                              isLight
+                                ? 'text-zinc-500 hover:text-zinc-950'
+                                : 'text-zinc-400 hover:text-white'
+                            }`}
                           >
                             <RotateCcw className="h-3 w-3" />
                             <span>{isEn ? 'Reset' : 'Reiniciar'}</span>
@@ -1781,7 +1963,11 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
                     <button
                       type="button"
                       onClick={() => setStep(1)}
-                      className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition-colors cursor-pointer"
+                      className={`inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
+                        isLight
+                          ? 'text-zinc-600 hover:text-zinc-950'
+                          : 'text-zinc-400 hover:text-white'
+                      }`}
                     >
                       <ArrowLeft className="h-4 w-4" />
                       <span>{isEn ? 'Back' : 'Atrás'}</span>
@@ -1790,7 +1976,11 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
                     <button
                       type="button"
                       onClick={() => setStep(3)}
-                      className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 backdrop-blur-md px-6 py-3 text-xs sm:text-sm font-semibold text-white hover:bg-white/20 hover:border-white/45 transition-all cursor-pointer"
+                      className={`inline-flex items-center gap-2 rounded-full border px-6 py-3 text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+                        isLight
+                          ? 'border-zinc-950 bg-zinc-950 text-white hover:bg-zinc-800'
+                          : 'border-white/25 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 hover:border-white/45'
+                      }`}
                     >
                       <span>{isEn ? 'Next: Contact & Send' : 'Siguiente: Enviar'}</span>
                       <ArrowRight className="h-4 w-4" />
@@ -1804,36 +1994,66 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
                   {submitted ? (
                     <div className="space-y-4 py-2">
                       <div className="flex items-center justify-between gap-3">
-                        <div className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-zinc-950">
+                        <div
+                          className={`inline-flex h-10 w-10 items-center justify-center rounded-full ${
+                            isLight ? 'bg-zinc-950 text-white' : 'bg-white text-zinc-950'
+                          }`}
+                        >
                           <Check className="h-5 w-5" />
                         </div>
-                        <span className="font-mono text-xs text-zinc-300">
+                        <span
+                          className={`font-mono text-xs ${
+                            isLight ? 'text-zinc-600' : 'text-zinc-300'
+                          }`}
+                        >
                           {isEn ? `Ref ${referenceFolio}` : `Folio ${referenceFolio}`}
                         </span>
                       </div>
 
                       <div>
-                        <h3 className="text-xl font-bold text-white">
+                        <h3
+                          className={`text-xl font-bold ${
+                            isLight ? 'text-zinc-950' : 'text-white'
+                          }`}
+                        >
                           {isEn ? `Quote ready, ${name}` : `Cotización lista, ${name}`}
                         </h3>
-                        <p className="mt-1.5 text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                        <p
+                          className={`mt-1.5 text-xs sm:text-sm leading-relaxed ${
+                            isLight ? 'text-zinc-600' : 'text-zinc-400'
+                          }`}
+                        >
                           {isEn ? (
                             <>
                               We saved your{' '}
-                              <span className="text-white font-medium">
+                              <span
+                                className={`font-medium ${
+                                  isLight ? 'text-zinc-950' : 'text-white'
+                                }`}
+                              >
                                 {getTypeLabel(activeType)}
                               </span>{' '}
-                              estimate. We&apos;ll message <span className="text-white">{phone}</span>{' '}
+                              estimate. We&apos;ll message{' '}
+                              <span className={isLight ? 'text-zinc-950' : 'text-white'}>
+                                {phone}
+                              </span>{' '}
                               within 24 hours.
                             </>
                           ) : (
                             <>
                               Guardamos tu cotización de{' '}
-                              <span className="text-white font-medium">
+                              <span
+                                className={`font-medium ${
+                                  isLight ? 'text-zinc-950' : 'text-white'
+                                }`}
+                              >
                                 {getTypeLabel(activeType)}
                               </span>
-                              . Te escribimos a <span className="text-white">{phone}</span> en
-                              menos de 24 horas.
+                              . Te escribimos a{' '}
+                              <span className={isLight ? 'text-zinc-950' : 'text-white'}>
+                                {phone}
+                              </span>{' '}
+                              en menos de 24 horas.
                             </>
                           )}
                         </p>
@@ -1843,7 +2063,11 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
                         <button
                           type="button"
                           onClick={handleCopySummary}
-                          className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 hover:border-white/45 px-5 py-2.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                          className={`inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+                            isLight
+                              ? 'border-zinc-950 bg-zinc-950 text-white hover:bg-zinc-800'
+                              : 'border-white/25 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 hover:border-white/45'
+                          }`}
                         >
                           <Copy className="h-4 w-4" />
                           <span>
@@ -1859,7 +2083,11 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
                         <button
                           type="button"
                           onClick={resetQuote}
-                          className="rounded-full px-3 py-2.5 text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition-colors cursor-pointer"
+                          className={`rounded-full px-3 py-2.5 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
+                            isLight
+                              ? 'text-zinc-600 hover:text-zinc-950'
+                              : 'text-zinc-400 hover:text-white'
+                          }`}
                         >
                           {isEn ? 'Edit quote' : 'Editar cotización'}
                         </button>
@@ -1868,10 +2096,18 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
                   ) : (
                     <form onSubmit={handleSubmit} className="space-y-4" noValidate>
                       <div>
-                        <h3 className="text-base font-semibold text-white">
+                        <h3
+                          className={`text-base font-semibold ${
+                            isLight ? 'text-zinc-950' : 'text-white'
+                          }`}
+                        >
                           {isEn ? 'Where should we send your proposal?' : '¿Dónde enviamos tu propuesta?'}
                         </h3>
-                        <p className="mt-0.5 text-xs text-zinc-400">
+                        <p
+                          className={`mt-0.5 text-xs ${
+                            isLight ? 'text-zinc-600' : 'text-zinc-400'
+                          }`}
+                        >
                           {isEn
                             ? 'No commitments. We reply in under 24 hours.'
                             : 'Sin compromiso. Respondemos en menos de 24 horas.'}
@@ -1880,7 +2116,12 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                          <label htmlFor="quote-name" className="block text-xs text-zinc-400 mb-1">
+                          <label
+                            htmlFor="quote-name"
+                            className={`block text-xs mb-1 ${
+                              isLight ? 'text-zinc-600' : 'text-zinc-400'
+                            }`}
+                          >
                             {isEn ? 'Name *' : 'Nombre *'}
                           </label>
                           <input
@@ -1889,11 +2130,20 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
                             value={name}
                             onChange={(e) => setName(e.target.value)}
                             placeholder="Carlos Mendoza"
-                            className="w-full rounded-xl bg-[#080809] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-600 border border-white/[0.1] focus:border-white/40 focus:outline-none"
+                            className={`w-full rounded-xl px-3.5 py-2.5 text-sm border focus:outline-none ${
+                              isLight
+                                ? 'bg-zinc-50 text-zinc-950 placeholder:text-zinc-400 border-zinc-200 focus:border-zinc-950'
+                                : 'bg-[#080809] text-white placeholder:text-zinc-600 border-white/[0.1] focus:border-white/40'
+                            }`}
                           />
                         </div>
                         <div>
-                          <label htmlFor="quote-company" className="block text-xs text-zinc-400 mb-1">
+                          <label
+                            htmlFor="quote-company"
+                            className={`block text-xs mb-1 ${
+                              isLight ? 'text-zinc-600' : 'text-zinc-400'
+                            }`}
+                          >
                             {isEn ? 'Brand name' : 'Nombre de tu marca'}
                           </label>
                           <input
@@ -1902,14 +2152,23 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
                             value={company}
                             onChange={(e) => setCompany(e.target.value)}
                             placeholder={isEn ? activeRubro.sampleBrandEn : activeRubro.sampleBrand}
-                            className="w-full rounded-xl bg-[#080809] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-600 border border-white/[0.1] focus:border-white/40 focus:outline-none"
+                            className={`w-full rounded-xl px-3.5 py-2.5 text-sm border focus:outline-none ${
+                              isLight
+                                ? 'bg-zinc-50 text-zinc-950 placeholder:text-zinc-400 border-zinc-200 focus:border-zinc-950'
+                                : 'bg-[#080809] text-white placeholder:text-zinc-600 border-white/[0.1] focus:border-white/40'
+                            }`}
                           />
                         </div>
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                          <label htmlFor="quote-email" className="block text-xs text-zinc-400 mb-1">
+                          <label
+                            htmlFor="quote-email"
+                            className={`block text-xs mb-1 ${
+                              isLight ? 'text-zinc-600' : 'text-zinc-400'
+                            }`}
+                          >
                             {isEn ? 'Email *' : 'Correo *'}
                           </label>
                           <input
@@ -1918,11 +2177,20 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                             placeholder={isEn ? 'name@company.com' : 'nombre@empresa.com'}
-                            className="w-full rounded-xl bg-[#080809] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-600 border border-white/[0.1] focus:border-white/40 focus:outline-none"
+                            className={`w-full rounded-xl px-3.5 py-2.5 text-sm border focus:outline-none ${
+                              isLight
+                                ? 'bg-zinc-50 text-zinc-950 placeholder:text-zinc-400 border-zinc-200 focus:border-zinc-950'
+                                : 'bg-[#080809] text-white placeholder:text-zinc-600 border-white/[0.1] focus:border-white/40'
+                            }`}
                           />
                         </div>
                         <div>
-                          <label htmlFor="quote-phone" className="block text-xs text-zinc-400 mb-1">
+                          <label
+                            htmlFor="quote-phone"
+                            className={`block text-xs mb-1 ${
+                              isLight ? 'text-zinc-600' : 'text-zinc-400'
+                            }`}
+                          >
                             WhatsApp *
                           </label>
                           <input
@@ -1931,13 +2199,22 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
                             value={phone}
                             onChange={(e) => setPhone(e.target.value)}
                             placeholder="+504 9999-9999"
-                            className="w-full rounded-xl bg-[#080809] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-600 border border-white/[0.1] focus:border-white/40 focus:outline-none"
+                            className={`w-full rounded-xl px-3.5 py-2.5 text-sm border focus:outline-none ${
+                              isLight
+                                ? 'bg-zinc-50 text-zinc-950 placeholder:text-zinc-400 border-zinc-200 focus:border-zinc-950'
+                                : 'bg-[#080809] text-white placeholder:text-zinc-600 border-white/[0.1] focus:border-white/40'
+                            }`}
                           />
                         </div>
                       </div>
 
                       <div>
-                        <label htmlFor="quote-notes" className="block text-xs text-zinc-400 mb-1">
+                        <label
+                          htmlFor="quote-notes"
+                          className={`block text-xs mb-1 ${
+                            isLight ? 'text-zinc-600' : 'text-zinc-400'
+                          }`}
+                        >
                           {isEn ? 'Notes (optional)' : 'Notas adicionales (opcional)'}
                         </label>
                         <input
@@ -1950,12 +2227,19 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
                               ? 'E.g. 20-product catalog and WhatsApp orders'
                               : 'Ej. Catálogo de 20 productos y pedidos por WhatsApp'
                           }
-                          className="w-full rounded-xl bg-[#080809] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-600 border border-white/[0.1] focus:border-white/40 focus:outline-none"
+                          className={`w-full rounded-xl px-3.5 py-2.5 text-sm border focus:outline-none ${
+                            isLight
+                              ? 'bg-zinc-50 text-zinc-950 placeholder:text-zinc-400 border-zinc-200 focus:border-zinc-950'
+                              : 'bg-[#080809] text-white placeholder:text-zinc-600 border-white/[0.1] focus:border-white/40'
+                          }`}
                         />
                       </div>
 
                       {formError && (
-                        <p role="alert" className="text-xs text-rose-400">
+                        <p
+                          role="alert"
+                          className={`text-xs ${isLight ? 'text-rose-600' : 'text-rose-400'}`}
+                        >
                           {formError}
                         </p>
                       )}
@@ -1964,7 +2248,11 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
                         <button
                           type="button"
                           onClick={() => setStep(2)}
-                          className="inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition-colors py-2 cursor-pointer"
+                          className={`inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm font-medium transition-colors py-2 cursor-pointer ${
+                            isLight
+                              ? 'text-zinc-600 hover:text-zinc-950'
+                              : 'text-zinc-400 hover:text-white'
+                          }`}
                         >
                           <ArrowLeft className="h-4 w-4" />
                           <span>{isEn ? 'Back' : 'Atrás'}</span>
@@ -1972,12 +2260,49 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
 
                         <button
                           type="submit"
-                          className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 backdrop-blur-md px-7 py-3.5 text-sm font-semibold text-white hover:bg-white/20 hover:border-white/45 transition-all whitespace-nowrap cursor-pointer"
+                          className={`inline-flex items-center justify-center gap-2 rounded-full border px-7 py-3.5 text-sm font-semibold transition-all whitespace-nowrap cursor-pointer ${
+                            isLight
+                              ? 'border-zinc-950 bg-zinc-950 text-white hover:bg-zinc-800'
+                              : 'border-white/25 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 hover:border-white/45'
+                          }`}
                         >
                           <span>{isEn ? 'Send quote' : 'Enviar cotización'}</span>
                           <Send className="h-4 w-4" />
                         </button>
                       </div>
+
+                      <p
+                        className={`pt-2 border-t text-[11px] flex flex-wrap items-center gap-x-2 gap-y-1 ${
+                          isLight
+                            ? 'border-zinc-200 text-zinc-500'
+                            : 'border-white/[0.06] text-zinc-400'
+                        }`}
+                      >
+                        <span>{isEn ? 'Direct contact:' : 'Contacto directo:'}</span>
+                        <a
+                          href="mailto:contacto@apollostudiohn.com"
+                          className={`transition-colors ${
+                            isLight
+                              ? 'text-zinc-800 hover:text-zinc-950'
+                              : 'text-zinc-200 hover:text-white'
+                          }`}
+                        >
+                          contacto@apollostudiohn.com
+                        </a>
+                        <span aria-hidden="true">·</span>
+                        <a
+                          href="https://www.instagram.com/apollostudiohn/"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`transition-colors ${
+                            isLight
+                              ? 'text-zinc-800 hover:text-zinc-950'
+                              : 'text-zinc-200 hover:text-white'
+                          }`}
+                        >
+                          Instagram @apollostudiohn
+                        </a>
+                      </p>
                     </form>
                   )}
                 </>
@@ -1988,49 +2313,91 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
           {/* RIGHT COLUMN: Clean Summary + Optional Preview */}
           <div className="lg:col-span-5 space-y-5 lg:sticky lg:top-24">
             {/* Quote Summary Card */}
-            <div className="rounded-[28px] sm:rounded-[32px] bg-gradient-to-b from-[#141418] to-[#0c0c0f] border border-white/[0.08] p-6 space-y-4 shadow-[0_20px_50px_rgba(0,0,0,0.4)]">
+            <div
+              className={`rounded-[28px] sm:rounded-[32px] border p-6 space-y-4 ${
+                isLight
+                  ? 'bg-white border-zinc-200/90 shadow-[0_20px_50px_rgba(0,0,0,0.06)]'
+                  : 'bg-gradient-to-b from-[#141418] to-[#0c0c0f] border-white/[0.08] shadow-[0_20px_50px_rgba(0,0,0,0.4)]'
+              }`}
+            >
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs uppercase tracking-[0.16em] text-zinc-400 font-semibold">
+                <span
+                  className={`text-xs uppercase tracking-[0.16em] font-semibold ${
+                    isLight ? 'text-zinc-500' : 'text-zinc-400'
+                  }`}
+                >
                   {isEn ? 'Estimated investment' : 'Inversión estimada'}
                 </span>
-                <span className="text-xs font-mono text-zinc-300">
+                <span
+                  className={`text-xs font-mono ${
+                    isLight ? 'text-zinc-600' : 'text-zinc-300'
+                  }`}
+                >
                   {getTypeWeeks(activeType)}
                 </span>
               </div>
 
               <div>
-                <div className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white font-mono tabular-nums">
+                <div
+                  className={`text-3xl sm:text-4xl font-extrabold tracking-tight font-mono tabular-nums ${
+                    isLight ? 'text-zinc-950' : 'text-white'
+                  }`}
+                >
                   {formattedPrice}
                 </div>
-                <p className="mt-1 text-xs text-zinc-400">
+                <p className={`mt-1 text-xs ${isLight ? 'text-zinc-500' : 'text-zinc-400'}`}>
                   {isEn ? '50% upfront:' : 'Anticipo 50%:'}{' '}
-                  <span className="text-zinc-200 font-mono">{formattedDeposit}</span>
+                  <span
+                    className={`font-mono ${isLight ? 'text-zinc-800' : 'text-zinc-200'}`}
+                  >
+                    {formattedDeposit}
+                  </span>
                 </p>
               </div>
 
-              <dl className="rounded-2xl bg-[#080809]/90 border border-white/[0.06] p-3.5 space-y-1.5 text-xs">
+              <dl
+                className={`rounded-2xl border p-3.5 space-y-1.5 text-xs ${
+                  isLight
+                    ? 'bg-zinc-50 border-zinc-200'
+                    : 'bg-[#080809]/90 border-white/[0.06]'
+                }`}
+              >
                 <div className="flex items-center justify-between gap-2">
-                  <dt className="text-zinc-400">
+                  <dt className={isLight ? 'text-zinc-600' : 'text-zinc-400'}>
                     {getTypeLabel(activeType)} · {getScaleLabel(activeScale)}
                   </dt>
-                  <dd className="font-mono tabular-nums text-zinc-200">
+                  <dd
+                    className={`font-mono tabular-nums ${
+                      isLight ? 'text-zinc-900' : 'text-zinc-200'
+                    }`}
+                  >
                     {formatMoney(baseAndScaleHnl)}
                   </dd>
                 </div>
                 {activeTier.multiplier > 1 && (
                   <div className="flex items-center justify-between gap-2">
-                    <dt className="text-zinc-400">
+                    <dt className={isLight ? 'text-zinc-600' : 'text-zinc-400'}>
                       {isEn ? `${getTierLabel(activeTier)} tier` : `Acabado ${getTierLabel(activeTier)}`}
                     </dt>
-                    <dd className="font-mono tabular-nums text-zinc-200">
+                    <dd
+                      className={`font-mono tabular-nums ${
+                        isLight ? 'text-zinc-900' : 'text-zinc-200'
+                      }`}
+                    >
                       +{formatMoney(baseAndTierHnl - baseAndScaleHnl)}
                     </dd>
                   </div>
                 )}
                 {activeAddonItems.map((addon) => (
                   <div key={addon.id} className="flex items-center justify-between gap-2">
-                    <dt className="text-zinc-400 truncate">+ {getAddonLabel(addon)}</dt>
-                    <dd className="font-mono tabular-nums text-zinc-200 shrink-0">
+                    <dt className={`truncate ${isLight ? 'text-zinc-600' : 'text-zinc-400'}`}>
+                      + {getAddonLabel(addon)}
+                    </dt>
+                    <dd
+                      className={`font-mono tabular-nums shrink-0 ${
+                        isLight ? 'text-zinc-900' : 'text-zinc-200'
+                      }`}
+                    >
                       {formatMoney(addon.priceHnl)}
                     </dd>
                   </div>
@@ -2041,7 +2408,11 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
               <button
                 type="button"
                 onClick={() => setShowMobilePreview((prev) => !prev)}
-                className="flex lg:hidden w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-[#080809] py-2.5 text-xs font-medium text-zinc-200 hover:text-white transition-colors cursor-pointer"
+                className={`flex lg:hidden w-full items-center justify-center gap-2 rounded-full border py-2.5 text-xs font-medium transition-colors cursor-pointer ${
+                  isLight
+                    ? 'border-zinc-300 bg-zinc-50 text-zinc-800 hover:text-zinc-950 hover:border-zinc-400'
+                    : 'border-white/15 bg-[#080809] text-zinc-200 hover:text-white'
+                }`}
               >
                 <Eye className="h-3.5 w-3.5" />
                 <span>
@@ -2059,12 +2430,22 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
             </div>
 
             {/* Desktop Live Site Preview (clean & uncluttered) */}
-            <div className="hidden lg:block rounded-[32px] bg-gradient-to-b from-[#141418] to-[#0c0c0f] border border-white/[0.08] p-5 space-y-3 shadow-[0_20px_50px_rgba(0,0,0,0.4)]">
+            <div
+              className={`hidden lg:block rounded-[32px] border p-5 space-y-3 ${
+                isLight
+                  ? 'bg-white border-zinc-200/90 shadow-[0_20px_50px_rgba(0,0,0,0.06)]'
+                  : 'bg-gradient-to-b from-[#141418] to-[#0c0c0f] border-white/[0.08] shadow-[0_20px_50px_rgba(0,0,0,0.4)]'
+              }`}
+            >
               <div className="flex items-center justify-between gap-2 text-xs px-1">
-                <span className="font-semibold text-white">
+                <span className={`font-semibold ${isLight ? 'text-zinc-950' : 'text-white'}`}>
                   {isEn ? 'Live site preview' : 'Vista previa de tu sitio'}
                 </span>
-                <span className="font-mono text-[11px] text-zinc-400 truncate">
+                <span
+                  className={`font-mono text-[11px] truncate ${
+                    isLight ? 'text-zinc-500' : 'text-zinc-400'
+                  }`}
+                >
                   {isEn ? activeRubro.labelEn : activeRubro.label} · {getTypeLabel(activeType)}
                 </span>
               </div>

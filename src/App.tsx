@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Check, ChevronDown, Send } from 'lucide-react';
+import { ArrowRight, Check, ChevronDown, Moon, Send, Sun } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   DIFFERENTIATORS,
@@ -8,34 +8,191 @@ import {
 } from './data/portfolioData';
 import { EN_DIFFERENTIATORS, EN_FAQS } from './data/translations';
 import { useLocale } from './context/LocaleContext';
+import { useTheme } from './context/ThemeContext';
 import { AboutSection } from './components/AboutSection';
 import { HeroCarousel } from './components/HeroCarousel';
 import { LocaleDropdown } from './components/LocaleDropdown';
+import { LegalPage, LegalPageType } from './components/LegalPage';
 import { PlatformMarquee } from './components/PlatformMarquee';
 import { PortfolioPage } from './components/PortfolioPage';
 import { ProjectModal } from './components/ProjectModal';
 import { QuoteSection } from './components/QuoteSection';
+import { SectionTransition } from './components/SectionTransition';
 import { ServicesSection } from './components/ServicesSection';
+import { SupportWarrantyPage } from './components/SupportWarrantyPage';
 
 type AppRouteKey =
   | 'inicio'
   | 'portfolio'
   | 'servicios'
+  | 'paquetes'
   | 'preguntas'
   | 'quienes-somos'
-  | 'cotizar';
+  | 'cotizar'
+  | 'garantia-y-mantenimiento'
+  | 'terminos-y-condiciones'
+  | 'politica-de-privacidad';
+
+type ActivePageState = 'home' | 'portfolio' | 'warranty' | 'terms' | 'privacy';
 
 const BASE_PATH = import.meta.env.BASE_URL.endsWith('/')
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
 
-const ROUTE_TO_SECTION: Record<Exclude<AppRouteKey, 'portfolio'>, string | null> = {
+const ROUTE_TO_SECTION: Partial<Record<AppRouteKey, string | null>> = {
   inicio: null,
   servicios: 'servicios',
+  paquetes: 'servicios',
   preguntas: 'faq',
   'quienes-somos': 'quienes-somos',
   cotizar: 'cotizar',
 };
+
+const SITE_ORIGIN = 'https://apollostudiohn.com';
+
+const ROUTE_SEO_META: Record<
+  AppRouteKey,
+  {
+    es: { title: string; description: string };
+    en: { title: string; description: string };
+  }
+> = {
+  inicio: {
+    es: {
+      title: 'Apollo Studio | Diseño web en Tegucigalpa y aplicaciones móviles en Honduras',
+      description:
+        'Agencia de diseño web en Tegucigalpa, desarrollo de aplicaciones móviles en Honduras y sistemas web a la medida para hacer crecer tu negocio.',
+    },
+    en: {
+      title: 'Apollo Studio | Web Design in Tegucigalpa & Mobile Apps in Honduras',
+      description:
+        'Custom web design in Tegucigalpa, mobile app development in Honduras, and bespoke web systems built to grow your business.',
+    },
+  },
+  portfolio: {
+    es: {
+      title: 'Proyectos y Portfolio | Diseño web en Tegucigalpa — Apollo Studio',
+      description:
+        'Explora proyectos reales de diseño web en Tegucigalpa, desarrollo de aplicaciones móviles en Honduras y sistemas web a la medida de Apollo Studio.',
+    },
+    en: {
+      title: 'Projects & Portfolio | Web Design in Tegucigalpa — Apollo Studio',
+      description:
+        'Explore real projects featuring web design in Tegucigalpa, mobile app development in Honduras, and custom web systems by Apollo Studio.',
+    },
+  },
+  servicios: {
+    es: {
+      title: 'Servicios | Diseño web, apps móviles y sistemas a la medida — Apollo Studio',
+      description:
+        'Servicios de diseño web en Tegucigalpa, desarrollo de aplicaciones móviles en Honduras, tiendas en línea y sistemas web a la medida.',
+    },
+    en: {
+      title: 'Services | Web Design, Mobile Apps & Custom Systems — Apollo Studio',
+      description:
+        'Web design in Tegucigalpa, mobile app development in Honduras, online stores, and bespoke web systems tailored to your business.',
+    },
+  },
+  paquetes: {
+    es: {
+      title: 'Paquetes y Soluciones | Diseño web en Tegucigalpa — Apollo Studio',
+      description:
+        'Conoce nuestros paquetes de diseño web en Tegucigalpa, tiendas en línea, desarrollo de aplicaciones móviles en Honduras y sistemas web a la medida.',
+    },
+    en: {
+      title: 'Packages & Solutions | Web Design in Tegucigalpa — Apollo Studio',
+      description:
+        'Discover tailored packages for web design in Tegucigalpa, mobile app development in Honduras, and custom web systems.',
+    },
+  },
+  'quienes-somos': {
+    es: {
+      title: 'Quiénes somos | Estudio digital en Tegucigalpa — Apollo Studio',
+      description:
+        'Conoce a Apollo Studio en Tegucigalpa, Honduras: equipo enfocado en diseño web en Tegucigalpa, aplicaciones móviles y sistemas web a la medida.',
+    },
+    en: {
+      title: 'About Us | Digital Studio in Tegucigalpa — Apollo Studio',
+      description:
+        'Meet Apollo Studio in Tegucigalpa, Honduras: a dedicated team crafting high-converting web design, mobile apps, and custom web systems.',
+    },
+  },
+  cotizar: {
+    es: {
+      title: 'Cotizador Interactivo | Diseño web en Tegucigalpa y apps — Apollo Studio',
+      description:
+        'Calcula en segundos el presupuesto de tu diseño web en Tegucigalpa, desarrollo de aplicaciones móviles en Honduras o sistema web a la medida.',
+    },
+    en: {
+      title: 'Interactive Quote | Web Design & Mobile Apps in Honduras — Apollo Studio',
+      description:
+        'Estimate your project in seconds for web design in Tegucigalpa, mobile app development in Honduras, or bespoke web systems.',
+    },
+  },
+  preguntas: {
+    es: {
+      title: 'Preguntas frecuentes | Apollo Studio Tegucigalpa, Honduras',
+      description:
+        'Resuelve tus dudas sobre tiempos, inversión y alcance de diseño web en Tegucigalpa, desarrollo de aplicaciones móviles y sistemas web a la medida.',
+    },
+    en: {
+      title: 'FAQ | Apollo Studio Tegucigalpa, Honduras',
+      description:
+        'Clear answers on timelines, investment, and scope for web design in Tegucigalpa, mobile app development in Honduras, and custom web systems.',
+    },
+  },
+  'garantia-y-mantenimiento': {
+    es: {
+      title: 'Garantía y costos de ajustes | Diseño web en Tegucigalpa — Apollo Studio',
+      description:
+        'Consulta nuestra garantía técnica de 30 días sin costo y tarifas referenciales para arreglos, soporte y mejoras en sitios web y apps en Honduras.',
+    },
+    en: {
+      title: 'Warranty & Maintenance Costs | Web Design in Tegucigalpa — Apollo Studio',
+      description:
+        'Review our free 30-day technical warranty and transparent pricing for website repairs, updates, and custom feature additions in Honduras.',
+    },
+  },
+  'terminos-y-condiciones': {
+    es: {
+      title: 'Términos y condiciones | Apollo Studio — Tegucigalpa, Honduras',
+      description:
+        'Consulta los términos y condiciones de Apollo Studio sobre alcance de diseño web, uso del cotizador referencial, propiedad intelectual y garantía.',
+    },
+    en: {
+      title: 'Terms & Conditions | Apollo Studio — Tegucigalpa, Honduras',
+      description:
+        'Review Apollo Studio terms and conditions covering project scope, informative quote estimates, intellectual property, timelines, and warranty.',
+    },
+  },
+  'politica-de-privacidad': {
+    es: {
+      title: 'Política de privacidad | Apollo Studio — Tegucigalpa, Honduras',
+      description:
+        'Conoce cómo Apollo Studio protege los datos enviados en cotizaciones y formularios en apollostudiohn.com y cómo solicitar su modificación o eliminación.',
+    },
+    en: {
+      title: 'Privacy Policy | Apollo Studio — Tegucigalpa, Honduras',
+      description:
+        'Learn how Apollo Studio handles contact and quote details submitted on apollostudiohn.com and how to request updates or data deletion.',
+    },
+  },
+};
+
+function upsertHeadMeta(
+  selector: string,
+  attrName: 'name' | 'property',
+  attrValue: string,
+  content: string
+) {
+  let tag = document.querySelector<HTMLMetaElement>(selector);
+  if (!tag) {
+    tag = document.createElement('meta');
+    tag.setAttribute(attrName, attrValue);
+    document.head.appendChild(tag);
+  }
+  tag.setAttribute('content', content);
+}
 
 function getRouteHref(route: AppRouteKey): string {
   return route === 'inicio' ? BASE_PATH : `${BASE_PATH}${route}`;
@@ -49,16 +206,30 @@ function parseRouteFromLocation(): AppRouteKey {
     : rawPath.replace(/^\/+/, '');
   const normalized = relative.replace(/^\/+|\/+$/g, '').toLowerCase();
 
-  if (normalized === 'portfolio') return 'portfolio';
+  if (normalized === 'portfolio' || normalized === 'proyectos') return 'portfolio';
   if (normalized === 'servicios') return 'servicios';
+  if (normalized === 'paquetes') return 'paquetes';
   if (normalized === 'preguntas' || normalized === 'faq') return 'preguntas';
   if (normalized === 'quienes-somos') return 'quienes-somos';
   if (normalized === 'cotizar') return 'cotizar';
+  if (normalized === 'garantia-y-mantenimiento' || normalized === 'garantia') {
+    return 'garantia-y-mantenimiento';
+  }
+  if (normalized === 'terminos-y-condiciones') return 'terminos-y-condiciones';
+  if (normalized === 'politica-de-privacidad') return 'politica-de-privacidad';
   return 'inicio';
 }
 
+function getPageStateForRoute(route: AppRouteKey): ActivePageState {
+  if (route === 'portfolio') return 'portfolio';
+  if (route === 'garantia-y-mantenimiento') return 'warranty';
+  if (route === 'terminos-y-condiciones') return 'terms';
+  if (route === 'politica-de-privacidad') return 'privacy';
+  return 'home';
+}
+
 const MENU_LINKS: {
-  key: Exclude<AppRouteKey, 'cotizar'>;
+  key: 'inicio' | 'portfolio' | 'servicios' | 'preguntas' | 'quienes-somos';
   labelEs: string;
   labelEn: string;
   emphasize: boolean;
@@ -72,13 +243,14 @@ const MENU_LINKS: {
 
 export default function App() {
   const { language } = useLocale();
+  const { isLight, toggleTheme } = useTheme();
   const isEn = language === 'en';
   const initialRoute = parseRouteFromLocation();
   const [activeRoute, setActiveRoute] = useState<AppRouteKey>(initialRoute);
-  const [activePage, setActivePage] = useState<'home' | 'portfolio'>(
-    initialRoute === 'portfolio' ? 'portfolio' : 'home'
+  const [activePage, setActivePage] = useState<ActivePageState>(() =>
+    getPageStateForRoute(initialRoute)
   );
-  const activePageRef = useRef(activePage);
+  const activePageRef = useRef<ActivePageState>(activePage);
   activePageRef.current = activePage;
   const [selectedProject, setSelectedProject] = useState<PortfolioProject | null>(null);
   const [preselectedQuoteType, setPreselectedQuoteType] = useState<string | null>(null);
@@ -88,8 +260,36 @@ export default function App() {
   const [customContact, setCustomContact] = useState('');
   const [customError, setCustomError] = useState('');
   const [customSubmitted, setCustomSubmitted] = useState(false);
+  const [scrolledIntoLight, setScrolledIntoLight] = useState(false);
 
-  const scrollToSectionByRoute = (route: Exclude<AppRouteKey, 'portfolio'>, instant = false) => {
+  useEffect(() => {
+    const handleScroll = () => {
+      if (activePage !== 'home') {
+        setScrolledIntoLight(true);
+        return;
+      }
+      const transitionEl = document.getElementById('transition-dark-to-light');
+      if (transitionEl) {
+        const rect = transitionEl.getBoundingClientRect();
+        // Once the transition divider approaches or passes the top header (80px), adapt to light surface
+        setScrolledIntoLight(rect.top <= 80);
+      } else {
+        setScrolledIntoLight(window.scrollY > 1600);
+      }
+    };
+
+    handleScroll();
+    const rafId = requestAnimationFrame(handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, [activePage]);
+
+  const isHeaderDarkText = isLight && (activePage !== 'home' || scrolledIntoLight);
+
+  const scrollToSectionByRoute = (route: AppRouteKey, instant = false) => {
     const sectionId = ROUTE_TO_SECTION[route];
     const behavior: ScrollBehavior = instant ? 'auto' : 'smooth';
     if (!sectionId) {
@@ -103,22 +303,56 @@ export default function App() {
   };
 
   useEffect(() => {
-    if (initialRoute !== 'portfolio' && initialRoute !== 'inicio') {
+    const meta = ROUTE_SEO_META[activeRoute][isEn ? 'en' : 'es'];
+    const canonicalUrl =
+      activeRoute === 'inicio' ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}/${activeRoute}`;
+
+    document.documentElement.lang = isEn ? 'en' : 'es-HN';
+    document.title = meta.title;
+    upsertHeadMeta('meta[name="description"]', 'name', 'description', meta.description);
+    upsertHeadMeta('meta[property="og:title"]', 'property', 'og:title', meta.title);
+    upsertHeadMeta(
+      'meta[property="og:description"]',
+      'property',
+      'og:description',
+      meta.description
+    );
+    upsertHeadMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
+    upsertHeadMeta('meta[name="twitter:title"]', 'name', 'twitter:title', meta.title);
+    upsertHeadMeta(
+      'meta[name="twitter:description"]',
+      'name',
+      'twitter:description',
+      meta.description
+    );
+
+    let canonicalTag = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonicalTag) {
+      canonicalTag = document.createElement('link');
+      canonicalTag.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalTag);
+    }
+    canonicalTag.setAttribute('href', canonicalUrl);
+  }, [activeRoute, isEn]);
+
+  useEffect(() => {
+    if (getPageStateForRoute(initialRoute) === 'home' && initialRoute !== 'inicio') {
       window.setTimeout(() => scrollToSectionByRoute(initialRoute, true), 60);
     }
 
     const syncFromPopState = () => {
       const nextRoute = parseRouteFromLocation();
+      const nextPage = getPageStateForRoute(nextRoute);
       setActiveRoute(nextRoute);
-      if (nextRoute === 'portfolio') {
-        setActivePage('portfolio');
+      if (nextPage !== 'home') {
+        setActivePage(nextPage);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
-        const wasPortfolio = activePageRef.current === 'portfolio';
+        const wasSubPage = activePageRef.current !== 'home';
         setActivePage('home');
         window.setTimeout(
           () => scrollToSectionByRoute(nextRoute),
-          wasPortfolio ? 50 : 0
+          wasSubPage ? 50 : 0
         );
       }
     };
@@ -165,9 +399,35 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const navigateHomeToRoute = (route: Exclude<AppRouteKey, 'portfolio'> = 'inicio') => {
+  const openLegalPage = (type: LegalPageType) => {
     setMenuOpen(false);
-    const wasPortfolio = activePage === 'portfolio';
+    const route: AppRouteKey =
+      type === 'terms' ? 'terminos-y-condiciones' : 'politica-de-privacidad';
+    setActiveRoute(route);
+    setActivePage(type);
+    const targetPath = getRouteHref(route);
+    if (window.location.pathname !== targetPath) {
+      window.history.pushState(null, '', targetPath);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const openWarrantyPage = () => {
+    setMenuOpen(false);
+    setActiveRoute('garantia-y-mantenimiento');
+    setActivePage('warranty');
+    const targetPath = getRouteHref('garantia-y-mantenimiento');
+    if (window.location.pathname !== targetPath) {
+      window.history.pushState(null, '', targetPath);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const navigateHomeToRoute = (
+    route: 'inicio' | 'servicios' | 'paquetes' | 'preguntas' | 'quienes-somos' | 'cotizar' = 'inicio'
+  ) => {
+    setMenuOpen(false);
+    const wasSubPage = activePage !== 'home';
     setActiveRoute(route);
     setActivePage('home');
     const targetPath = getRouteHref(route);
@@ -175,7 +435,7 @@ export default function App() {
       window.history.pushState(null, '', targetPath);
     }
 
-    if (wasPortfolio) {
+    if (wasSubPage) {
       window.setTimeout(() => scrollToSectionByRoute(route), 50);
     } else {
       scrollToSectionByRoute(route);
@@ -190,10 +450,17 @@ export default function App() {
   };
 
   return (
-    <div id="inicio" className="min-h-screen bg-[#080809] text-zinc-100">
-      {/* Top Navigation Bar — Fully Transparent Over Hero Video */}
-      <header className="fixed inset-x-0 top-0 z-50 bg-transparent">
-        <div className="relative mx-auto flex h-20 max-w-[1440px] items-center justify-between gap-8 px-6">
+    <div
+      id="inicio"
+      className={`min-h-screen transition-colors duration-200 ${
+        isLight ? 'bg-[#fafafa] text-zinc-950' : 'bg-[#080809] text-zinc-100'
+      }`}
+    >
+      {/* Top Navigation Bar — 100% transparent header with golden Apollo Studio text */}
+      <header
+        className="fixed inset-x-0 top-0 z-50 bg-transparent border-b border-transparent transition-all duration-300"
+      >
+        <div className="relative mx-auto flex h-20 max-w-[1440px] items-center justify-between gap-4 sm:gap-8 px-6">
           {/* Zone 1: Logo Mark + Apollo Studio */}
           <a
             href={getRouteHref('inicio')}
@@ -205,10 +472,10 @@ export default function App() {
           >
             <img
               src={`${import.meta.env.BASE_URL}assets/apollo-logo-mark.png`}
-              alt="Apollo Studio"
+              alt="Logotipo de Apollo Studio — Diseño web en Tegucigalpa, Honduras"
               className="h-10 sm:h-11 w-auto object-contain shrink-0 transition-transform duration-200 group-hover:scale-105"
             />
-            <span className="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-amber-400">
+            <span className="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-amber-400 transition-colors duration-200">
               Apollo Studio
             </span>
           </a>
@@ -232,17 +499,23 @@ export default function App() {
                       navigateHomeToRoute(item.key);
                     }
                   }}
-                  className={`relative py-1 text-sm font-medium transition-colors whitespace-nowrap shrink-0 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)] ${
-                    isActive
-                      ? 'text-white'
-                      : 'text-zinc-200 hover:text-white'
+                  className={`relative py-1 text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
+                    isHeaderDarkText
+                      ? isActive
+                        ? 'text-zinc-950 font-semibold'
+                        : 'text-zinc-600 hover:text-zinc-950'
+                      : isActive
+                        ? 'text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]'
+                        : 'text-zinc-200 hover:text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]'
                   }`}
                 >
                   <span>{isEn ? item.labelEn : item.labelEs}</span>
                   {isActive && (
                     <span
                       aria-hidden="true"
-                      className="absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full bg-amber-400"
+                      className={`absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full transition-colors duration-200 ${
+                        isHeaderDarkText ? 'bg-zinc-950' : 'bg-amber-400'
+                      }`}
                     />
                   )}
                 </a>
@@ -250,9 +523,44 @@ export default function App() {
             })}
           </nav>
 
-          {/* Zone 3: Language & Currency Switcher (HNL/ES) + Mobile Hamburger Trigger */}
-          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
-            <LocaleDropdown />
+          {/* Zone 3: Language & Currency Switcher + Light/Dark Theme Switcher + Mobile Hamburger Trigger */}
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+            <LocaleDropdown forceDarkText={isHeaderDarkText} />
+
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-pressed={isLight}
+              aria-label={
+                isLight
+                  ? isEn
+                    ? 'Switch to dark mode'
+                    : 'Cambiar a modo oscuro'
+                  : isEn
+                    ? 'Switch to light mode'
+                    : 'Cambiar a modo claro'
+              }
+              title={
+                isLight
+                  ? isEn
+                    ? 'Dark mode'
+                    : 'Modo oscuro'
+                  : isEn
+                    ? 'Light mode'
+                    : 'Modo claro'
+              }
+              className={`inline-flex h-9 w-9 items-center justify-center rounded-full border transition-all duration-200 shrink-0 cursor-pointer ${
+                isHeaderDarkText
+                  ? 'border-zinc-300 bg-white text-zinc-800 hover:bg-zinc-100 hover:text-zinc-950 shadow-xs'
+                  : 'border-white/20 bg-white/10 backdrop-blur-md text-zinc-100 hover:bg-white/20 hover:text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)]'
+              }`}
+            >
+              {isLight ? (
+                <Moon className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Sun className="h-4 w-4" aria-hidden="true" />
+              )}
+            </button>
 
             <button
               type="button"
@@ -267,19 +575,23 @@ export default function App() {
                     ? 'Open menu'
                     : 'Abrir menú'
               }
-              className="relative inline-flex md:hidden h-11 w-11 items-center justify-center rounded-lg bg-transparent text-zinc-100 hover:text-amber-300 transition-colors shrink-0"
+              className={`relative inline-flex md:hidden h-10 w-10 items-center justify-center bg-transparent transition-colors shrink-0 cursor-pointer ${
+                isHeaderDarkText
+                  ? 'text-zinc-950 hover:text-zinc-700'
+                  : 'text-zinc-200 hover:text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]'
+              }`}
             >
-              <span className="relative flex h-5 w-6 items-center justify-center">
+              <span className="relative flex h-4 w-5 items-center justify-center">
                 <motion.span
                   aria-hidden="true"
                   initial={false}
                   animate={
                     menuOpen
-                      ? { y: 0, rotate: 45, scaleX: 1 }
-                      : { y: -6, rotate: 0, scaleX: 1 }
+                      ? { y: 0, rotate: 45 }
+                      : { y: -5, rotate: 0 }
                   }
-                  transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-                  className="absolute h-[2px] w-6 rounded-full bg-current origin-center"
+                  transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                  className="absolute h-[1.5px] w-5 rounded-full bg-current origin-center"
                 />
                 <motion.span
                   aria-hidden="true"
@@ -289,19 +601,19 @@ export default function App() {
                       ? { opacity: 0, scaleX: 0 }
                       : { opacity: 1, scaleX: 1 }
                   }
-                  transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                  className="absolute h-[2px] w-6 rounded-full bg-current origin-center"
+                  transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                  className="absolute h-[1.5px] w-5 rounded-full bg-current origin-center"
                 />
                 <motion.span
                   aria-hidden="true"
                   initial={false}
                   animate={
                     menuOpen
-                      ? { y: 0, rotate: -45, scaleX: 1 }
-                      : { y: 6, rotate: 0, scaleX: 1 }
+                      ? { y: 0, rotate: -45 }
+                      : { y: 5, rotate: 0 }
                   }
-                  transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-                  className="absolute h-[2px] w-6 rounded-full bg-current origin-center"
+                  transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                  className="absolute h-[1.5px] w-5 rounded-full bg-current origin-center"
                 />
               </span>
             </button>
@@ -309,43 +621,34 @@ export default function App() {
         </div>
       </header>
 
-      {/* Mobile Only: Animated Full-Width Dropdown Menu Overlay */}
+      {/* Mobile Only: Minimalist Full-Height Monochromatic Menu */}
       <AnimatePresence>
         {menuOpen && (
-          <>
-            {/* Blurred Page Backdrop */}
-            <motion.div
-              key="menu-backdrop"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.25 }}
-              onClick={() => setMenuOpen(false)}
-              className="fixed inset-0 z-40 md:hidden bg-black/65 backdrop-blur-md"
-              aria-hidden="true"
-            />
-
-            {/* Slide-Down Dropdown Panel */}
-            <motion.nav
-              key="dropdown-menu"
-              aria-label="Menú móvil"
-              initial={{ opacity: 0, y: -36 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -36 }}
-              transition={{ duration: 0.36, ease: [0.16, 1, 0.3, 1] }}
-              className="fixed inset-x-0 top-0 z-40 md:hidden rounded-b-3xl bg-[#0b0b0d]/95 backdrop-blur-2xl pt-22 pb-6 shadow-[0_30px_80px_rgba(0,0,0,0.85)]"
-            >
-              <div className="mx-auto max-w-[1440px] px-6">
-                <ul className="space-y-1">
-                  {MENU_LINKS.map((item, idx) => (
+          <motion.nav
+            key="dropdown-menu"
+            aria-label="Menú móvil"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            className={`fixed inset-0 z-40 md:hidden flex flex-col justify-between overflow-y-auto backdrop-blur-2xl px-7 pt-28 pb-9 ${
+              isLight ? 'bg-[#fafafa]/96' : 'bg-[#080809]/95'
+            }`}
+          >
+            {/* Primary Links */}
+            <div className="space-y-8">
+              <ul className="flex flex-col space-y-3">
+                {MENU_LINKS.map((item, idx) => {
+                  const isActive = activeRoute === item.key;
+                  return (
                     <motion.li
                       key={item.key}
-                      initial={{ opacity: 0, y: -10 }}
+                      initial={{ opacity: 0, y: -4 }}
                       animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -6 }}
+                      exit={{ opacity: 0 }}
                       transition={{
-                        duration: 0.24,
-                        delay: 0.05 + idx * 0.035,
+                        duration: 0.18,
+                        delay: idx * 0.025,
                         ease: [0.16, 1, 0.3, 1],
                       }}
                     >
@@ -359,46 +662,112 @@ export default function App() {
                             navigateHomeToRoute(item.key);
                           }
                         }}
-                        className={`group flex items-center justify-between gap-4 rounded-xl px-2 py-3.5 text-lg sm:text-xl tracking-tight transition-colors ${
-                          item.emphasize
-                            ? 'font-semibold text-white hover:text-amber-300'
-                            : 'font-normal text-zinc-300 hover:text-white'
+                        className={`inline-flex items-center gap-3 py-1 text-2xl tracking-[-0.02em] transition-colors ${
+                          isActive
+                            ? isLight
+                              ? 'font-semibold text-zinc-950'
+                              : 'font-semibold text-white'
+                            : isLight
+                              ? 'font-normal text-zinc-500 hover:text-zinc-950'
+                              : 'font-normal text-zinc-500 hover:text-white'
                         }`}
                       >
                         <span>{isEn ? item.labelEn : item.labelEs}</span>
-                        <ArrowRight className="h-4 w-4 text-zinc-400 group-hover:translate-x-0.5 group-hover:text-white transition-all shrink-0" />
+                        {isActive && (
+                          <span
+                            aria-hidden="true"
+                            className={`h-1.5 w-1.5 rounded-full ${
+                              isLight ? 'bg-zinc-950' : 'bg-white'
+                            }`}
+                          />
+                        )}
                       </a>
                     </motion.li>
-                  ))}
-                </ul>
+                  );
+                })}
+              </ul>
 
-                <motion.div
-                  initial={{ opacity: 0, y: -8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.24, delay: 0.22 }}
-                  className="mt-5"
+              <div>
+                <a
+                  href={getRouteHref('cotizar')}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateHomeToRoute('cotizar');
+                  }}
+                  className={`inline-flex items-center gap-2 rounded-full border px-6 py-2.5 text-sm font-medium transition-colors whitespace-nowrap ${
+                    isLight
+                      ? 'border-zinc-950 text-zinc-950 hover:bg-zinc-950 hover:text-white'
+                      : 'border-white/20 text-white hover:bg-white hover:text-zinc-950'
+                  }`}
                 >
-                  <a
-                    href={getRouteHref('cotizar')}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      navigateHomeToRoute('cotizar');
-                    }}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 backdrop-blur-md px-5 py-3.5 text-sm sm:text-base font-semibold text-white hover:bg-white/20 transition-colors whitespace-nowrap"
-                  >
-                    <span>{isEn ? 'Request custom quote' : 'Cotizar a medida'}</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </a>
-                </motion.div>
-
-                <div
-                  aria-hidden="true"
-                  className="mx-auto mt-5 h-1 w-10 rounded-full bg-white/20"
-                />
+                  <span>{isEn ? 'Quote project' : 'Cotizar proyecto'}</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </a>
               </div>
-            </motion.nav>
-          </>
+            </div>
+
+            {/* Minimalist Support & Legal Footer inside Menu */}
+            <div
+              className={`mt-10 border-t pt-6 flex flex-col gap-2.5 text-xs ${
+                isLight ? 'border-zinc-200' : 'border-white/[0.08]'
+              }`}
+            >
+              <a
+                href={getRouteHref('garantia-y-mantenimiento')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  openWarrantyPage();
+                }}
+                className={`w-fit transition-colors ${
+                  activeRoute === 'garantia-y-mantenimiento'
+                    ? isLight
+                      ? 'text-zinc-950 font-medium'
+                      : 'text-white font-medium'
+                    : isLight
+                      ? 'text-zinc-500 hover:text-zinc-950'
+                      : 'text-zinc-500 hover:text-white'
+                }`}
+              >
+                {isEn ? 'Warranty & fix pricing' : 'Garantía y costos de ajustes'}
+              </a>
+              <a
+                href={getRouteHref('terminos-y-condiciones')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  openLegalPage('terms');
+                }}
+                className={`w-fit transition-colors ${
+                  activeRoute === 'terminos-y-condiciones'
+                    ? isLight
+                      ? 'text-zinc-950 font-medium'
+                      : 'text-white font-medium'
+                    : isLight
+                      ? 'text-zinc-500 hover:text-zinc-950'
+                      : 'text-zinc-500 hover:text-white'
+                }`}
+              >
+                {isEn ? 'Terms & Conditions' : 'Términos y condiciones'}
+              </a>
+              <a
+                href={getRouteHref('politica-de-privacidad')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  openLegalPage('privacy');
+                }}
+                className={`w-fit transition-colors ${
+                  activeRoute === 'politica-de-privacidad'
+                    ? isLight
+                      ? 'text-zinc-950 font-medium'
+                      : 'text-white font-medium'
+                    : isLight
+                      ? 'text-zinc-500 hover:text-zinc-950'
+                      : 'text-zinc-500 hover:text-white'
+                }`}
+              >
+                {isEn ? 'Privacy Policy' : 'Política de privacidad'}
+              </a>
+            </div>
+          </motion.nav>
         )}
       </AnimatePresence>
 
@@ -408,6 +777,19 @@ export default function App() {
             onBackHome={() => navigateHomeToRoute('inicio')}
             onSelectProject={setSelectedProject}
             onQuoteProject={scrollToQuoteWithType}
+          />
+        ) : activePage === 'warranty' ? (
+          <SupportWarrantyPage
+            onBackHome={() => navigateHomeToRoute('inicio')}
+            onOpenLegal={openLegalPage}
+            onRequestQuote={() => navigateHomeToRoute('cotizar')}
+          />
+        ) : activePage === 'terms' || activePage === 'privacy' ? (
+          <LegalPage
+            type={activePage}
+            onBackHome={() => navigateHomeToRoute('inicio')}
+            onSwitchLegal={openLegalPage}
+            onOpenWarranty={openWarrantyPage}
           />
         ) : (
           <>
@@ -420,6 +802,9 @@ export default function App() {
         {/* Technology Marquee: Trabajamos con Las Mejores Tecnologías */}
         <PlatformMarquee />
 
+        {/* Seamless Architectural Gradient Transition from Black Hero to White Editorial Body */}
+        <SectionTransition />
+
         {/* Qué hacemos + Proceso + Proyecto a medida */}
         <ServicesSection onSelectQuoteType={scrollToQuoteWithType} />
 
@@ -427,13 +812,26 @@ export default function App() {
         <AboutSection />
 
         {/* Por qué elegirnos — Estándares medibles en cada entrega */}
-        <section id="diferencial" className="bg-[#080809] text-zinc-100 py-16 sm:py-22">
+        <section
+          id="diferencial"
+          className={`py-16 sm:py-22 transition-colors duration-200 ${
+            isLight ? 'bg-[#fafafa] text-zinc-950' : 'bg-[#080809] text-zinc-100'
+          }`}
+        >
           <div className="mx-auto max-w-6xl px-6">
             <div className="mb-10">
-              <p className="text-xs uppercase tracking-[0.2em] text-zinc-400 font-semibold mb-2.5">
+              <p
+                className={`text-xs uppercase tracking-[0.2em] font-semibold mb-2.5 ${
+                  isLight ? 'text-zinc-500' : 'text-zinc-400'
+                }`}
+              >
                 {isEn ? 'Why choose us' : 'Por qué elegirnos'}
               </p>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-[-0.025em] text-white">
+              <h2
+                className={`text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-[-0.025em] ${
+                  isLight ? 'text-zinc-950' : 'text-white'
+                }`}
+              >
                 {isEn ? 'Measurable standards in every delivery' : 'Estándares medibles en cada entrega'}
               </h2>
             </div>
@@ -447,13 +845,33 @@ export default function App() {
                 return (
                   <div
                     key={item.label}
-                    className="rounded-[28px] border border-white/[0.08] bg-gradient-to-b from-[#141418] to-[#0c0c0f] p-6 sm:p-7 space-y-2 shadow-[0_14px_36px_rgba(0,0,0,0.3)]"
+                    className={`rounded-[28px] border p-6 sm:p-7 space-y-2 ${
+                      isLight
+                        ? 'border-zinc-200/90 bg-white shadow-[0_14px_36px_rgba(0,0,0,0.05)]'
+                        : 'border-white/[0.08] bg-gradient-to-b from-[#141418] to-[#0c0c0f] shadow-[0_14px_36px_rgba(0,0,0,0.3)]'
+                    }`}
                   >
-                    <div className="text-2xl sm:text-3xl font-bold tracking-tight text-white font-mono tabular-nums">
+                    <div
+                      className={`text-2xl sm:text-3xl font-bold tracking-tight font-mono tabular-nums ${
+                        isLight ? 'text-zinc-950' : 'text-white'
+                      }`}
+                    >
                       {metric}
                     </div>
-                    <div className="text-sm font-semibold text-zinc-200">{label}</div>
-                    <p className="text-xs text-zinc-400 leading-relaxed">{detail}</p>
+                    <div
+                      className={`text-sm font-semibold ${
+                        isLight ? 'text-zinc-800' : 'text-zinc-200'
+                      }`}
+                    >
+                      {label}
+                    </div>
+                    <p
+                      className={`text-xs leading-relaxed ${
+                        isLight ? 'text-zinc-600' : 'text-zinc-400'
+                      }`}
+                    >
+                      {detail}
+                    </p>
                   </div>
                 );
               })}
@@ -462,13 +880,26 @@ export default function App() {
         </section>
 
         {/* Section 4: Preguntas Frecuentes + Duda Personalizada (antes del cotizador) */}
-        <section id="faq" className="bg-[#080809] text-zinc-100 py-20 sm:py-24">
+        <section
+          id="faq"
+          className={`py-20 sm:py-24 transition-colors duration-200 ${
+            isLight ? 'bg-[#fafafa] text-zinc-950' : 'bg-[#080809] text-zinc-100'
+          }`}
+        >
           <div className="mx-auto max-w-4xl px-6">
             <div className="mb-10">
-              <p className="text-xs uppercase tracking-[0.2em] text-zinc-400 font-semibold mb-2.5">
+              <p
+                className={`text-xs uppercase tracking-[0.2em] font-semibold mb-2.5 ${
+                  isLight ? 'text-zinc-500' : 'text-zinc-400'
+                }`}
+              >
                 {isEn ? 'Frequently asked questions' : 'Preguntas frecuentes'}
               </p>
-              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-white">
+              <h2
+                className={`text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] ${
+                  isLight ? 'text-zinc-950' : 'text-white'
+                }`}
+              >
                 {isEn ? 'Direct answers before starting' : 'Respuestas directas antes de empezar'}
               </h2>
             </div>
@@ -479,23 +910,41 @@ export default function App() {
                 return (
                   <div
                     key={faq.question}
-                    className="rounded-3xl border border-white/[0.07] bg-[#101013]/90 hover:border-white/15 px-6 transition-colors"
+                    className={`rounded-3xl border px-6 transition-colors ${
+                      isLight
+                        ? 'border-zinc-200/90 bg-white hover:border-zinc-300 shadow-[0_8px_24px_rgba(0,0,0,0.03)]'
+                        : 'border-white/[0.07] bg-[#101013]/90 hover:border-white/15'
+                    }`}
                   >
                     <button
                       type="button"
                       aria-expanded={isOpen}
                       onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                      className="flex w-full items-center justify-between gap-4 py-5 text-left text-sm sm:text-base font-medium text-white hover:text-zinc-200 transition-colors cursor-pointer"
+                      className={`flex w-full items-center justify-between gap-4 py-5 text-left text-sm sm:text-base font-medium transition-colors cursor-pointer ${
+                        isLight
+                          ? 'text-zinc-950 hover:text-zinc-700'
+                          : 'text-white hover:text-zinc-200'
+                      }`}
                     >
                       <span>{faq.question}</span>
                       <ChevronDown
-                        className={`h-4 w-4 shrink-0 text-zinc-400 transition-transform duration-200 ${
-                          isOpen ? 'rotate-180 text-white' : ''
+                        className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
+                          isLight
+                            ? isOpen
+                              ? 'rotate-180 text-zinc-950'
+                              : 'text-zinc-500'
+                            : isOpen
+                              ? 'rotate-180 text-white'
+                              : 'text-zinc-400'
                         }`}
                       />
                     </button>
                     {isOpen && (
-                      <div className="pb-5 pr-8 text-sm text-zinc-400 leading-relaxed">
+                      <div
+                        className={`pb-5 pr-8 text-sm leading-relaxed ${
+                          isLight ? 'text-zinc-600' : 'text-zinc-400'
+                        }`}
+                      >
                         {faq.answer}
                       </div>
                     )}
@@ -505,25 +954,51 @@ export default function App() {
             </div>
 
             {/* Tarjeta de duda personalizada */}
-            <div className="mt-6 rounded-[28px] bg-gradient-to-br from-[#141418] to-[#0c0c0f] border border-white/[0.08] p-6 sm:p-8 shadow-[0_18px_45px_rgba(0,0,0,0.35)]">
+            <div
+              className={`mt-6 rounded-[28px] border p-6 sm:p-8 ${
+                isLight
+                  ? 'bg-white border-zinc-200/90 shadow-[0_18px_45px_rgba(0,0,0,0.06)]'
+                  : 'bg-gradient-to-br from-[#141418] to-[#0c0c0f] border-white/[0.08] shadow-[0_18px_45px_rgba(0,0,0,0.35)]'
+              }`}
+            >
               {customSubmitted ? (
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="flex items-start gap-3.5">
-                    <div className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-zinc-950">
+                    <div
+                      className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
+                        isLight ? 'bg-zinc-950 text-white' : 'bg-white text-zinc-950'
+                      }`}
+                    >
                       <Check className="h-4 w-4" />
                     </div>
                     <div>
-                      <h3 className="text-base font-semibold text-white">
+                      <h3
+                        className={`text-base font-semibold ${
+                          isLight ? 'text-zinc-950' : 'text-white'
+                        }`}
+                      >
                         {isEn ? 'Question sent' : 'Duda enviada'}
                       </h3>
-                      <p className="mt-1 text-xs sm:text-sm text-zinc-400">
+                      <p
+                        className={`mt-1 text-xs sm:text-sm ${
+                          isLight ? 'text-zinc-600' : 'text-zinc-400'
+                        }`}
+                      >
                         {isEn ? (
                           <>
-                            We will reply to <span className="text-zinc-200">{customContact}</span> within 24 hours.
+                            We will reply to{' '}
+                            <span className={isLight ? 'text-zinc-900 font-medium' : 'text-zinc-200'}>
+                              {customContact}
+                            </span>{' '}
+                            within 24 hours.
                           </>
                         ) : (
                           <>
-                            Te responderemos a <span className="text-zinc-200">{customContact}</span> en menos de 24 horas.
+                            Te responderemos a{' '}
+                            <span className={isLight ? 'text-zinc-900 font-medium' : 'text-zinc-200'}>
+                              {customContact}
+                            </span>{' '}
+                            en menos de 24 horas.
                           </>
                         )}
                       </p>
@@ -537,7 +1012,11 @@ export default function App() {
                       setCustomContact('');
                       setCustomError('');
                     }}
-                    className="rounded-full bg-[#080809] border border-white/15 px-4 py-2 text-xs font-medium text-zinc-200 hover:text-white transition-colors self-start sm:self-center shrink-0"
+                    className={`rounded-full border px-4 py-2 text-xs font-medium transition-colors self-start sm:self-center shrink-0 cursor-pointer ${
+                      isLight
+                        ? 'bg-zinc-50 border-zinc-300 text-zinc-800 hover:text-zinc-950 hover:border-zinc-400'
+                        : 'bg-[#080809] border-white/15 text-zinc-200 hover:text-white'
+                    }`}
                   >
                     {isEn ? 'Ask another question' : 'Hacer otra duda'}
                   </button>
@@ -569,10 +1048,18 @@ export default function App() {
                   noValidate
                 >
                   <div>
-                    <h3 className="text-base sm:text-lg font-semibold tracking-tight text-white">
+                    <h3
+                      className={`text-base sm:text-lg font-semibold tracking-tight ${
+                        isLight ? 'text-zinc-950' : 'text-white'
+                      }`}
+                    >
                       {isEn ? 'Have a custom question?' : '¿Tienes una duda personalizada?'}
                     </h3>
-                    <p className="mt-1 text-xs text-zinc-400">
+                    <p
+                      className={`mt-1 text-xs ${
+                        isLight ? 'text-zinc-600' : 'text-zinc-400'
+                      }`}
+                    >
                       {isEn
                         ? 'Send us any specific inquiry before requesting a quote.'
                         : 'Escríbenos cualquier consulta puntual antes de cotizar.'}
@@ -588,7 +1075,11 @@ export default function App() {
                         ? 'E.g. Can you migrate my current store without losing orders or SEO?'
                         : 'Ej. ¿Pueden migrar mi tienda actual sin perder pedidos ni posicionamiento?'
                     }
-                    className="w-full rounded-2xl bg-[#080809] px-4 py-3 text-sm text-white placeholder:text-zinc-500 border border-white/[0.1] focus:border-white/40 focus:outline-none resize-none"
+                    className={`w-full rounded-2xl px-4 py-3 text-sm border focus:outline-none resize-none ${
+                      isLight
+                        ? 'bg-zinc-50 text-zinc-950 placeholder:text-zinc-400 border-zinc-200 focus:border-zinc-950'
+                        : 'bg-[#080809] text-white placeholder:text-zinc-500 border-white/[0.1] focus:border-white/40'
+                    }`}
                   />
 
                   <div className="flex flex-col sm:flex-row gap-3">
@@ -597,11 +1088,19 @@ export default function App() {
                       value={customContact}
                       onChange={(e) => setCustomContact(e.target.value)}
                       placeholder={isEn ? 'Your email or WhatsApp' : 'Tu correo o WhatsApp'}
-                      className="flex-1 rounded-2xl bg-[#080809] px-4 py-3 text-sm text-white placeholder:text-zinc-500 border border-white/[0.1] focus:border-white/40 focus:outline-none"
+                      className={`flex-1 rounded-2xl px-4 py-3 text-sm border focus:outline-none ${
+                        isLight
+                          ? 'bg-zinc-50 text-zinc-950 placeholder:text-zinc-400 border-zinc-200 focus:border-zinc-950'
+                          : 'bg-[#080809] text-white placeholder:text-zinc-500 border-white/[0.1] focus:border-white/40'
+                      }`}
                     />
                     <button
                       type="submit"
-                      className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 backdrop-blur-md px-6 py-3 text-sm font-semibold text-white hover:bg-white/20 hover:border-white/45 transition-colors whitespace-nowrap shrink-0"
+                      className={`inline-flex items-center justify-center gap-2 rounded-full border px-6 py-3 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        isLight
+                          ? 'border-zinc-950 bg-zinc-950 text-white hover:bg-zinc-800'
+                          : 'border-white/25 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 hover:border-white/45'
+                      }`}
                     >
                       <span>{isEn ? 'Send question' : 'Enviar duda'}</span>
                       <Send className="h-3.5 w-3.5" />
@@ -609,7 +1108,10 @@ export default function App() {
                   </div>
 
                   {customError && (
-                    <p role="alert" className="text-xs text-rose-400">
+                    <p
+                      role="alert"
+                      className={`text-xs ${isLight ? 'text-rose-600' : 'text-rose-400'}`}
+                    >
                       {customError}
                     </p>
                   )}
@@ -625,65 +1127,184 @@ export default function App() {
         )}
       </main>
 
-      {/* Quiet Dark Footer (Zero Dividing Line) */}
-      <footer className="bg-[#080809] text-zinc-100 py-14">
-        <div className="mx-auto flex max-w-6xl flex-col sm:flex-row items-start sm:items-center justify-between gap-6 px-6">
-          <div className="flex items-center gap-3">
-            <img
-              src={`${import.meta.env.BASE_URL}assets/apollo-logo-mark.png`}
-              alt="Apollo Studio"
-              className="h-8 w-auto object-contain shrink-0"
-            />
-            <div>
-              <span className="font-serif text-lg font-semibold text-amber-400">Apollo Studio</span>
-              <p className="mt-0.5 text-xs text-zinc-500">
-                Tegucigalpa · hola@apollostudio.hn
+      {/* Quiet Footer (Zero Dividing Line) */}
+      <footer
+        className={`py-16 transition-colors duration-200 ${
+          isLight ? 'bg-[#fafafa] text-zinc-950' : 'bg-[#080809] text-zinc-100'
+        }`}
+      >
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="grid grid-cols-1 sm:grid-cols-12 gap-10">
+            {/* Column 1: Brand & Direct Contact */}
+            <div className="sm:col-span-6 flex items-start gap-3.5">
+              <img
+                src={`${import.meta.env.BASE_URL}assets/apollo-logo-mark.png`}
+                alt="Logotipo Apollo Studio Tegucigalpa"
+                className="h-8 w-auto object-contain shrink-0 mt-0.5"
+              />
+              <div>
+                <span
+                  className={`font-serif text-lg font-semibold ${
+                    isLight ? 'text-amber-600' : 'text-amber-400'
+                  }`}
+                >
+                  Apollo Studio
+                </span>
+                <div
+                  className={`mt-3 flex flex-col gap-2 text-xs ${
+                    isLight ? 'text-zinc-600' : 'text-zinc-400'
+                  }`}
+                >
+                  <span>Tegucigalpa, Honduras</span>
+                  <a
+                    href="mailto:contacto@apollostudiohn.com"
+                    className={`transition-colors w-fit ${
+                      isLight ? 'hover:text-zinc-950' : 'hover:text-white'
+                    }`}
+                  >
+                    contacto@apollostudiohn.com
+                  </a>
+                  <a
+                    href="https://www.instagram.com/apollostudiohn/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`transition-colors w-fit ${
+                      isLight ? 'hover:text-zinc-950' : 'hover:text-white'
+                    }`}
+                  >
+                    Instagram @apollostudiohn
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* Column 2: Pages */}
+            <div className="sm:col-span-3">
+              <p className="text-[11px] uppercase tracking-[0.16em] text-zinc-500 font-semibold">
+                {isEn ? 'Pages' : 'Páginas'}
               </p>
+              <nav
+                aria-label={isEn ? 'Footer navigation' : 'Navegación del pie de página'}
+                className={`mt-3 flex flex-col gap-2 text-xs ${
+                  isLight ? 'text-zinc-700' : 'text-zinc-300'
+                }`}
+              >
+                <a
+                  href={getRouteHref('inicio')}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateHomeToRoute('inicio');
+                  }}
+                  className={`transition-colors w-fit ${
+                    isLight ? 'hover:text-zinc-950' : 'hover:text-white'
+                  }`}
+                >
+                  {isEn ? 'Home' : 'Inicio'}
+                </a>
+                <a
+                  href={getRouteHref('portfolio')}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    openPortfolioPage();
+                  }}
+                  className={`transition-colors w-fit ${
+                    isLight ? 'hover:text-zinc-950' : 'hover:text-white'
+                  }`}
+                >
+                  Portfolio
+                </a>
+                <a
+                  href={getRouteHref('servicios')}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateHomeToRoute('servicios');
+                  }}
+                  className={`transition-colors w-fit ${
+                    isLight ? 'hover:text-zinc-950' : 'hover:text-white'
+                  }`}
+                >
+                  {isEn ? 'Services' : 'Servicios'}
+                </a>
+                <a
+                  href={getRouteHref('quienes-somos')}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateHomeToRoute('quienes-somos');
+                  }}
+                  className={`transition-colors w-fit ${
+                    isLight ? 'hover:text-zinc-950' : 'hover:text-white'
+                  }`}
+                >
+                  {isEn ? 'About' : 'Quiénes somos'}
+                </a>
+                <a
+                  href={getRouteHref('cotizar')}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateHomeToRoute('cotizar');
+                  }}
+                  className={`transition-colors w-fit ${
+                    isLight ? 'hover:text-zinc-950' : 'hover:text-white'
+                  }`}
+                >
+                  {isEn ? 'Quote' : 'Cotizar'}
+                </a>
+              </nav>
+            </div>
+
+            {/* Column 3: Support & Legal */}
+            <div className="sm:col-span-3">
+              <p className="text-[11px] uppercase tracking-[0.16em] text-zinc-500 font-semibold">
+                {isEn ? 'Support & legal' : 'Soporte y legal'}
+              </p>
+              <nav
+                aria-label={isEn ? 'Support and legal links' : 'Enlaces de soporte y legales'}
+                className={`mt-3 flex flex-col gap-2 text-xs ${
+                  isLight ? 'text-zinc-600' : 'text-zinc-400'
+                }`}
+              >
+                <a
+                  href={getRouteHref('garantia-y-mantenimiento')}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    openWarrantyPage();
+                  }}
+                  className={`transition-colors w-fit ${
+                    isLight ? 'hover:text-zinc-950' : 'hover:text-white'
+                  }`}
+                >
+                  {isEn ? 'Warranty & fix pricing' : 'Garantía y costos de ajustes'}
+                </a>
+                <a
+                  href={getRouteHref('terminos-y-condiciones')}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    openLegalPage('terms');
+                  }}
+                  className={`transition-colors w-fit ${
+                    isLight ? 'hover:text-zinc-950' : 'hover:text-white'
+                  }`}
+                >
+                  {isEn ? 'Terms & Conditions' : 'Términos y condiciones'}
+                </a>
+                <a
+                  href={getRouteHref('politica-de-privacidad')}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    openLegalPage('privacy');
+                  }}
+                  className={`transition-colors w-fit ${
+                    isLight ? 'hover:text-zinc-950' : 'hover:text-white'
+                  }`}
+                >
+                  {isEn ? 'Privacy Policy' : 'Política de privacidad'}
+                </a>
+              </nav>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-6 text-xs text-zinc-400">
-            <a
-              href={getRouteHref('portfolio')}
-              onClick={(e) => {
-                e.preventDefault();
-                openPortfolioPage();
-              }}
-              className="hover:text-white transition-colors"
-            >
-              Portfolio
-            </a>
-            <a
-              href={getRouteHref('servicios')}
-              onClick={(e) => {
-                e.preventDefault();
-                navigateHomeToRoute('servicios');
-              }}
-              className="hover:text-white transition-colors"
-            >
-              {isEn ? 'Services' : 'Servicios'}
-            </a>
-            <a
-              href={getRouteHref('quienes-somos')}
-              onClick={(e) => {
-                e.preventDefault();
-                navigateHomeToRoute('quienes-somos');
-              }}
-              className="hover:text-white transition-colors"
-            >
-              {isEn ? 'About' : 'Quiénes somos'}
-            </a>
-            <a
-              href={getRouteHref('cotizar')}
-              onClick={(e) => {
-                e.preventDefault();
-                navigateHomeToRoute('cotizar');
-              }}
-              className="hover:text-white transition-colors"
-            >
-              {isEn ? 'Quote' : 'Cotizar'}
-            </a>
-            <span className="text-zinc-600">© 2026 Apollo Studio</span>
+          <div className="mt-10 text-xs text-zinc-500">
+            © 2026 Apollo Studio
           </div>
         </div>
       </footer>

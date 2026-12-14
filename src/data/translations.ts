@@ -316,6 +316,34 @@ export const EN_PORTFOLIO_OVERRIDES: Record<
       'Architectural portfolio with visible structural grid, complete project dossiers, and selective private commission intake.',
     outcomeMetric: '+190% schematic design inquiries',
   },
+  'apple-web': {
+    subtitle: 'AirPods Pro 3 · apple.com',
+    category: 'Hardware E-Commerce · Minimalism',
+    summary:
+      'Live desktop capture of the official Apple AirPods Pro 3 page: crisp white-canvas presentation, free engraving options, and direct purchase flow.',
+    outcomeMetric: 'Global hardware conversion benchmark',
+  },
+  'porsche-web': {
+    subtitle: '911 GT3 · porsche.com',
+    category: 'Luxury Automotive · Editorial',
+    summary:
+      'Live desktop capture of the official Porsche 911 GT3 page: iconic side profile on a crisp studio canvas, body selector, and configurator access.',
+    outcomeMetric: 'High-impact luxury brand experience',
+  },
+  'rolex-web': {
+    subtitle: 'Haute Horlogerie · rolex.com',
+    category: 'Luxury & Craftsmanship · Editorial',
+    summary:
+      'Live desktop capture of the official Rolex website: centered crown masthead, macro timepiece photography, and minimalist luxury navigation.',
+    outcomeMetric: 'Global luxury brand benchmark',
+  },
+  'spotify-web': {
+    subtitle: 'Official Web Player · spotify.com',
+    category: 'Web App · Entertainment',
+    summary:
+      'Live desktop capture of the official Spotify web app: library sidebar, top search bar, and dark high-contrast catalog.',
+    outcomeMetric: 'Real-time web app ergonomics',
+  },
 };
 
 export function t(lang: LanguageCode, esText: string, enText: string): string {

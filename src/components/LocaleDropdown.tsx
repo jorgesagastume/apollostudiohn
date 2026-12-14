@@ -1,11 +1,19 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Check, ChevronDown } from 'lucide-react';
 import { HondurasFlag, USFlag, useLocale } from '../context/LocaleContext';
+import { useTheme } from '../context/ThemeContext';
 
-export const LocaleDropdown: React.FC = () => {
+interface LocaleDropdownProps {
+  forceDarkText?: boolean;
+}
+
+export const LocaleDropdown: React.FC<LocaleDropdownProps> = ({ forceDarkText }) => {
   const { language, currency, setLanguage, setCurrency } = useLocale();
+  const { isLight } = useTheme();
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
+
+  const useDarkText = forceDarkText !== undefined ? forceDarkText : isLight;
 
   useEffect(() => {
     if (!open) return;
@@ -42,15 +50,25 @@ export const LocaleDropdown: React.FC = () => {
             ? `Language and currency: ${currency} / EN`
             : `Idioma y moneda: ${currency} / ES`
         }
-        className="inline-flex min-h-[40px] items-center gap-2 bg-transparent px-1.5 py-2 text-xs sm:text-sm font-medium text-zinc-100 hover:text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)] transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer"
+        className={`inline-flex min-h-[40px] items-center gap-1.5 sm:gap-2 bg-transparent px-1.5 py-2 text-xs sm:text-sm font-medium transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
+          useDarkText
+            ? 'text-zinc-950 hover:text-zinc-700'
+            : 'text-zinc-100 hover:text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]'
+        }`}
       >
         {language === 'es' ? <HondurasFlag /> : <USFlag />}
         <span className="font-mono tracking-tight">
           {currency}/{language.toUpperCase()}
         </span>
         <ChevronDown
-          className={`h-3.5 w-3.5 text-zinc-300 transition-transform duration-200 shrink-0 ${
-            open ? 'rotate-180 text-white' : ''
+          className={`h-3.5 w-3.5 transition-transform duration-200 shrink-0 ${
+            useDarkText
+              ? open
+                ? 'rotate-180 text-zinc-950'
+                : 'text-zinc-700'
+              : open
+                ? 'rotate-180 text-white'
+                : 'text-zinc-300'
           }`}
         />
       </button>
@@ -58,11 +76,19 @@ export const LocaleDropdown: React.FC = () => {
       {open && (
         <div
           role="menu"
-          className="absolute right-0 mt-2.5 w-60 rounded-2xl border border-white/15 bg-[#0e0e12]/95 backdrop-blur-xl p-3 shadow-[0_24px_60px_rgba(0,0,0,0.85)] z-50 space-y-3"
+          className={`absolute right-0 mt-2.5 w-60 rounded-2xl border backdrop-blur-xl p-3 z-50 space-y-3 ${
+            isLight
+              ? 'border-zinc-200 bg-white/95 shadow-[0_20px_50px_rgba(0,0,0,0.12)]'
+              : 'border-white/15 bg-[#0e0e12]/95 shadow-[0_24px_60px_rgba(0,0,0,0.85)]'
+          }`}
         >
           {/* Language Section */}
           <div>
-            <p className="px-2 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400">
+            <p
+              className={`px-2 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] ${
+                isLight ? 'text-zinc-500' : 'text-zinc-400'
+              }`}
+            >
               {isEn ? 'Language' : 'Idioma'}
             </p>
             <div className="space-y-1">
@@ -73,8 +99,12 @@ export const LocaleDropdown: React.FC = () => {
                 onClick={() => setLanguage('es')}
                 className={`flex w-full items-center justify-between gap-2.5 rounded-xl px-2.5 py-2 text-xs font-medium transition-colors cursor-pointer ${
                   language === 'es'
-                    ? 'bg-white/15 text-white'
-                    : 'text-zinc-300 hover:bg-white/[0.07] hover:text-white'
+                    ? isLight
+                      ? 'bg-zinc-950 text-white'
+                      : 'bg-white/15 text-white'
+                    : isLight
+                      ? 'text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950'
+                      : 'text-zinc-300 hover:bg-white/[0.07] hover:text-white'
                 }`}
               >
                 <span className="flex items-center gap-2.5">
@@ -91,8 +121,12 @@ export const LocaleDropdown: React.FC = () => {
                 onClick={() => setLanguage('en')}
                 className={`flex w-full items-center justify-between gap-2.5 rounded-xl px-2.5 py-2 text-xs font-medium transition-colors cursor-pointer ${
                   language === 'en'
-                    ? 'bg-white/15 text-white'
-                    : 'text-zinc-300 hover:bg-white/[0.07] hover:text-white'
+                    ? isLight
+                      ? 'bg-zinc-950 text-white'
+                      : 'bg-white/15 text-white'
+                    : isLight
+                      ? 'text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950'
+                      : 'text-zinc-300 hover:bg-white/[0.07] hover:text-white'
                 }`}
               >
                 <span className="flex items-center gap-2.5">
@@ -104,11 +138,18 @@ export const LocaleDropdown: React.FC = () => {
             </div>
           </div>
 
-          <div className="h-px bg-white/10" aria-hidden="true" />
+          <div
+            className={`h-px ${isLight ? 'bg-zinc-200' : 'bg-white/10'}`}
+            aria-hidden="true"
+          />
 
           {/* Currency Section */}
           <div>
-            <p className="px-2 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400">
+            <p
+              className={`px-2 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] ${
+                isLight ? 'text-zinc-500' : 'text-zinc-400'
+              }`}
+            >
               {isEn ? 'Currency' : 'Moneda'}
             </p>
             <div className="space-y-1">
@@ -119,8 +160,12 @@ export const LocaleDropdown: React.FC = () => {
                 onClick={() => setCurrency('HNL')}
                 className={`flex w-full items-center justify-between gap-2.5 rounded-xl px-2.5 py-2 text-xs font-medium transition-colors cursor-pointer ${
                   currency === 'HNL'
-                    ? 'bg-white/15 text-white'
-                    : 'text-zinc-300 hover:bg-white/[0.07] hover:text-white'
+                    ? isLight
+                      ? 'bg-zinc-950 text-white'
+                      : 'bg-white/15 text-white'
+                    : isLight
+                      ? 'text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950'
+                      : 'text-zinc-300 hover:bg-white/[0.07] hover:text-white'
                 }`}
               >
                 <span className="flex items-center gap-2.5">
@@ -137,8 +182,12 @@ export const LocaleDropdown: React.FC = () => {
                 onClick={() => setCurrency('USD')}
                 className={`flex w-full items-center justify-between gap-2.5 rounded-xl px-2.5 py-2 text-xs font-medium transition-colors cursor-pointer ${
                   currency === 'USD'
-                    ? 'bg-white/15 text-white'
-                    : 'text-zinc-300 hover:bg-white/[0.07] hover:text-white'
+                    ? isLight
+                      ? 'bg-zinc-950 text-white'
+                      : 'bg-white/15 text-white'
+                    : isLight
+                      ? 'text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950'
+                      : 'text-zinc-300 hover:bg-white/[0.07] hover:text-white'
                 }`}
               >
                 <span className="flex items-center gap-2.5">

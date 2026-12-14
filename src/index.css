@@ -13,6 +13,13 @@
     color: #f4f4f5;
     font-family: var(--font-sans);
     overscroll-behavior-y: none;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  html[data-theme='light'],
+  html[data-theme='light'] body {
+    background-color: #fafafa;
+    color: #09090b;
   }
 
   *:focus-visible {
@@ -47,7 +54,7 @@
   border-radius: 9999px;
   background: #ffffff;
   border: 2.5px solid #09090b;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.45);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.45);
   cursor: grab;
   transition: transform 150ms ease;
 }
@@ -63,7 +70,7 @@
   border-radius: 9999px;
   background: #ffffff;
   border: 2.5px solid #09090b;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.45);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.45);
   cursor: grab;
   transition: transform 150ms ease;
 }
