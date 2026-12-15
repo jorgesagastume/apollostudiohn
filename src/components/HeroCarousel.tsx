@@ -18,39 +18,24 @@ function normalizeAngle(deg: number): number {
 
 const HERO_VIDEOS = [
   {
-    src: `${import.meta.env.BASE_URL}assets/apollo-hero-bg.mp4`,
+    src: `${import.meta.env.BASE_URL}assets/aistudio/15370422_3840_2160_30fps_2ebd20de_2ebd20de.mp4`,
+    playbackRate: 0.9,
+    clipMs: 10000,
+  },
+  {
+    src: `${import.meta.env.BASE_URL}assets/aistudio/12939254_1080_1920_30fps_1cd807d4_1cd807d4.mp4`,
+    playbackRate: 0.9,
+    clipMs: 10000,
+  },
+  {
+    src: `${import.meta.env.BASE_URL}assets/aistudio/17435798_2160_3840_30fps_90770a22_90770a22.mp4`,
     playbackRate: 0.85,
-    clipMs: 14000,
+    clipMs: 10000,
   },
   {
-    src: `${import.meta.env.BASE_URL}assets/aistudio/15370422_3840_2160_30fps_2ebd20de.mp4`,
+    src: `${import.meta.env.BASE_URL}assets/aistudio/853969-hd_1920_1080_25fps__1__7e9fb0ef_7e9fb0ef.mp4`,
     playbackRate: 0.9,
-    clipMs: 16000,
-  },
-  {
-    src: `${import.meta.env.BASE_URL}assets/aistudio/853969-hd_1920_1080_25fps__1__7e9fb0ef.mp4`,
-    playbackRate: 0.9,
-    clipMs: 15000,
-  },
-  {
-    src: `${import.meta.env.BASE_URL}assets/aistudio/17435798_2160_3840_30fps_90770a22.mp4`,
-    playbackRate: 0.85,
-    clipMs: 18000,
-  },
-  {
-    src: `${import.meta.env.BASE_URL}assets/aistudio/12939254_1080_1920_30fps_1cd807d4.mp4`,
-    playbackRate: 0.9,
-    clipMs: 15000,
-  },
-  {
-    src: `${import.meta.env.BASE_URL}assets/aistudio/21c0dce5a2d02838ea270d9bd828f452_bcdac552.mp4`,
-    playbackRate: 0.9,
-    clipMs: 14000,
-  },
-  {
-    src: `${import.meta.env.BASE_URL}assets/aistudio/f45cdb1cecb5950000b1d52c9b28624f_1bb5c6d2.mp4`,
-    playbackRate: 0.9,
-    clipMs: 16000,
+    clipMs: 10000,
   },
 ] as const;
 

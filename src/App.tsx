@@ -523,44 +523,9 @@ export default function App() {
             })}
           </nav>
 
-          {/* Zone 3: Language & Currency Switcher + Light/Dark Theme Switcher + Mobile Hamburger Trigger */}
+          {/* Zone 3: Language & Currency Switcher + Mobile Hamburger Trigger */}
           <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             <LocaleDropdown forceDarkText={isHeaderDarkText} />
-
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-pressed={isLight}
-              aria-label={
-                isLight
-                  ? isEn
-                    ? 'Switch to dark mode'
-                    : 'Cambiar a modo oscuro'
-                  : isEn
-                    ? 'Switch to light mode'
-                    : 'Cambiar a modo claro'
-              }
-              title={
-                isLight
-                  ? isEn
-                    ? 'Dark mode'
-                    : 'Modo oscuro'
-                  : isEn
-                    ? 'Light mode'
-                    : 'Modo claro'
-              }
-              className={`inline-flex h-9 w-9 items-center justify-center rounded-full border transition-all duration-200 shrink-0 cursor-pointer ${
-                isHeaderDarkText
-                  ? 'border-zinc-300 bg-white text-zinc-800 hover:bg-zinc-100 hover:text-zinc-950 shadow-xs'
-                  : 'border-white/20 bg-white/10 backdrop-blur-md text-zinc-100 hover:bg-white/20 hover:text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)]'
-              }`}
-            >
-              {isLight ? (
-                <Moon className="h-4 w-4" aria-hidden="true" />
-              ) : (
-                <Sun className="h-4 w-4" aria-hidden="true" />
-              )}
-            </button>
 
             <button
               type="button"

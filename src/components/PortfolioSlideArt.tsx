@@ -956,41 +956,41 @@ export const PortfolioSlideArt: React.FC<PortfolioSlideArtProps> = ({
         </div>
       );
 
-    /* APPLE.COM — Captura real de AirPods Pro 3 */
+    /* APPLE.COM — AirPods Pro 3 */
     case 'apple-web':
       return (
-        <div className="relative h-full w-full overflow-hidden bg-white select-none">
+        <div className="relative h-full w-full overflow-hidden bg-[#080809] select-none flex items-center justify-center">
           <img
             src={`${import.meta.env.BASE_URL}assets/apple-desktop.png`}
-            alt="Captura real de escritorio de AirPods Pro 3 en el sitio oficial de Apple (apple.com/shop/buy-airpods/airpods-pro-3)"
+            alt="AirPods Pro 3 en Apple"
             draggable={false}
-            className="pointer-events-none h-full w-full object-cover object-top"
+            className="pointer-events-none h-full w-full object-cover object-center transform-gpu [image-rendering:-webkit-optimize-contrast]"
           />
         </div>
       );
 
-    /* PORSCHE.COM — Captura real del Porsche 911 GT3 en sitio oficial */
+    /* PORSCHE.COM — Porsche 911 GT3 */
     case 'porsche-web':
       return (
-        <div className="relative h-full w-full overflow-hidden bg-[#f4f4f4] select-none">
+        <div className="relative h-full w-full overflow-hidden bg-[#080809] select-none flex items-center justify-center">
           <img
             src={`${import.meta.env.BASE_URL}assets/porsche-desktop.png`}
-            alt="Captura real de escritorio del Porsche 911 GT3 en el sitio oficial de Porsche (porsche.com)"
+            alt="Porsche 911 GT3"
             draggable={false}
-            className="pointer-events-none h-full w-full object-cover object-top"
+            className="pointer-events-none h-full w-full object-cover object-center transform-gpu [image-rendering:-webkit-optimize-contrast]"
           />
         </div>
       );
 
-    /* ROLEX.COM — Captura real del sitio oficial de Rolex */
+    /* ROLEX.COM — Rolex */
     case 'rolex-web':
       return (
-        <div className="relative h-full w-full overflow-hidden bg-[#f5f5f3] select-none">
+        <div className="relative h-full w-full overflow-hidden bg-[#080809] select-none flex items-center justify-center">
           <img
             src={`${import.meta.env.BASE_URL}assets/rolex-desktop.png`}
-            alt="Captura real de escritorio del sitio web oficial de Rolex (rolex.com)"
+            alt="Rolex"
             draggable={false}
-            className="pointer-events-none h-full w-full object-cover object-top"
+            className="pointer-events-none h-full w-full object-cover object-center transform-gpu [image-rendering:-webkit-optimize-contrast]"
           />
         </div>
       );
