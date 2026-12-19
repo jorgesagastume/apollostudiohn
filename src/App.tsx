@@ -10,6 +10,7 @@ import { EN_DIFFERENTIATORS, EN_FAQS } from './data/translations';
 import { useLocale } from './context/LocaleContext';
 import { useTheme } from './context/ThemeContext';
 import { AboutSection } from './components/AboutSection';
+import { ApolloSplashLoader } from './components/ApolloSplashLoader';
 import { HeroCarousel } from './components/HeroCarousel';
 import { LocaleDropdown } from './components/LocaleDropdown';
 import { LegalPage, LegalPageType } from './components/LegalPage';
@@ -262,6 +263,7 @@ export default function App() {
   const [customError, setCustomError] = useState('');
   const [customSubmitted, setCustomSubmitted] = useState(false);
   const [scrolledIntoLight, setScrolledIntoLight] = useState(false);
+  const [showSplash, setShowSplash] = useState(true);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -457,6 +459,9 @@ export default function App() {
         isLight ? 'bg-[#fafafa] text-zinc-950' : 'bg-[#080809] text-zinc-100'
       }`}
     >
+      {showSplash && (
+        <ApolloSplashLoader onComplete={() => setShowSplash(false)} />
+      )}
       <LiquidGlassFilterRegistry />
 
       {/* Top Navigation Bar — 100% transparent header with golden Apollo Studio text */}
@@ -1112,11 +1117,7 @@ export default function App() {
                 className="h-8 w-auto object-contain shrink-0 mt-0.5"
               />
               <div>
-                <span
-                  className={`font-serif text-lg font-semibold ${
-                    isLight ? 'text-amber-600' : 'text-amber-400'
-                  }`}
-                >
+                <span className="font-serif text-lg font-semibold text-amber-400">
                   Apollo Studio
                 </span>
                 <div

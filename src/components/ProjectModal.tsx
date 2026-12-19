@@ -227,17 +227,9 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                   }`}
                 >
                   <span>{metric.label}</span>
-                  <TrendingUp
-                    className={`h-3.5 w-3.5 ${
-                      isLight ? 'text-amber-600' : 'text-amber-300/80'
-                    }`}
-                  />
+                  <TrendingUp className="h-3.5 w-3.5 text-amber-400" />
                 </div>
-                <div
-                  className={`text-2xl sm:text-3xl font-bold font-mono tracking-tight ${
-                    isLight ? 'text-amber-700' : 'text-amber-300'
-                  }`}
-                >
+                <div className="text-2xl sm:text-3xl font-bold font-mono tracking-tight text-amber-400">
                   {metric.value}
                 </div>
                 <p
