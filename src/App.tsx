@@ -13,6 +13,7 @@ import { AboutSection } from './components/AboutSection';
 import { HeroCarousel } from './components/HeroCarousel';
 import { LocaleDropdown } from './components/LocaleDropdown';
 import { LegalPage, LegalPageType } from './components/LegalPage';
+import { LiquidGlassButton, LiquidGlassFilterRegistry } from './components/LiquidGlass';
 import { PlatformMarquee } from './components/PlatformMarquee';
 import { PortfolioPage } from './components/PortfolioPage';
 import { ProjectModal } from './components/ProjectModal';
@@ -456,6 +457,8 @@ export default function App() {
         isLight ? 'bg-[#fafafa] text-zinc-950' : 'bg-[#080809] text-zinc-100'
       }`}
     >
+      <LiquidGlassFilterRegistry />
+
       {/* Top Navigation Bar — 100% transparent header with golden Apollo Studio text */}
       <header
         className="fixed inset-x-0 top-0 z-50 bg-transparent border-b border-transparent transition-all duration-300"
@@ -1059,17 +1062,18 @@ export default function App() {
                           : 'bg-[#080809] text-white placeholder:text-zinc-500 border-white/[0.1] focus:border-white/40'
                       }`}
                     />
-                    <button
+                    <LiquidGlassButton
                       type="submit"
-                      className={`inline-flex items-center justify-center gap-2 rounded-full border px-6 py-3 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      enabled={!isLight}
+                      className={`inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                         isLight
-                          ? 'border-zinc-950 bg-zinc-950 text-white hover:bg-zinc-800'
-                          : 'border-white/25 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 hover:border-white/45'
+                          ? 'border border-zinc-950 bg-zinc-950 text-white hover:bg-zinc-800'
+                          : 'text-white'
                       }`}
                     >
                       <span>{isEn ? 'Send question' : 'Enviar duda'}</span>
                       <Send className="h-3.5 w-3.5" />
-                    </button>
+                    </LiquidGlassButton>
                   </div>
 
                   {customError && (

@@ -4,6 +4,7 @@ import { useLocale } from '../context/LocaleContext';
 import { useTheme } from '../context/ThemeContext';
 import { PORTFOLIO_PROJECTS, PortfolioProject } from '../data/portfolioData';
 import { EN_PORTFOLIO_OVERRIDES } from '../data/translations';
+import { LiquidGlassButton } from './LiquidGlass';
 import { PortfolioSlideArt } from './PortfolioSlideArt';
 
 interface PortfolioPageProps {
@@ -92,22 +93,23 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
             {FILTERS.map((filter) => {
               const isSelected = activeFilter === filter.key;
               return (
-                <button
+                <LiquidGlassButton
                   key={filter.key}
                   type="button"
+                  enabled={isSelected && !isLight}
                   onClick={() => setActiveFilter(filter.key)}
                   className={`rounded-full px-4 py-2 text-xs font-medium transition-all whitespace-nowrap cursor-pointer ${
                     isSelected
                       ? isLight
                         ? 'border border-zinc-950 bg-zinc-950 text-white font-semibold shadow-sm'
-                        : 'border border-white/40 bg-white/20 backdrop-blur-md text-white font-semibold'
+                        : 'text-white font-semibold'
                       : isLight
                         ? 'border border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300 hover:text-zinc-950'
                         : 'border border-white/10 bg-[#101013] text-zinc-300 hover:bg-white/10 hover:text-white'
                   }`}
                 >
                   {isEn ? filter.labelEn : filter.label}
-                </button>
+                </LiquidGlassButton>
               );
             })}
           </div>
@@ -264,18 +266,19 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
             </p>
           </div>
 
-          <button
+          <LiquidGlassButton
             type="button"
+            enabled={!isLight}
             onClick={() => onQuoteProject()}
-            className={`inline-flex items-center gap-2 rounded-full border px-6 py-3 text-sm font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
               isLight
-                ? 'border-zinc-950 bg-zinc-950 text-white hover:bg-zinc-800'
-                : 'border-white/25 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 hover:border-white/45'
+                ? 'border border-zinc-950 bg-zinc-950 text-white hover:bg-zinc-800'
+                : 'text-white'
             }`}
           >
             <span>{isEn ? 'Quote project' : 'Cotizar proyecto'}</span>
             <ArrowRight className="h-4 w-4" />
-          </button>
+          </LiquidGlassButton>
         </div>
       </div>
     </section>

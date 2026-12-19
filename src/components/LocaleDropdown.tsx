@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Check, ChevronDown } from 'lucide-react';
 import { HondurasFlag, USFlag, useLocale } from '../context/LocaleContext';
 import { useTheme } from '../context/ThemeContext';
+import { useLiquidGlassPill } from './LiquidGlass';
 
 interface LocaleDropdownProps {
   forceDarkText?: boolean;
@@ -12,6 +13,9 @@ export const LocaleDropdown: React.FC<LocaleDropdownProps> = ({ forceDarkText })
   const { isLight } = useTheme();
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const { ref: menuGlassRef, style: menuGlassStyle } = useLiquidGlassPill<HTMLDivElement>(
+    open && !isLight
+  );
 
   const useDarkText = forceDarkText !== undefined ? forceDarkText : isLight;
 
@@ -75,11 +79,13 @@ export const LocaleDropdown: React.FC<LocaleDropdownProps> = ({ forceDarkText })
 
       {open && (
         <div
+          ref={menuGlassRef}
+          style={menuGlassStyle}
           role="menu"
-          className={`absolute right-0 mt-2.5 w-60 rounded-2xl border backdrop-blur-xl p-3 z-50 space-y-3 ${
+          className={`absolute right-0 mt-2.5 w-60 rounded-2xl p-3 z-50 space-y-3 ${
             isLight
-              ? 'border-zinc-200 bg-white/95 shadow-[0_20px_50px_rgba(0,0,0,0.12)]'
-              : 'border-white/15 bg-[#0e0e12]/95 shadow-[0_24px_60px_rgba(0,0,0,0.85)]'
+              ? 'border border-zinc-200 bg-white/95 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.12)]'
+              : 'liquid-glass-panel'
           }`}
         >
           {/* Language Section */}

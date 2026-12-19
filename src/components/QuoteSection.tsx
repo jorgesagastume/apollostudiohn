@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { useLocale } from '../context/LocaleContext';
 import { useTheme } from '../context/ThemeContext';
+import { LiquidGlassButton } from './LiquidGlass';
 import {
   QUOTE_ADDONS,
   QUOTE_DESIGN_TIERS,
@@ -1655,18 +1656,19 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
                   </div>
 
                   <div className="flex justify-end pt-2">
-                    <button
+                    <LiquidGlassButton
                       type="button"
+                      enabled={!isLight}
                       onClick={() => setStep(2)}
-                      className={`inline-flex items-center gap-2 rounded-full border px-6 py-3 text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+                      className={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                         isLight
-                          ? 'border-zinc-950 bg-zinc-950 text-white hover:bg-zinc-800'
-                          : 'border-white/25 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 hover:border-white/45'
+                          ? 'border border-zinc-950 bg-zinc-950 text-white hover:bg-zinc-800'
+                          : 'text-white'
                       }`}
                     >
                       <span>{isEn ? 'Next: Style & Extras' : 'Siguiente: Estilo y Extras'}</span>
                       <ArrowRight className="h-4 w-4" />
-                    </button>
+                    </LiquidGlassButton>
                   </div>
                 </>
               )}
@@ -1973,18 +1975,19 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
                       <span>{isEn ? 'Back' : 'Atrás'}</span>
                     </button>
 
-                    <button
+                    <LiquidGlassButton
                       type="button"
+                      enabled={!isLight}
                       onClick={() => setStep(3)}
-                      className={`inline-flex items-center gap-2 rounded-full border px-6 py-3 text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+                      className={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                         isLight
-                          ? 'border-zinc-950 bg-zinc-950 text-white hover:bg-zinc-800'
-                          : 'border-white/25 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 hover:border-white/45'
+                          ? 'border border-zinc-950 bg-zinc-950 text-white hover:bg-zinc-800'
+                          : 'text-white'
                       }`}
                     >
                       <span>{isEn ? 'Next: Contact & Send' : 'Siguiente: Enviar'}</span>
                       <ArrowRight className="h-4 w-4" />
-                    </button>
+                    </LiquidGlassButton>
                   </div>
                 </>
               )}
@@ -2060,13 +2063,14 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
                       </div>
 
                       <div className="flex flex-wrap items-center gap-3 pt-1">
-                        <button
+                        <LiquidGlassButton
                           type="button"
+                          enabled={!isLight}
                           onClick={handleCopySummary}
-                          className={`inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+                          className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
                             isLight
-                              ? 'border-zinc-950 bg-zinc-950 text-white hover:bg-zinc-800'
-                              : 'border-white/25 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 hover:border-white/45'
+                              ? 'border border-zinc-950 bg-zinc-950 text-white hover:bg-zinc-800'
+                              : 'text-white'
                           }`}
                         >
                           <Copy className="h-4 w-4" />
@@ -2079,7 +2083,7 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
                               ? 'Copy summary'
                               : 'Copiar resumen'}
                           </span>
-                        </button>
+                        </LiquidGlassButton>
                         <button
                           type="button"
                           onClick={resetQuote}
@@ -2258,17 +2262,18 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
                           <span>{isEn ? 'Back' : 'Atrás'}</span>
                         </button>
 
-                        <button
+                        <LiquidGlassButton
                           type="submit"
-                          className={`inline-flex items-center justify-center gap-2 rounded-full border px-7 py-3.5 text-sm font-semibold transition-all whitespace-nowrap cursor-pointer ${
+                          enabled={!isLight}
+                          className={`inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold transition-all whitespace-nowrap cursor-pointer ${
                             isLight
-                              ? 'border-zinc-950 bg-zinc-950 text-white hover:bg-zinc-800'
-                              : 'border-white/25 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 hover:border-white/45'
+                              ? 'border border-zinc-950 bg-zinc-950 text-white hover:bg-zinc-800'
+                              : 'text-white'
                           }`}
                         >
                           <span>{isEn ? 'Send quote' : 'Enviar cotización'}</span>
                           <Send className="h-4 w-4" />
-                        </button>
+                        </LiquidGlassButton>
                       </div>
 
                       <p

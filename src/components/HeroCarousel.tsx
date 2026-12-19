@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useLocale } from '../context/LocaleContext';
 import { HERO_CAROUSEL_PROJECTS } from '../data/portfolioData';
+import { LiquidGlassButton } from './LiquidGlass';
 import { PortfolioSlideArt } from './PortfolioSlideArt';
 
 interface HeroCarouselProps {
@@ -541,51 +542,51 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
           </div>
           </div>
 
-          {/* Desktop & Laptop (>= 768px): Floating Translucent Blurry Anterior / Siguiente Controls Inside the Carousel */}
+          {/* Desktop & Laptop (>= 768px): Floating Liquid Glass Anterior / Siguiente Capsules */}
           <div className="pointer-events-none hidden md:flex absolute inset-x-0 bottom-11 z-30 items-center justify-center gap-3 px-4">
-            <button
+            <LiquidGlassButton
               type="button"
               onClick={() => rotateBySteps(-1)}
               aria-label={isEn ? 'Previous project' : 'Proyecto anterior'}
-              className="pointer-events-auto inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-white/25 bg-white/10 backdrop-blur-xl px-5 py-2.5 text-sm font-medium text-white shadow-[0_12px_32px_rgba(0,0,0,0.45)] hover:bg-white/20 hover:border-white/45 active:scale-[0.98] transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer"
+              className="pointer-events-auto inline-flex min-h-[44px] items-center gap-2 rounded-full px-6 py-2.5 text-sm font-medium text-white whitespace-nowrap shrink-0 cursor-pointer"
             >
               <ArrowLeft className="h-4 w-4 shrink-0" />
               <span>{isEn ? 'Previous' : 'Anterior'}</span>
-            </button>
+            </LiquidGlassButton>
 
-            <button
+            <LiquidGlassButton
               type="button"
               onClick={() => rotateBySteps(1)}
               aria-label={isEn ? 'Next project' : 'Proyecto siguiente'}
-              className="pointer-events-auto inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-white/25 bg-white/10 backdrop-blur-xl px-5 py-2.5 text-sm font-medium text-white shadow-[0_12px_32px_rgba(0,0,0,0.45)] hover:bg-white/20 hover:border-white/45 active:scale-[0.98] transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer"
+              className="pointer-events-auto inline-flex min-h-[44px] items-center gap-2 rounded-full px-6 py-2.5 text-sm font-medium text-white whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span>{isEn ? 'Next' : 'Siguiente'}</span>
               <ArrowRight className="h-4 w-4 shrink-0" />
-            </button>
+            </LiquidGlassButton>
           </div>
         </div>
 
-        {/* Mobile (< 768px): Translucent Blurry Anterior / Siguiente Controls Below the Carousel */}
+        {/* Mobile (< 768px): Liquid Glass Anterior / Siguiente Capsules Below the Carousel */}
         <div className="relative z-10 mt-3 flex md:hidden items-center justify-center gap-3 px-6">
-          <button
+          <LiquidGlassButton
             type="button"
             onClick={() => rotateBySteps(-1)}
             aria-label={isEn ? 'Previous project' : 'Proyecto anterior'}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/25 bg-white/10 backdrop-blur-xl px-5 py-2.5 text-xs sm:text-sm font-medium text-white shadow-[0_12px_32px_rgba(0,0,0,0.45)] hover:bg-white/20 hover:border-white/45 transition-all whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full px-6 py-2.5 text-xs sm:text-sm font-medium text-white whitespace-nowrap shrink-0 cursor-pointer"
           >
             <ArrowLeft className="h-4 w-4 shrink-0" />
             <span>{isEn ? 'Previous' : 'Anterior'}</span>
-          </button>
+          </LiquidGlassButton>
 
-          <button
+          <LiquidGlassButton
             type="button"
             onClick={() => rotateBySteps(1)}
             aria-label={isEn ? 'Next project' : 'Proyecto siguiente'}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/25 bg-white/10 backdrop-blur-xl px-5 py-2.5 text-xs sm:text-sm font-medium text-white shadow-[0_12px_32px_rgba(0,0,0,0.45)] hover:bg-white/20 hover:border-white/45 transition-all whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full px-6 py-2.5 text-xs sm:text-sm font-medium text-white whitespace-nowrap shrink-0 cursor-pointer"
           >
             <span>{isEn ? 'Next' : 'Siguiente'}</span>
             <ArrowRight className="h-4 w-4 shrink-0" />
-          </button>
+          </LiquidGlassButton>
         </div>
       </div>
 
@@ -641,13 +642,13 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
 
         {/* Primary Large Translucent CTA + Secondary Portfolio Link Underneath */}
         <div className="mt-6 flex flex-col items-center justify-center gap-4">
-          <button
+          <LiquidGlassButton
             type="button"
             onClick={onQuoteClick}
-            className="inline-flex items-center justify-center rounded-full border border-white/25 bg-white/10 backdrop-blur-md px-9 sm:px-11 py-3.5 sm:py-4 text-sm sm:text-base font-semibold text-white hover:bg-white/20 hover:border-white/45 active:scale-[0.98] transition-all duration-200 whitespace-nowrap shadow-[0_14px_36px_rgba(0,0,0,0.55)] cursor-pointer"
+            className="inline-flex items-center justify-center rounded-full px-9 sm:px-11 py-3.5 sm:py-4 text-sm sm:text-base font-semibold text-white whitespace-nowrap cursor-pointer"
           >
             {isEn ? 'Quote project' : 'Cotizar proyecto'}
-          </button>
+          </LiquidGlassButton>
 
           <a
             href={`${import.meta.env.BASE_URL}portfolio`}

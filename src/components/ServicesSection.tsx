@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { useLocale } from '../context/LocaleContext';
 import { useTheme } from '../context/ThemeContext';
+import { LiquidGlassButton } from './LiquidGlass';
 import { PROCESS_STAGES, SERVICES } from '../data/portfolioData';
 import { EN_PROCESS_STAGES, EN_SERVICES } from '../data/translations';
 
@@ -139,18 +140,19 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectQuoteT
                   </div>
 
                   <div className="pt-2">
-                    <button
+                    <LiquidGlassButton
                       type="button"
+                      enabled={!isLight}
                       onClick={() => onSelectQuoteType(service.quoteTypeId)}
-                      className={`inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+                      className={`inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
                         isLight
-                          ? 'border-zinc-950 bg-zinc-950 text-white hover:bg-zinc-800'
-                          : 'border-white/20 bg-white/10 backdrop-blur-md hover:bg-white/20 hover:border-white/40 text-white'
+                          ? 'border border-zinc-950 bg-zinc-950 text-white hover:bg-zinc-800'
+                          : 'text-white'
                       }`}
                     >
                       <span>{ctaLabel}</span>
                       <ArrowRight className="h-3.5 w-3.5" />
-                    </button>
+                    </LiquidGlassButton>
                   </div>
                 </article>
               );
@@ -416,17 +418,18 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectQuoteT
           </div>
 
           <div className="shrink-0">
-            <button
+            <LiquidGlassButton
               type="button"
+              enabled={!isLight}
               onClick={() => onSelectQuoteType('amedida')}
-              className={`inline-flex items-center justify-center rounded-full border px-6 py-3 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+              className={`inline-flex items-center justify-center rounded-full px-6 py-3 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                 isLight
-                  ? 'border-zinc-950 bg-zinc-950 text-white hover:bg-zinc-800'
-                  : 'border-white/25 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 hover:border-white/45'
+                  ? 'border border-zinc-950 bg-zinc-950 text-white hover:bg-zinc-800'
+                  : 'text-white'
               }`}
             >
               {isEn ? 'Custom quote' : 'Cotizar a medida'}
-            </button>
+            </LiquidGlassButton>
           </div>
         </div>
       </div>

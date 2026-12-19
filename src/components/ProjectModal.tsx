@@ -15,6 +15,7 @@ import { useLocale } from '../context/LocaleContext';
 import { useTheme } from '../context/ThemeContext';
 import { PortfolioProject } from '../data/portfolioData';
 import { EN_PORTFOLIO_OVERRIDES } from '../data/translations';
+import { LiquidGlassButton } from './LiquidGlass';
 import { PortfolioSlideArt } from './PortfolioSlideArt';
 
 interface ProjectModalProps {
@@ -564,21 +565,22 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
               </p>
             </div>
 
-            <button
+            <LiquidGlassButton
               type="button"
+              enabled={!isLight}
               onClick={() => {
                 onQuoteSimilar(project.quoteTypeId);
                 onClose();
               }}
-              className={`inline-flex items-center gap-2 rounded-full border px-6 py-3 text-xs sm:text-sm font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs sm:text-sm font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                 isLight
-                  ? 'border-zinc-950 bg-zinc-950 text-white hover:bg-zinc-800'
-                  : 'border-white/25 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 hover:border-white/45'
+                  ? 'border border-zinc-950 bg-zinc-950 text-white hover:bg-zinc-800'
+                  : 'text-white'
               }`}
             >
               <span>{isEn ? 'Quote similar project' : 'Cotizar proyecto similar'}</span>
               <ArrowUpRight className="h-4 w-4" />
-            </button>
+            </LiquidGlassButton>
           </div>
         </div>
       </div>
