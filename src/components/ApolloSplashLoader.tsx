@@ -9,13 +9,11 @@ interface ApolloSplashLoaderProps {
 
 const SPHERE_HOLD_MS = 1550;
 const MORPH_DURATION_MS = 1850;
-const LOGO_HOLD_MS = 2100;
-const LOGO_TARGET_ROT_Y = THREE.MathUtils.degToRad(15);
+const LOGO_HOLD_MS = 2400;
+const LOGO_TARGET_ROT_Y = THREE.MathUtils.degToRad(30);
 const AUTO_EXIT_START_MS = SPHERE_HOLD_MS + MORPH_DURATION_MS + LOGO_HOLD_MS;
-const HERO_MORPH_MS = 1500;
-const HERO_HOLD_MS = 520;
-const EXIT_FADE_MS = 560;
-const EXIT_TOTAL_MS = HERO_MORPH_MS + HERO_HOLD_MS + EXIT_FADE_MS;
+const EXIT_DISPERSE_MS = 1850;
+const EXIT_FADE_MS = 600;
 const SKIP_FADE_MS = 520;
 const SKIP_TOTAL_MS = 560;
 const MAX_PARTICLES = 15500;
@@ -31,8 +29,7 @@ function easeOutCubic(t: number): number {
 }
 
 /**
- * Shortest angular distance so the rotating logo gently aligns face-on (0 rad)
- * before settling into the Hero skeleton layout.
+ * Shortest angular distance so skip/exit transitions settle smoothly without spinning back full turns.
  */
 function nearestAngleZero(angle: number): number {
   const twoPi = Math.PI * 2;
@@ -202,305 +199,6 @@ async function sampleOfficialApolloLogo(maxParticles: number): Promise<SampledPo
   return chosen;
 }
 
-/**
- * Writes minimalist Hero skeleton layout coordinates into existing Float32Arrays
- * so clicking "Comenzar" disperses the logo particles and cleanly assembles them
- * into a simple skeleton wireframe matching the Apollo Studio Hero section.
- */
-function fillHeroSkeletonTargets(
-  outPos: Float32Array,
-  outBrightness: Float32Array,
-  count: number,
-  width: number,
-  height: number,
-  camZ: number
-): void {
-  const aspect = width / Math.max(1, height);
-  const isMobile = aspect < 0.85;
-  const halfH = Math.tan(THREE.MathUtils.degToRad(FOV_DEG * 0.5)) * camZ;
-  const halfW = halfH * aspect;
-
-  // Deterministic LCG so skeleton layout looks crisp & balanced on every resize
-  let seed = 133791;
-  const rand = () => {
-    seed = (seed * 1664525 + 1013904223) >>> 0;
-    return seed / 4294967296;
-  };
-
-  let cursor = 0;
-  const writePoint = (x: number, y: number, z: number, brightness: number) => {
-    if (cursor >= count) return;
-    const i3 = cursor * 3;
-    outPos[i3] = x;
-    outPos[i3 + 1] = y;
-    outPos[i3 + 2] = z;
-    outBrightness[cursor] = brightness;
-    cursor++;
-  };
-
-  // Rounded rectangle outline with optional subtle interior skeleton dust fill
-  const addRoundedRect = (
-    cx: number,
-    cy: number,
-    z: number,
-    w: number,
-    h: number,
-    radius: number,
-    borderCount: number,
-    fillCount: number,
-    borderBright: number,
-    fillBright: number
-  ) => {
-    const hw = w * 0.5;
-    const hh = h * 0.5;
-    const r = Math.min(radius, hw, hh);
-    const straightX = Math.max(0, w - 2 * r);
-    const straightY = Math.max(0, h - 2 * r);
-    const arcLen = Math.PI * 0.5 * r;
-    const perimeter = Math.max(0.0001, 2 * straightX + 2 * straightY + 4 * arcLen);
-
-    for (let i = 0; i < borderCount && cursor < count; i++) {
-      let s = (i / Math.max(1, borderCount)) * perimeter;
-      const jitter = (rand() - 0.5) * 0.014;
-      let px = cx;
-      let py = cy;
-
-      if (s < straightX) {
-        px = cx - hw + r + s;
-        py = cy + hh;
-      } else if ((s -= straightX) < arcLen) {
-        const a = Math.PI * 0.5 - (s / Math.max(0.0001, arcLen)) * Math.PI * 0.5;
-        px = cx + hw - r + Math.cos(a) * r;
-        py = cy + hh - r + Math.sin(a) * r;
-      } else if ((s -= arcLen) < straightY) {
-        px = cx + hw;
-        py = cy + hh - r - s;
-      } else if ((s -= straightY) < arcLen) {
-        const a = -(s / Math.max(0.0001, arcLen)) * Math.PI * 0.5;
-        px = cx + hw - r + Math.cos(a) * r;
-        py = cy - hh + r + Math.sin(a) * r;
-      } else if ((s -= arcLen) < straightX) {
-        px = cx + hw - r - s;
-        py = cy - hh;
-      } else if ((s -= straightX) < arcLen) {
-        const a = -Math.PI * 0.5 - (s / Math.max(0.0001, arcLen)) * Math.PI * 0.5;
-        px = cx - hw + r + Math.cos(a) * r;
-        py = cy - hh + r + Math.sin(a) * r;
-      } else if ((s -= arcLen) < straightY) {
-        px = cx - hw;
-        py = cy - hh + r + s;
-      } else {
-        s -= straightY;
-        const a = Math.PI - (s / Math.max(0.0001, arcLen)) * Math.PI * 0.5;
-        px = cx - hw + r + Math.cos(a) * r;
-        py = cy + hh - r + Math.sin(a) * r;
-      }
-
-      writePoint(px + jitter, py + jitter, z + (rand() - 0.5) * 0.03, borderBright);
-    }
-
-    for (let i = 0; i < fillCount && cursor < count; i++) {
-      const fx = cx + (rand() - 0.5) * (w - 0.06);
-      const fy = cy + (rand() - 0.5) * (h - 0.06);
-      writePoint(fx, fy, z + (rand() - 0.5) * 0.04, fillBright);
-    }
-  };
-
-  // Rounded capsule outline (border only, no interior shimmer fill) for skeleton bars
-  const addBar = (
-    cx: number,
-    cy: number,
-    z: number,
-    w: number,
-    h: number,
-    n: number,
-    brightness: number
-  ) => {
-    addRoundedRect(cx, cy, z, w, h, Math.min(h * 0.5, w * 0.5), n, 0, brightness, 0);
-  };
-
-  const addCircle = (
-    cx: number,
-    cy: number,
-    z: number,
-    radius: number,
-    n: number,
-    brightness: number
-  ) => {
-    for (let i = 0; i < n && cursor < count; i++) {
-      const a = (i / Math.max(1, n)) * Math.PI * 2;
-      const radial = radius + (rand() - 0.5) * 0.012;
-      writePoint(
-        cx + Math.cos(a) * radial,
-        cy + Math.sin(a) * radial,
-        z + (rand() - 0.5) * 0.018,
-        brightness
-      );
-    }
-  };
-
-  // --- Allocate particle budgets strictly on crisp wireframe outlines matching HeroCarousel + Navbar ---
-  const unit = (f: number) => Math.max(1, Math.round(count * f));
-
-  // 1. Minimalist Top Navbar
-  const navY = halfH * 0.82;
-  const navMarginX = isMobile ? halfW * 0.76 : halfW * 0.84;
-  addCircle(-navMarginX + 0.14, navY, 0.1, isMobile ? 0.16 : 0.14, unit(0.022), 0.92);
-  addBar(
-    -navMarginX + (isMobile ? 0.72 : 0.78),
-    navY,
-    0.1,
-    isMobile ? 0.75 : 0.95,
-    isMobile ? 0.095 : 0.085,
-    unit(0.028),
-    0.78
-  );
-
-  if (!isMobile) {
-    const navWidths = [0.34, 0.46, 0.44, 0.48, 0.54];
-    const totalW = 3.55;
-    let curX = -totalW * 0.5;
-    const perLink = unit(0.012);
-    for (let k = 0; k < navWidths.length; k++) {
-      const nw = navWidths[k];
-      addBar(curX + nw * 0.5, navY, 0.08, nw, 0.055, perLink, 0.6);
-      curX += nw + 0.32;
-    }
-  }
-  // Right locale capsule outline
-  addRoundedRect(
-    navMarginX - (isMobile ? 0.4 : 0.45),
-    navY,
-    0.1,
-    isMobile ? 0.78 : 0.88,
-    isMobile ? 0.28 : 0.26,
-    0.13,
-    unit(0.028),
-    0,
-    0.7,
-    0
-  );
-
-  // 2. Hero 3D Carousel Stage (pure outline of center card + flanking recessed cards on desktop)
-  const cardCenterY = isMobile ? halfH * 0.34 : halfH * 0.31;
-  const centerCardW = isMobile ? halfW * 1.62 : Math.min(halfW * 0.76, 4.9);
-  const centerCardH = isMobile ? centerCardW * 0.58 : Math.min(halfH * 0.58, centerCardW * 0.54);
-
-  addRoundedRect(
-    0,
-    cardCenterY,
-    0.25,
-    centerCardW,
-    centerCardH,
-    0.24,
-    unit(isMobile ? 0.28 : 0.21),
-    0,
-    0.96,
-    0
-  );
-  // Subtle minimalist outline placeholders inside the center showcase card
-  addBar(
-    -centerCardW * 0.22,
-    cardCenterY - centerCardH * 0.18,
-    0.26,
-    centerCardW * 0.34,
-    centerCardH * 0.09,
-    unit(0.032),
-    0.5
-  );
-  addBar(
-    -centerCardW * 0.28,
-    cardCenterY - centerCardH * 0.31,
-    0.26,
-    centerCardW * 0.22,
-    centerCardH * 0.055,
-    unit(0.018),
-    0.38
-  );
-
-  if (!isMobile) {
-    const sideCardW = centerCardW * 0.64;
-    const sideCardH = centerCardH * 0.8;
-    const sideOffsetX = centerCardW * 0.5 + sideCardW * 0.5 + 0.38;
-    addRoundedRect(
-      -sideOffsetX,
-      cardCenterY,
-      -0.38,
-      sideCardW,
-      sideCardH,
-      0.2,
-      unit(0.085),
-      0,
-      0.46,
-      0
-    );
-    addRoundedRect(
-      sideOffsetX,
-      cardCenterY,
-      -0.38,
-      sideCardW,
-      sideCardH,
-      0.2,
-      unit(0.085),
-      0,
-      0.46,
-      0
-    );
-
-    const navPillY = cardCenterY - centerCardH * 0.5 - 0.1;
-    addRoundedRect(-0.74, navPillY, 0.35, 1.24, 0.34, 0.17, unit(0.028), 0, 0.74, 0);
-    addRoundedRect(0.74, navPillY, 0.35, 1.24, 0.34, 0.17, unit(0.028), 0, 0.74, 0);
-  } else {
-    const navPillY = cardCenterY - centerCardH * 0.5 - 0.42;
-    addRoundedRect(-0.84, navPillY, 0.2, 1.4, 0.36, 0.18, unit(0.036), 0, 0.74, 0);
-    addRoundedRect(0.84, navPillY, 0.2, 1.4, 0.36, 0.18, unit(0.036), 0, 0.74, 0);
-  }
-
-  // 3. Centered Bold Headline (2 clean outline capsules)
-  const headY = isMobile ? -halfH * 0.08 : -halfH * 0.15;
-  const headW1 = isMobile ? halfW * 1.48 : Math.min(halfW * 0.86, 5.2);
-  const headW2 = headW1 * 0.74;
-  const headH = isMobile ? 0.24 : 0.26;
-  addBar(0, headY, 0.14, headW1, headH, unit(0.095), 0.94);
-  addBar(0, headY - (isMobile ? 0.34 : 0.38), 0.14, headW2, headH, unit(0.075), 0.9);
-
-  // 4. Three Minimalist Metric Boxes (clean outline boxes + inner outline bars)
-  const metricsY = isMobile ? -halfH * 0.36 : -halfH * 0.4;
-  const metricsSpan = isMobile ? halfW * 1.66 : Math.min(halfW * 0.88, 5.15);
-  const metricGap = isMobile ? 0.18 : 0.3;
-  const metricW = (metricsSpan - metricGap * 2) / 3;
-  const metricH = isMobile ? 0.86 : 0.82;
-
-  for (let m = 0; m < 3; m++) {
-    const mx = -metricsSpan * 0.5 + metricW * 0.5 + m * (metricW + metricGap);
-    addRoundedRect(mx, metricsY, 0.12, metricW, metricH, 0.18, unit(0.056), 0, 0.78, 0);
-    addBar(mx, metricsY + metricH * 0.13, 0.14, metricW * 0.5, 0.13, unit(0.019), 0.86);
-    addBar(mx, metricsY - metricH * 0.18, 0.14, metricW * 0.62, 0.06, unit(0.012), 0.54);
-  }
-
-  // 5. Subtitle outline + Primary Pill CTA outline + Secondary link outline
-  const subY = isMobile ? -halfH * 0.56 : -halfH * 0.58;
-  addBar(0, subY, 0.1, isMobile ? halfW * 1.1 : 2.9, 0.085, unit(0.032), 0.6);
-
-  const ctaY = isMobile ? -halfH * 0.7 : -halfH * 0.72;
-  const ctaW = isMobile ? 2.55 : 2.45;
-  const ctaH = isMobile ? 0.58 : 0.54;
-  addRoundedRect(0, ctaY, 0.18, ctaW, ctaH, ctaH * 0.5, unit(0.056), 0, 0.96, 0);
-  addBar(0, ctaY, 0.2, ctaW * 0.55, 0.085, unit(0.018), 0.9);
-
-  // Place any remaining particles cleanly along the center card border & secondary link outline
-  const remaining = Math.max(0, count - cursor);
-  if (remaining > 0) {
-    const linkCount = Math.round(remaining * 0.45);
-    const linkY = isMobile ? -halfH * 0.82 : -halfH * 0.84;
-    addBar(0, linkY, 0.12, 1.35, 0.065, linkCount, 0.58);
-    const borderExtra = Math.max(0, count - cursor);
-    if (borderExtra > 0) {
-      addRoundedRect(0, cardCenterY, 0.25, centerCardW, centerCardH, 0.24, borderExtra, 0, 0.94, 0);
-    }
-  }
-}
-
 export const ApolloSplashLoader: React.FC<ApolloSplashLoaderProps> = ({
   onComplete,
   onRevealStart,
@@ -574,14 +272,14 @@ export const ApolloSplashLoader: React.FC<ApolloSplashLoaderProps> = ({
           onRevealStartRef.current?.();
           setFadingOut(true);
         }
-      }, HERO_MORPH_MS + HERO_HOLD_MS);
+      }, Math.max(0, EXIT_DISPERSE_MS - EXIT_FADE_MS));
 
       const doneTimer = window.setTimeout(() => {
         if (!disposed && !finished && skipStartRef.current === null) {
           finished = true;
           onCompleteRef.current();
         }
-      }, EXIT_TOTAL_MS);
+      }, EXIT_DISPERSE_MS);
 
       exitTimersRef.current.push(fadeTimer, doneTimer);
     };
@@ -673,11 +371,9 @@ export const ApolloSplashLoader: React.FC<ApolloSplashLoaderProps> = ({
       const targetPos = new Float32Array(count * 3);
       const logoColors = new Float32Array(count * 3);
 
-      // Outward burst vectors for the airy dispersion arc between Logo -> Hero Skeleton
+      // Outward 3D dispersion target & burst vector
+      const dispersePos = new Float32Array(count * 3);
       const burstOffset = new Float32Array(count * 3);
-      // Hero skeleton target positions + per-element brightness (recomputed cleanly on resize)
-      const heroPos = new Float32Array(count * 3);
-      const heroBrightness = new Float32Array(count);
 
       const currentPos = new Float32Array(count * 3);
       const currentColors = new Float32Array(count * 3);
@@ -758,14 +454,30 @@ export const ApolloSplashLoader: React.FC<ApolloSplashLoaderProps> = ({
         currentPos[i3 + 1] = uy * r0;
         currentPos[i3 + 2] = uz * r0;
 
-        // Precompute airy 3D dispersion arc vector peaking mid-transition into the Hero skeleton
-        const bDist = 1.6 + Math.random() * 3.2;
-        const bTheta = Math.random() * Math.PI * 2;
-        const bCosPhi = 2 * Math.random() - 1;
-        const bSinPhi = Math.sqrt(Math.max(0, 1 - bCosPhi * bCosPhi));
-        burstOffset[i3] = bSinPhi * Math.cos(bTheta) * bDist;
-        burstOffset[i3 + 1] = bCosPhi * bDist * 0.85;
-        burstOffset[i3 + 2] = bSinPhi * Math.sin(bTheta) * bDist * 0.7;
+        // Precompute outward radial dispersion vector originating directly from each point on the Apollo Studio logo
+        const ox = t.x;
+        const oy = t.y - 0.28;
+        const oLen = Math.hypot(ox, oy, t.z) || 0.001;
+        const radX = ox / oLen;
+        const radY = oy / oLen;
+        const spreadAngle = Math.random() * Math.PI * 2;
+        const rawDirX = radX * 0.88 + Math.cos(spreadAngle) * 0.34;
+        const rawDirY = radY * 0.88 + Math.sin(spreadAngle) * 0.34;
+        const rawDirZ = (Math.random() - 0.42) * 0.9;
+        const dirLen = Math.hypot(rawDirX, rawDirY, rawDirZ) || 1;
+        const uxDisp = rawDirX / dirLen;
+        const uyDisp = rawDirY / dirLen;
+        const uzDisp = rawDirZ / dirLen;
+        const dispDist = 4.2 + Math.random() * 7.8;
+
+        // Store outward displacement delta from the particle's exact logo origin
+        dispersePos[i3] = uxDisp * dispDist;
+        dispersePos[i3 + 1] = uyDisp * dispDist;
+        dispersePos[i3 + 2] = uzDisp * dispDist;
+
+        burstOffset[i3] = uxDisp * (2.4 + Math.random() * 3.4);
+        burstOffset[i3 + 1] = uyDisp * (2.4 + Math.random() * 3.4);
+        burstOffset[i3 + 2] = uzDisp * (1.8 + Math.random() * 2.6);
 
         currentColors[i3] = sphereColors[i3];
         currentColors[i3 + 1] = sphereColors[i3 + 1];
@@ -774,15 +486,6 @@ export const ApolloSplashLoader: React.FC<ApolloSplashLoaderProps> = ({
         delays[i] = Math.random() * 0.34;
         phases[i] = Math.random() * Math.PI * 2;
       }
-
-      fillHeroSkeletonTargets(
-        heroPos,
-        heroBrightness,
-        count,
-        currentWidth,
-        currentHeight,
-        camera.position.z
-      );
 
       particleGeo = new THREE.BufferGeometry();
       const posAttr = new THREE.BufferAttribute(currentPos, 3);
@@ -858,14 +561,6 @@ export const ApolloSplashLoader: React.FC<ApolloSplashLoaderProps> = ({
         camera.position.z = getResponsiveCamZ(currentWidth, currentHeight);
         camera.updateProjectionMatrix();
         renderer.setSize(currentWidth, currentHeight);
-        fillHeroSkeletonTargets(
-          heroPos,
-          heroBrightness,
-          count,
-          currentWidth,
-          currentHeight,
-          camera.position.z
-        );
         if (particleMat) {
           particleMat.size = currentWidth < 640 ? 0.056 : 0.048;
         }
@@ -919,39 +614,29 @@ export const ApolloSplashLoader: React.FC<ApolloSplashLoaderProps> = ({
         const skipRaw =
           skipStart !== null ? THREE.MathUtils.clamp((now - skipStart) / SKIP_FADE_MS, 0, 1) : 0;
         const skipEased = easeOutCubic(skipRaw);
-        const exitElapsed = exitStart !== null ? now - exitStart : 0;
-        const exitRaw = exitStart !== null ? THREE.MathUtils.clamp(exitElapsed / HERO_MORPH_MS, 0, 1) : 0;
-        const exitEased = easeInOutCubic(exitRaw);
+        const exitRaw =
+          exitStart !== null
+            ? THREE.MathUtils.clamp((now - exitStart) / EXIT_DISPERSE_MS, 0, 1)
+            : 0;
+        const exitEased = easeOutCubic(exitRaw);
         const morphRaw = THREE.MathUtils.clamp(
           (elapsedMs - SPHERE_HOLD_MS) / MORPH_DURATION_MS,
           0,
           1
         );
 
-        // Snapshot live particle positions & colors when skip triggers so there is zero hard cut
+        // Snapshot live particle positions & colors when skip triggers so particles disperse straight from their current logo/sphere pose
         if (skipStart !== null && !skipOriginCaptured) {
           skipOriginCaptured = true;
           skipFromPos.set(currentPos);
           skipFromColors.set(currentColors);
-          currentRotY = nearestAngleZero(currentRotY);
-          currentRotX = nearestAngleZero(currentRotX);
-          autoRotY = 0;
-          dragRotY = 0;
-          dragRotX = 0;
-          targetRotY = 0;
-          targetRotX = 0;
         }
 
-        // Snap current rotation to shortest equivalent angle around 0 when exit starts
+        // Snapshot live positions & colors when autoplay dispersion begins so particles originate directly from the logo strokes
         if (exitStart !== null && skipStart === null && !exitOriginCaptured) {
           exitOriginCaptured = true;
-          currentRotY = nearestAngleZero(currentRotY);
-          currentRotX = nearestAngleZero(currentRotX);
-          autoRotY = 0;
-          dragRotY = 0;
-          dragRotX = 0;
-          targetRotY = 0;
-          targetRotX = 0;
+          skipFromPos.set(currentPos);
+          skipFromColors.set(currentColors);
         }
 
         if (exitStart === null && skipStart === null && elapsedMs >= AUTO_EXIT_START_MS) {
@@ -967,52 +652,39 @@ export const ApolloSplashLoader: React.FC<ApolloSplashLoaderProps> = ({
           const phase = phases[i];
 
           if (skipStart !== null) {
-            // Accelerated graceful dissolve: glide gently upward/outward into the rising Hero
+            // Accelerated graceful dissolve radiating directly out from current particle origin
             const inv = 1 - skipEased;
-            currentPos[i3] = skipFromPos[i3] + burstOffset[i3] * skipEased * 0.52;
-            currentPos[i3 + 1] =
-              skipFromPos[i3 + 1] + skipEased * 0.65 + burstOffset[i3 + 1] * skipEased * 0.25;
-            currentPos[i3 + 2] = skipFromPos[i3 + 2] + burstOffset[i3 + 2] * skipEased * 0.35;
+            currentPos[i3] = skipFromPos[i3] + burstOffset[i3] * skipEased;
+            currentPos[i3 + 1] = skipFromPos[i3 + 1] + burstOffset[i3 + 1] * skipEased;
+            currentPos[i3 + 2] = skipFromPos[i3 + 2] + burstOffset[i3 + 2] * skipEased;
 
             currentColors[i3] = skipFromColors[i3] * inv;
             currentColors[i3 + 1] = skipFromColors[i3 + 1] * inv;
             currentColors[i3 + 2] = skipFromColors[i3 + 2] * inv;
           } else if (exitStart !== null) {
-            // Staggered disperse-and-reassemble wave from Apollo logo -> minimalist Hero skeleton
+            // Pure outward 3D stardust dispersion originating directly from each stroke of the Apollo Studio logo
             const localExit = THREE.MathUtils.clamp(
-              (exitRaw - delays[i] * 0.32) / (1 - delays[i] * 0.32),
+              (exitRaw - delays[i] * 0.34) / (1 - delays[i] * 0.34),
               0,
               1
             );
-            const eased = easeInOutCubic(localExit);
-            const inv = 1 - eased;
+            const easedOut = easeOutCubic(localExit);
 
-            // Mid-flight outward dispersion arc (0 at logo, peak mid-flight, 0 when locked on skeleton)
-            const arc = Math.sin(localExit * Math.PI);
-            const hx = heroPos[i3];
-            const hy = heroPos[i3 + 1];
-            const hz = heroPos[i3 + 2];
-
-            // Very subtle living skeleton shimmer & breathing drift once settled
-            const driftAmp = 0.008 * eased;
             currentPos[i3] =
-              targetPos[i3] * inv +
-              hx * eased +
-              burstOffset[i3] * arc +
-              Math.sin(tSec * 1.8 + phase) * driftAmp;
+              skipFromPos[i3] +
+              dispersePos[i3] * easedOut +
+              Math.sin(tSec * 2.2 + phase) * 0.14 * easedOut;
             currentPos[i3 + 1] =
-              targetPos[i3 + 1] * inv +
-              hy * eased +
-              burstOffset[i3 + 1] * arc +
-              Math.cos(tSec * 1.4 + phase) * driftAmp;
-            currentPos[i3 + 2] = targetPos[i3 + 2] * inv + hz * eased + burstOffset[i3 + 2] * arc;
+              skipFromPos[i3 + 1] +
+              dispersePos[i3 + 1] * easedOut +
+              Math.cos(tSec * 1.9 + phase) * 0.14 * easedOut;
+            currentPos[i3 + 2] = skipFromPos[i3 + 2] + dispersePos[i3 + 2] * easedOut;
 
-            // Pure steady particle outline color (no shimmer sweep wave)
-            const b = Math.min(1.0, inv * 0.94 + eased * heroBrightness[i]);
-
-            currentColors[i3] = brandAmber.r * b;
-            currentColors[i3 + 1] = brandAmber.g * b;
-            currentColors[i3 + 2] = brandAmber.b * b;
+            // Stay crisp #fbbf24 while peeling off the logo, fading softly in the final 35%
+            const fadeGlow = localExit < 0.65 ? 1.0 : Math.max(0, 1 - (localExit - 0.65) / 0.35);
+            currentColors[i3] = logoColors[i3] * fadeGlow;
+            currentColors[i3 + 1] = logoColors[i3 + 1] * fadeGlow;
+            currentColors[i3 + 2] = logoColors[i3 + 2] * fadeGlow;
           } else {
             const ux = sphereUnit[i3];
             const uy = sphereUnit[i3 + 1];
@@ -1070,21 +742,21 @@ export const ApolloSplashLoader: React.FC<ApolloSplashLoaderProps> = ({
         posAttr.needsUpdate = true;
         colAttr.needsUpdate = true;
 
-        // Crisp fine wireframe dots once assembled into the Hero skeleton
         const sizeProgress = easeInOutCubic(morphRaw);
         const baseSize = currentWidth < 640 ? 0.062 : 0.054;
         const logoSize = currentWidth < 640 ? 0.072 : 0.064;
-        const skeletonSize = currentWidth < 640 ? 0.054 : 0.044;
         if (skipStart !== null) {
           particleMat!.size = (currentWidth < 640 ? 0.056 : 0.048) * (1 - skipEased * 0.35);
           particleMat!.opacity = Math.max(0, 0.96 * (1 - skipEased));
         } else if (exitStart !== null) {
-          particleMat!.size = logoSize + (skeletonSize - logoSize) * easeOutCubic(exitRaw);
+          particleMat!.size = logoSize * (1 - exitEased * 0.16);
+          particleMat!.opacity = 0.96;
         } else {
           particleMat!.size = baseSize + (logoSize - baseSize) * sizeProgress;
+          particleMat!.opacity = 0.96;
         }
 
-        // Smoothly rotate the formed Apollo Studio logo ~15 degrees automatically
+        // Smoothly rotate the formed Apollo Studio logo ~30 degrees automatically
         if (morphRaw >= 1 && !isDragging && exitStart === null && skipStart === null) {
           const logoHoldP = THREE.MathUtils.clamp(
             (elapsedMs - (SPHERE_HOLD_MS + MORPH_DURATION_MS)) / LOGO_HOLD_MS,
@@ -1094,22 +766,19 @@ export const ApolloSplashLoader: React.FC<ApolloSplashLoaderProps> = ({
           autoRotY = LOGO_TARGET_ROT_Y * easeInOutCubic(logoHoldP);
         }
 
-        // Smoothly settle rotation straight face-on (0,0) as the Hero skeleton forms or skips
-        const settling = exitStart !== null || skipStart !== null;
-        const desiredY = settling
-          ? 0
-          : targetRotY + dragRotY + autoRotY + (morphRaw >= 1 ? 0 : Math.sin(tSec * 0.9) * 0.12);
-        const desiredX = settling
-          ? 0
-          : targetRotX +
+        // Hold current rotation cleanly during dispersion & skip so particles radiate directly out from the logo pose
+        if (exitStart === null && skipStart === null) {
+          const desiredY =
+            targetRotY + dragRotY + autoRotY + (morphRaw >= 1 ? 0 : Math.sin(tSec * 0.9) * 0.12);
+          const desiredX =
+            targetRotX +
             dragRotX +
             (morphRaw >= 1 ? Math.sin(tSec * 0.55) * 0.06 : Math.cos(tSec * 0.75) * 0.08);
-        const rotLerp = settling ? 1 - Math.exp(-6.5 * dt) : 0.08;
-        currentRotY += (desiredY - currentRotY) * rotLerp;
-        currentRotX += (desiredX - currentRotX) * rotLerp;
-        const rotScale = skipStart !== null ? 1 - skipEased : exitStart !== null ? 1 - exitEased : 1;
-        rootGroup.rotation.y = currentRotY * rotScale;
-        rootGroup.rotation.x = currentRotX * rotScale;
+          currentRotY += (desiredY - currentRotY) * 0.08;
+          currentRotX += (desiredX - currentRotX) * 0.08;
+        }
+        rootGroup.rotation.y = currentRotY;
+        rootGroup.rotation.x = currentRotX;
 
         activeRenderer.render(scene, camera);
 
