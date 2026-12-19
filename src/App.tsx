@@ -264,6 +264,11 @@ export default function App() {
   const [customSubmitted, setCustomSubmitted] = useState(false);
   const [scrolledIntoLight, setScrolledIntoLight] = useState(false);
   const [showSplash, setShowSplash] = useState(true);
+  const [heroRevealed, setHeroRevealed] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      : false
+  );
 
   useEffect(() => {
     const handleScroll = () => {
@@ -460,7 +465,13 @@ export default function App() {
       }`}
     >
       {showSplash && (
-        <ApolloSplashLoader onComplete={() => setShowSplash(false)} />
+        <ApolloSplashLoader
+          onRevealStart={() => setHeroRevealed(true)}
+          onComplete={() => {
+            setHeroRevealed(true);
+            setShowSplash(false);
+          }}
+        />
       )}
       <LiquidGlassFilterRegistry />
 
@@ -744,7 +755,15 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      <main>
+      <main
+        className={
+          showSplash
+            ? `transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
+                heroRevealed ? 'translate-y-0 opacity-100' : 'translate-y-7 opacity-95'
+              }`
+            : ''
+        }
+      >
         {activePage === 'portfolio' ? (
           <PortfolioPage
             onBackHome={() => navigateHomeToRoute('inicio')}
