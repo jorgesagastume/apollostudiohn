@@ -28,6 +28,18 @@ function easeOutCubic(t: number): number {
   return 1 - Math.pow(1 - t, 3);
 }
 
+function easeInQuad(t: number): number {
+  return t * t;
+}
+
+/**
+ * Monotonic spin curve keeping angular velocity smoothly positive at the handoff
+ * into the spin-synchronized dispersion vortex.
+ */
+function spinHoldCurve(t: number): number {
+  return 0.42 * t + 0.58 * easeInOutCubic(t);
+}
+
 /**
  * Shortest angular distance so skip/exit transitions settle smoothly without spinning back full turns.
  */
@@ -375,12 +387,24 @@ export const ApolloSplashLoader: React.FC<ApolloSplashLoaderProps> = ({
       const dispersePos = new Float32Array(count * 3);
       const burstOffset = new Float32Array(count * 3);
 
+      // Spin-synchronized vortex dispersion buffers
+      const radialExpand = new Float32Array(count);
+      const verticalLift = new Float32Array(count);
+      const swirlRate = new Float32Array(count);
+      const peelDelay = new Float32Array(count);
+
       const currentPos = new Float32Array(count * 3);
       const currentColors = new Float32Array(count * 3);
       const skipFromPos = new Float32Array(count * 3);
       const skipFromColors = new Float32Array(count * 3);
       const delays = new Float32Array(count);
       const phases = new Float32Array(count);
+
+      let maxRadiusXZ = 0.001;
+      for (let i = 0; i < count; i++) {
+        const rx = Math.hypot(targets[i].x, targets[i].z);
+        if (rx > maxRadiusXZ) maxRadiusXZ = rx;
+      }
 
       const hotspotA = new THREE.Vector3(0.42, -0.78, 0.46).normalize();
       const hotspotB = new THREE.Vector3(-0.35, 0.48, 0.8).normalize();
@@ -479,6 +503,18 @@ export const ApolloSplashLoader: React.FC<ApolloSplashLoaderProps> = ({
         burstOffset[i3 + 1] = uyDisp * (2.4 + Math.random() * 3.4);
         burstOffset[i3 + 2] = uzDisp * (1.8 + Math.random() * 2.6);
 
+        // Spin-synchronized centrifugal vortex parameters matching rootGroup's +Y spin direction
+        const rNorm = THREE.MathUtils.clamp(Math.hypot(t.x, t.z) / maxRadiusXZ, 0, 1);
+        const xNorm = THREE.MathUtils.clamp((t.x / maxRadiusXZ + 1) * 0.5, 0, 1);
+        peelDelay[i] = THREE.MathUtils.clamp(
+          (1 - rNorm) * 0.24 + (1 - xNorm) * 0.1 + Math.random() * 0.12,
+          0,
+          0.42
+        );
+        radialExpand[i] = 1.65 + rNorm * 3.8 + Math.random() * 2.1;
+        verticalLift[i] = oy * (0.45 + Math.random() * 0.55) + (Math.random() - 0.5) * 0.85;
+        swirlRate[i] = THREE.MathUtils.degToRad(14 + rNorm * 22 + Math.random() * 14);
+
         currentColors[i3] = sphereColors[i3];
         currentColors[i3 + 1] = sphereColors[i3 + 1];
         currentColors[i3 + 2] = sphereColors[i3 + 2];
@@ -511,6 +547,9 @@ export const ApolloSplashLoader: React.FC<ApolloSplashLoaderProps> = ({
       let targetRotX = 0;
       let currentRotY = 0;
       let currentRotX = 0;
+      let prevRotY = 0;
+      let liveSpinVelY = THREE.MathUtils.degToRad(18);
+      let exitSpinVelY = 0;
       let isDragging = false;
       let dragStartX = 0;
       let dragStartY = 0;
@@ -625,18 +664,19 @@ export const ApolloSplashLoader: React.FC<ApolloSplashLoaderProps> = ({
           1
         );
 
-        // Snapshot live particle positions & colors when skip triggers so particles disperse straight from their current logo/sphere pose
+        // Snapshot live particle positions, colors & angular velocity for a seamless spin-to-dispersion handoff
         if (skipStart !== null && !skipOriginCaptured) {
           skipOriginCaptured = true;
           skipFromPos.set(currentPos);
           skipFromColors.set(currentColors);
+          exitSpinVelY = Math.max(THREE.MathUtils.degToRad(18), liveSpinVelY * 0.72);
         }
 
-        // Snapshot live positions & colors when autoplay dispersion begins so particles originate directly from the logo strokes
         if (exitStart !== null && skipStart === null && !exitOriginCaptured) {
           exitOriginCaptured = true;
           skipFromPos.set(currentPos);
           skipFromColors.set(currentColors);
+          exitSpinVelY = Math.max(THREE.MathUtils.degToRad(10), liveSpinVelY * 0.55);
         }
 
         if (exitStart === null && skipStart === null && elapsedMs >= AUTO_EXIT_START_MS) {
@@ -646,45 +686,64 @@ export const ApolloSplashLoader: React.FC<ApolloSplashLoaderProps> = ({
         const sphereSpin = tSec * 0.88 * (1 - easeInOutCubic(morphRaw));
         const spinCos = Math.cos(sphereSpin);
         const spinSin = Math.sin(sphereSpin);
+        const isSkippingNow = skipStart !== null;
+        const isExitingNow = exitStart !== null && !isSkippingNow;
 
         for (let i = 0; i < count; i++) {
           const i3 = i * 3;
           const phase = phases[i];
 
-          if (skipStart !== null) {
-            // Accelerated graceful dissolve radiating directly out from current particle origin
-            const inv = 1 - skipEased;
-            currentPos[i3] = skipFromPos[i3] + burstOffset[i3] * skipEased;
-            currentPos[i3 + 1] = skipFromPos[i3 + 1] + burstOffset[i3 + 1] * skipEased;
-            currentPos[i3 + 2] = skipFromPos[i3 + 2] + burstOffset[i3 + 2] * skipEased;
-
-            currentColors[i3] = skipFromColors[i3] * inv;
-            currentColors[i3 + 1] = skipFromColors[i3 + 1] * inv;
-            currentColors[i3 + 2] = skipFromColors[i3 + 2] * inv;
-          } else if (exitStart !== null) {
-            // Pure outward 3D stardust dispersion originating directly from each stroke of the Apollo Studio logo
+          if (isSkippingNow || isExitingNow) {
+            const delay = isSkippingNow ? peelDelay[i] * 0.25 : peelDelay[i];
+            const rawProgress = isSkippingNow ? skipRaw : exitRaw;
             const localExit = THREE.MathUtils.clamp(
-              (exitRaw - delays[i] * 0.34) / (1 - delays[i] * 0.34),
+              (rawProgress - delay) / (1 - delay),
               0,
               1
             );
             const easedOut = easeOutCubic(localExit);
+            const spiralCurve = easeInQuad(localExit);
 
-            currentPos[i3] =
-              skipFromPos[i3] +
-              dispersePos[i3] * easedOut +
-              Math.sin(tSec * 2.2 + phase) * 0.14 * easedOut;
+            const ox = skipFromPos[i3];
+            const oy = skipFromPos[i3 + 1];
+            const oz = skipFromPos[i3 + 2];
+
+            // Centrifugal radial expansion away from the Y spin axis
+            const rXZ = Math.hypot(ox, oz) || 0.001;
+            const unitRX = ox / rXZ;
+            const unitRZ = oz / rXZ;
+            const pushDist = (isSkippingNow ? radialExpand[i] * 0.85 : radialExpand[i]) * easedOut;
+
+            const expandedX = ox + unitRX * pushDist;
+            const expandedZ = oz + unitRZ * pushDist;
+
+            // Curl particles around Y in the exact same +Y direction as rootGroup.rotation.y
+            const swirlAngle = (isSkippingNow ? swirlRate[i] * 0.72 : swirlRate[i]) * spiralCurve;
+            const cosS = Math.cos(swirlAngle);
+            const sinS = Math.sin(swirlAngle);
+
+            const flutter = Math.sin(tSec * 2.4 + phase) * 0.09 * easedOut;
+            currentPos[i3] = expandedX * cosS + expandedZ * sinS + flutter;
             currentPos[i3 + 1] =
-              skipFromPos[i3 + 1] +
-              dispersePos[i3 + 1] * easedOut +
-              Math.cos(tSec * 1.9 + phase) * 0.14 * easedOut;
-            currentPos[i3 + 2] = skipFromPos[i3 + 2] + dispersePos[i3 + 2] * easedOut;
+              oy + verticalLift[i] * easedOut + Math.cos(tSec * 2.0 + phase) * 0.09 * easedOut;
+            currentPos[i3 + 2] = -expandedX * sinS + expandedZ * cosS;
 
-            // Stay crisp #fbbf24 while peeling off the logo, fading softly in the final 35%
-            const fadeGlow = localExit < 0.65 ? 1.0 : Math.max(0, 1 - (localExit - 0.65) / 0.35);
-            currentColors[i3] = logoColors[i3] * fadeGlow;
-            currentColors[i3 + 1] = logoColors[i3 + 1] * fadeGlow;
-            currentColors[i3 + 2] = logoColors[i3 + 2] * fadeGlow;
+            if (isSkippingNow) {
+              const inv = 1 - skipEased;
+              currentColors[i3] = skipFromColors[i3] * inv;
+              currentColors[i3 + 1] = skipFromColors[i3 + 1] * inv;
+              currentColors[i3 + 2] = skipFromColors[i3 + 2] * inv;
+            } else {
+              // Brief golden release flare, then graceful fade along the spiral tail
+              const flare =
+                localExit < 0.22 ? 1.0 + Math.sin((localExit / 0.22) * Math.PI) * 0.14 : 1.0;
+              const fadeGlow =
+                localExit < 0.5 ? 1.0 : Math.max(0, 1 - (localExit - 0.5) / 0.5);
+              const intensity = flare * fadeGlow;
+              currentColors[i3] = logoColors[i3] * intensity;
+              currentColors[i3 + 1] = logoColors[i3 + 1] * intensity;
+              currentColors[i3 + 2] = logoColors[i3 + 2] * intensity;
+            }
           } else {
             const ux = sphereUnit[i3];
             const uy = sphereUnit[i3 + 1];
@@ -756,26 +815,36 @@ export const ApolloSplashLoader: React.FC<ApolloSplashLoaderProps> = ({
           particleMat!.opacity = 0.96;
         }
 
-        // Smoothly rotate the formed Apollo Studio logo ~45 degrees automatically
-        if (morphRaw >= 1 && !isDragging && exitStart === null && skipStart === null) {
+        // Smoothly rotate the formed Apollo Studio logo ~45 degrees with positive handoff velocity
+        if (morphRaw >= 1 && !isDragging && !isExitingNow && !isSkippingNow) {
           const logoHoldP = THREE.MathUtils.clamp(
             (elapsedMs - (SPHERE_HOLD_MS + MORPH_DURATION_MS)) / LOGO_HOLD_MS,
             0,
             1
           );
-          autoRotY = LOGO_TARGET_ROT_Y * easeInOutCubic(logoHoldP);
+          autoRotY = LOGO_TARGET_ROT_Y * spinHoldCurve(logoHoldP);
         }
 
-        // Hold current rotation cleanly during dispersion & skip so particles radiate directly out from the logo pose
-        if (exitStart === null && skipStart === null) {
+        // Gently coast the logo's spin down during dispersion & skip
+        if (isExitingNow || isSkippingNow) {
+          const activeRaw = isSkippingNow ? skipRaw : exitRaw;
+          const coastFactor = Math.max(0.18, 1.0 - 0.82 * easeOutCubic(activeRaw));
+          currentRotY += exitSpinVelY * coastFactor * dt;
+          currentRotX = THREE.MathUtils.damp(currentRotX, targetRotX * 0.4, 2.2, dt);
+        } else {
           const desiredY =
             targetRotY + dragRotY + autoRotY + (morphRaw >= 1 ? 0 : Math.sin(tSec * 0.9) * 0.12);
           const desiredX =
             targetRotX +
             dragRotX +
             (morphRaw >= 1 ? Math.sin(tSec * 0.55) * 0.06 : Math.cos(tSec * 0.75) * 0.08);
-          currentRotY += (desiredY - currentRotY) * 0.08;
-          currentRotX += (desiredX - currentRotX) * 0.08;
+          prevRotY = currentRotY;
+          currentRotY = THREE.MathUtils.damp(currentRotY, desiredY, 5.2, dt);
+          currentRotX = THREE.MathUtils.damp(currentRotX, desiredX, 5.2, dt);
+          const instVel = (currentRotY - prevRotY) / dt;
+          if (instVel > 0) {
+            liveSpinVelY = THREE.MathUtils.damp(liveSpinVelY, instVel, 8.0, dt);
+          }
         }
         rootGroup.rotation.y = currentRotY;
         rootGroup.rotation.x = currentRotX;
