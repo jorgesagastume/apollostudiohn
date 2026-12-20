@@ -10,7 +10,7 @@ interface ApolloSplashLoaderProps {
 const SPHERE_HOLD_MS = 1550;
 const MORPH_DURATION_MS = 1850;
 const LOGO_HOLD_MS = 2400;
-const LOGO_TARGET_ROT_Y = THREE.MathUtils.degToRad(30);
+const LOGO_TARGET_ROT_Y = THREE.MathUtils.degToRad(45);
 const AUTO_EXIT_START_MS = SPHERE_HOLD_MS + MORPH_DURATION_MS + LOGO_HOLD_MS;
 const EXIT_DISPERSE_MS = 1850;
 const EXIT_FADE_MS = 600;
@@ -756,7 +756,7 @@ export const ApolloSplashLoader: React.FC<ApolloSplashLoaderProps> = ({
           particleMat!.opacity = 0.96;
         }
 
-        // Smoothly rotate the formed Apollo Studio logo ~30 degrees automatically
+        // Smoothly rotate the formed Apollo Studio logo ~45 degrees automatically
         if (morphRaw >= 1 && !isDragging && exitStart === null && skipStart === null) {
           const logoHoldP = THREE.MathUtils.clamp(
             (elapsedMs - (SPHERE_HOLD_MS + MORPH_DURATION_MS)) / LOGO_HOLD_MS,
