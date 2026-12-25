@@ -13,12 +13,11 @@ interface PortfolioPageProps {
   onQuoteProject: (quoteTypeId?: string) => void;
 }
 
-type FilterKey = 'all' | 'corporativo' | 'ecommerce' | 'amedida';
+type FilterKey = 'all' | 'corporativo' | 'amedida';
 
 const FILTERS: { key: FilterKey; label: string; labelEn: string }[] = [
   { key: 'all', label: 'Todos', labelEn: 'All' },
   { key: 'corporativo', label: 'Corporativo', labelEn: 'Corporate' },
-  { key: 'ecommerce', label: 'E-Commerce', labelEn: 'E-Commerce' },
   { key: 'amedida', label: 'A Medida', labelEn: 'Custom' },
 ];
 
@@ -83,8 +82,8 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
               }`}
             >
               {isEn
-                ? 'Explore a curated selection of digital experiences built to elevate brands, accelerate load speeds, and multiply real conversions.'
-                : 'Explora una selección de experiencias digitales construidas para destacar marcas, acelerar tiempos de carga y multiplicar conversiones reales.'}
+                ? 'Explore our active custom-built websites and web platforms.'
+                : 'Explora nuestros proyectos activos diseñados y desarrollados a medida.'}
             </p>
           </div>
 
@@ -116,22 +115,22 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
         </div>
 
         {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {filteredProjects.map((project) => {
             const override = isEn ? EN_PORTFOLIO_OVERRIDES[project.id] : undefined;
             const category = override?.category ?? project.category;
             const subtitle = override?.subtitle ?? project.subtitle;
             const summary = override?.summary ?? project.summary;
-            const outcomeMetric = override?.outcomeMetric ?? project.outcomeMetric;
+            const statusLabel = override?.statusLabel ?? project.statusLabel;
 
             return (
               <article
                 key={project.id}
                 onClick={() => onSelectProject(project)}
-                className={`group cursor-pointer rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 border ${
+                className={`group float-card cursor-pointer rounded-2xl overflow-hidden flex flex-col justify-between border ${
                   isLight
-                    ? 'bg-white border-zinc-200/90 shadow-[0_12px_30px_rgba(0,0,0,0.05)] hover:border-zinc-300'
-                    : 'bg-[#101013] border-transparent'
+                    ? 'bg-white border-zinc-200/90 hover:border-zinc-300'
+                    : 'bg-[#101013] border-white/[0.08] hover:border-white/20'
                 }`}
               >
                 <div>
@@ -199,7 +198,7 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
                       isLight ? 'text-zinc-800' : 'text-zinc-200'
                     }`}
                   >
-                    {outcomeMetric}
+                    {statusLabel}
                   </span>
 
                   <div className="flex items-center gap-3 shrink-0">
@@ -254,15 +253,15 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
               }`}
             >
               {isEn
-                ? 'Want results like these for your brand?'
-                : '¿Quieres resultados así para tu marca?'}
+                ? 'Want a website or platform for your brand?'
+                : '¿Quieres un sitio web o plataforma para tu marca?'}
             </h2>
             <p
               className={`mt-2 text-sm ${isLight ? 'text-zinc-600' : 'text-zinc-400'}`}
             >
               {isEn
-                ? 'Estimate your project investment in seconds and receive a formal proposal within 24 hours.'
-                : 'Calcula la inversión estimada de tu proyecto en segundos y recibe una propuesta formal en menos de 24 horas.'}
+                ? 'Estimate your project scope and timeline in seconds with our quote calculator.'
+                : 'Calcula el alcance y tiempo estimado de tu proyecto en segundos con nuestro cotizador.'}
             </p>
           </div>
 

@@ -3,8 +3,32 @@ import { ArrowRight } from 'lucide-react';
 import { useLocale } from '../context/LocaleContext';
 import { useTheme } from '../context/ThemeContext';
 import { LiquidGlassButton } from './LiquidGlass';
+import { FloatingCard } from './FloatingCard';
 import { PROCESS_STAGES, SERVICES } from '../data/portfolioData';
 import { EN_PROCESS_STAGES, EN_SERVICES } from '../data/translations';
+import serviceWebImg from '../assets/images/service_web_design_1798069941056.jpg';
+import serviceMobileImg from '../assets/images/service_mobile_apps_1798069942138.jpg';
+import serviceSystemImg from '../assets/images/service_design_systems_1798069942600.jpg';
+import serviceAuditImg from '../assets/images/service_ux_audit_1798069942437.jpg';
+import processBriefingImg from '../assets/images/apollo_proc_briefing_1798084534769.jpg';
+import processDesignImg from '../assets/images/apollo_proc_design_1798084535548.jpg';
+import processDevImg from '../assets/images/apollo_proc_dev_1798084535364.jpg';
+import processLaunchImg from '../assets/images/apollo_proc_launch_1798084537124.jpg';
+import ctaOfficeImg from '../assets/images/cta_executive_office_1798069943583.jpg';
+
+const SERVICE_IMAGES: Record<string, string> = {
+  '01.': serviceWebImg,
+  '02.': serviceMobileImg,
+  '03.': serviceSystemImg,
+  '04.': serviceAuditImg,
+};
+
+const STAGE_IMAGES: Record<string, string> = {
+  '01': processBriefingImg,
+  '02': processDesignImg,
+  '03': processDevImg,
+  '04': processLaunchImg,
+};
 
 interface ServicesSectionProps {
   onSelectQuoteType: (quoteTypeId?: string) => void;
@@ -67,8 +91,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectQuoteT
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {SERVICES.map((service) => {
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-11">
+            {SERVICES.map((service, idx) => {
               const enService = isEn ? EN_SERVICES[service.number] : undefined;
               const tag = enService?.tag ?? service.tag;
               const duration = enService?.duration ?? service.duration;
@@ -76,70 +100,93 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectQuoteT
               const description = enService?.description ?? service.description;
               const highlights = enService?.highlights ?? service.highlights;
               const ctaLabel = enService?.ctaLabel ?? service.ctaLabel;
+              const coverImg = SERVICE_IMAGES[service.number] ?? serviceWebImg;
 
               return (
-                <article
+                <FloatingCard
                   key={service.number}
-                  className={`rounded-[28px] border p-6 sm:p-8 flex flex-col justify-between gap-7 transition-colors ${
+                  as="article"
+                  delayIndex={idx}
+                  tiltStrength={6}
+                  innerClassName={`rounded-[28px] border overflow-hidden flex flex-col justify-between ${
                     isLight
-                      ? 'bg-white border-zinc-200/90 hover:border-zinc-300 shadow-[0_14px_34px_rgba(0,0,0,0.05)]'
-                      : 'bg-gradient-to-br from-[#141418] to-[#0c0c0f] border-white/[0.08] hover:border-white/20 shadow-[0_18px_45px_rgba(0,0,0,0.35)]'
+                      ? 'bg-white border-zinc-200/90 hover:border-zinc-400'
+                      : 'bg-gradient-to-br from-[#16161b] to-[#0c0c0f] border-white/[0.12] hover:border-white/30'
                   }`}
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-4 text-xs">
-                      <span
-                        className={`font-mono tabular-nums font-semibold ${
-                          isLight ? 'text-zinc-700' : 'text-zinc-300'
+                    <div className="relative aspect-[16/9] w-full overflow-hidden bg-zinc-900">
+                      <img
+                        src={coverImg}
+                        alt={title}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className={`absolute inset-x-0 bottom-0 h-16 pointer-events-none ${
+                          isLight
+                            ? 'bg-gradient-to-t from-black/15 to-transparent'
+                            : 'bg-gradient-to-t from-[#121216] to-transparent'
                         }`}
-                      >
-                        {service.number} {tag}
-                      </span>
-                      <span
-                        className={`font-mono tabular-nums shrink-0 ${
-                          isLight ? 'text-zinc-500' : 'text-zinc-400'
-                        }`}
-                      >
-                        {duration}
-                      </span>
+                      />
                     </div>
 
-                    <h3
-                      className={`mt-4 text-xl sm:text-2xl font-bold tracking-tight ${
-                        isLight ? 'text-zinc-950' : 'text-white'
-                      }`}
-                    >
-                      {title}
-                    </h3>
-                    <p
-                      className={`mt-2.5 text-sm leading-relaxed ${
-                        isLight ? 'text-zinc-600' : 'text-zinc-300'
-                      }`}
-                    >
-                      {description}
-                    </p>
-
-                    <ul className="mt-5 space-y-2">
-                      {highlights.slice(0, 3).map((item) => (
-                        <li
-                          key={item}
-                          className={`flex items-start gap-2.5 text-xs sm:text-[13px] leading-relaxed ${
+                    <div className="p-6 sm:p-8 pb-5">
+                      <div className="flex items-center justify-between gap-4 text-xs">
+                        <span
+                          className={`font-mono tabular-nums font-semibold ${
                             isLight ? 'text-zinc-700' : 'text-zinc-300'
                           }`}
                         >
-                          <span
-                            className={`shrink-0 ${isLight ? 'text-zinc-400' : 'text-zinc-500'}`}
-                            aria-hidden="true"
+                          {service.number} {tag}
+                        </span>
+                        <span
+                          className={`font-mono tabular-nums shrink-0 ${
+                            isLight ? 'text-zinc-500' : 'text-zinc-400'
+                          }`}
+                        >
+                          {duration}
+                        </span>
+                      </div>
+
+                      <h3
+                        className={`mt-4 text-xl sm:text-2xl font-bold tracking-tight ${
+                          isLight ? 'text-zinc-950' : 'text-white'
+                        }`}
+                      >
+                        {title}
+                      </h3>
+                      <p
+                        className={`mt-2.5 text-sm leading-relaxed ${
+                          isLight ? 'text-zinc-600' : 'text-zinc-300'
+                        }`}
+                      >
+                        {description}
+                      </p>
+
+                      <ul className="mt-5 space-y-2">
+                        {highlights.slice(0, 3).map((item) => (
+                          <li
+                            key={item}
+                            className={`flex items-start gap-2.5 text-xs sm:text-[13px] leading-relaxed ${
+                              isLight ? 'text-zinc-700' : 'text-zinc-300'
+                            }`}
                           >
-                            —
-                          </span>
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
+                            <span
+                              className={`shrink-0 ${isLight ? 'text-zinc-400' : 'text-zinc-500'}`}
+                              aria-hidden="true"
+                            >
+                              —
+                            </span>
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
 
-                  <div className="pt-2">
+                  <div className="px-6 sm:px-8 pb-6 sm:pb-8 pt-2">
                     <LiquidGlassButton
                       type="button"
                       enabled={!isLight}
@@ -154,7 +201,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectQuoteT
                       <ArrowRight className="h-3.5 w-3.5" />
                     </LiquidGlassButton>
                   </div>
-                </article>
+                </FloatingCard>
               );
             })}
           </div>
@@ -259,20 +306,42 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectQuoteT
             </div>
 
             {/* Active Stage Detail Card */}
-            <div
-              className={`lg:col-span-7 rounded-[28px] border p-6 sm:p-9 flex flex-col justify-between gap-6 ${
+            <FloatingCard
+              className="lg:col-span-7"
+              delayIndex={1}
+              tiltStrength={5}
+              innerClassName={`rounded-[28px] border overflow-hidden flex flex-col justify-between ${
                 isLight
-                  ? 'bg-white border-zinc-200/90 shadow-[0_16px_40px_rgba(0,0,0,0.06)]'
-                  : 'bg-gradient-to-br from-[#141418] to-[#0c0c0f] border-white/[0.08] shadow-[0_18px_45px_rgba(0,0,0,0.35)]'
+                  ? 'bg-white border-zinc-200/90'
+                  : 'bg-gradient-to-br from-[#16161b] to-[#0c0c0f] border-white/[0.12]'
               }`}
             >
-              <div>
-                <div className="flex items-center justify-between gap-3">
-                  <p
-                    className={`font-mono tabular-nums text-xs ${
-                      isLight ? 'text-zinc-500' : 'text-zinc-400'
-                    }`}
-                  >
+              <div className="relative h-44 sm:h-52 w-full overflow-hidden bg-zinc-900">
+                <img
+                  key={activeStage.id}
+                  src={STAGE_IMAGES[activeStage.id] ?? processBriefingImg}
+                  alt={translatedStage?.title ?? activeStage.title}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-opacity duration-300"
+                />
+                <div
+                  aria-hidden="true"
+                  className={`absolute inset-x-0 bottom-0 h-16 pointer-events-none ${
+                    isLight
+                      ? 'bg-gradient-to-t from-black/15 to-transparent'
+                      : 'bg-gradient-to-t from-[#131317] to-transparent'
+                  }`}
+                />
+              </div>
+
+              <div className="p-6 sm:p-9 flex flex-col justify-between gap-6 flex-1">
+                <div>
+                  <div className="flex items-center justify-between gap-3">
+                    <p
+                      className={`font-mono tabular-nums text-xs ${
+                        isLight ? 'text-zinc-500' : 'text-zinc-400'
+                      }`}
+                    >
                     {isEn ? 'Step' : 'Paso'} {activeStageIndex + 1} / 4 ·{' '}
                     {translatedStage?.duration ?? activeStage.duration}
                   </p>
@@ -377,61 +446,58 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectQuoteT
                   </button>
                 </div>
               </div>
-            </div>
+              </div>
+            </FloatingCard>
           </div>
         </div>
 
-        {/* Disponible para nuevos proyectos — CTA Banner */}
-        <div
-          className={`rounded-[32px] border p-7 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 ${
-            isLight
-              ? 'bg-white border-zinc-200/90 shadow-[0_16px_42px_rgba(0,0,0,0.06)]'
-              : 'bg-gradient-to-r from-[#141418] via-[#111115] to-[#0c0c0f] border-white/[0.09] shadow-[0_20px_50px_rgba(0,0,0,0.4)]'
+        {/* Disponible para nuevos proyectos — Executive Photo CTA Banner */}
+        <FloatingCard
+          delayIndex={2}
+          amberGlow
+          tiltStrength={3}
+          innerClassName={`relative rounded-[32px] border overflow-hidden p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 ${
+            isLight ? 'border-zinc-200/90' : 'border-amber-400/25'
           }`}
         >
-          <div>
-            <p
-              className={`text-xs uppercase tracking-[0.18em] font-semibold ${
-                isLight ? 'text-zinc-500' : 'text-zinc-400'
-              }`}
-            >
+          <img
+            src={ctaOfficeImg}
+            alt={isEn ? 'Apollo Studio executive corridor' : 'Espacio ejecutivo de Apollo Studio'}
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-r from-[#080809]/92 via-[#080809]/78 to-[#080809]/45"
+          />
+
+          <div className="relative z-10 max-w-xl">
+            <p className="text-xs uppercase tracking-[0.18em] font-semibold text-amber-300/90">
               {isEn ? 'Available for new projects' : 'Disponible para nuevos proyectos'}
             </p>
-            <h3
-              className={`mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight ${
-                isLight ? 'text-zinc-950' : 'text-white'
-              }`}
-            >
+            <h3 className="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
               {isEn
                 ? 'Ready for your custom project?'
                 : '¿Listo para tu proyecto a medida?'}
             </h3>
-            <p
-              className={`mt-2 text-sm sm:text-base ${
-                isLight ? 'text-zinc-600' : 'text-zinc-300'
-              }`}
-            >
+            <p className="mt-2 text-sm sm:text-base text-zinc-300">
               {isEn
-                ? 'Build your scope freely with no rigid bundles or monthly fees.'
-                : 'Arma tu alcance libremente sin paquetes ni mensualidades.'}
+                ? 'Quote only what your business needs, with zero mandatory monthly fees.'
+                : 'Cotiza exactamente lo que tu negocio necesita, sin mensualidades obligatorias.'}
             </p>
           </div>
 
-          <div className="shrink-0">
+          <div className="relative z-10 shrink-0">
             <LiquidGlassButton
               type="button"
-              enabled={!isLight}
+              enabled={true}
               onClick={() => onSelectQuoteType('amedida')}
-              className={`inline-flex items-center justify-center rounded-full px-6 py-3 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
-                isLight
-                  ? 'border border-zinc-950 bg-zinc-950 text-white hover:bg-zinc-800'
-                  : 'text-white'
-              }`}
+              className="inline-flex items-center justify-center rounded-full px-6 py-3 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer text-white"
             >
               {isEn ? 'Custom quote' : 'Cotizar a medida'}
             </LiquidGlassButton>
           </div>
-        </div>
+        </FloatingCard>
       </div>
     </section>
   );

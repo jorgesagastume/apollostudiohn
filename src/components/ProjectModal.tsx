@@ -54,12 +54,18 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
   const override = isEn ? EN_PORTFOLIO_OVERRIDES[project.id] : undefined;
   const displayCategory = override?.category ?? project.category;
   const displaySubtitle = override?.subtitle ?? project.subtitle;
+  const displaySummary = override?.summary ?? project.summary;
+  const displayStatusLabel = override?.statusLabel ?? project.statusLabel;
+  const displayDeliverables = override?.deliverables ?? project.deliverables;
+  const displayFeatures = override?.keyFeatures ?? project.keyFeatures;
+  const displayProblem = override?.problemDetailed ?? project.problemDetailed;
+  const displaySolution = override?.solutionDetailed ?? project.solutionDetailed;
 
   return (
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={isEn ? `Case study: ${project.title}` : `Caso de estudio: ${project.title}`}
+      aria-label={isEn ? `Project details: ${project.title}` : `Detalle del proyecto: ${project.title}`}
       className={`fixed inset-0 z-50 flex items-center justify-center backdrop-blur-md p-3 sm:p-6 ${
         isLight ? 'bg-zinc-950/45' : 'bg-black/85'
       }`}
@@ -194,8 +200,8 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
                 ) : (
-                  <span className="font-mono tabular-nums text-zinc-500">
-                    {isEn ? `Load: ${project.loadTime}` : `Carga: ${project.loadTime}`}
+                  <span className="font-mono text-zinc-500">
+                    {displayStatusLabel}
                   </span>
                 )}
               </div>
@@ -210,239 +216,80 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
             </div>
           </div>
 
-          {/* Quick Metrics Bar */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            {project.metrics.map((metric) => (
-              <div
-                key={metric.label}
-                className={`rounded-xl p-4 flex flex-col justify-between gap-1.5 border ${
-                  isLight
-                    ? 'bg-white border-zinc-200/90 shadow-xs'
-                    : 'bg-[#15151a] border-transparent'
-                }`}
-              >
+          {/* Quick Metrics Bar (only when verified metrics exist) */}
+          {project.metrics && project.metrics.length > 0 && (
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              {project.metrics.map((metric) => (
                 <div
-                  className={`flex items-center justify-between text-xs ${
-                    isLight ? 'text-zinc-500' : 'text-zinc-400'
-                  }`}
-                >
-                  <span>{metric.label}</span>
-                  <TrendingUp className="h-3.5 w-3.5 text-amber-400" />
-                </div>
-                <div className="text-2xl sm:text-3xl font-bold font-mono tracking-tight text-amber-400">
-                  {metric.value}
-                </div>
-                <p
-                  className={`text-[11px] leading-snug ${
-                    isLight ? 'text-zinc-600' : 'text-zinc-400'
-                  }`}
-                >
-                  {metric.detail}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          {/* Section: El Problema Detallado */}
-          <div
-            className={`rounded-2xl p-5 sm:p-7 space-y-4 border ${
-              isLight
-                ? 'bg-white border-zinc-200/90'
-                : 'bg-[#15151a] border-transparent'
-            }`}
-          >
-            <div
-              className={`flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] ${
-                isLight ? 'text-rose-600' : 'text-rose-400'
-              }`}
-            >
-              <AlertCircle className="h-4 w-4" />
-              <span>
-                {isEn ? 'The Challenge & Detailed Problem' : 'El Desafío & Problema Detallado'}
-              </span>
-            </div>
-
-            <div>
-              <h3
-                className={`text-lg sm:text-xl font-semibold ${
-                  isLight ? 'text-zinc-950' : 'text-white'
-                }`}
-              >
-                {project.problemDetailed.headline}
-              </h3>
-              <p
-                className={`mt-2 text-sm leading-relaxed ${
-                  isLight ? 'text-zinc-600' : 'text-zinc-300'
-                }`}
-              >
-                {project.problemDetailed.description}
-              </p>
-            </div>
-
-            <div className="pt-2 space-y-2">
-              <p
-                className={`text-xs font-medium uppercase tracking-wider ${
-                  isLight ? 'text-zinc-500' : 'text-zinc-400'
-                }`}
-              >
-                {isEn ? 'Key friction points identified:' : 'Fricciones clave detectadas:'}
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                {project.problemDetailed.painPoints.map((point) => (
-                  <div
-                    key={point}
-                    className={`rounded-xl p-3.5 text-xs leading-relaxed flex items-start gap-2 ${
-                      isLight
-                        ? 'bg-zinc-50 border border-zinc-200/80 text-zinc-700'
-                        : 'bg-black/40 text-zinc-300'
-                    }`}
-                  >
-                    <span
-                      className={`shrink-0 font-bold ${
-                        isLight ? 'text-rose-600' : 'text-rose-400'
-                      }`}
-                    >
-                      •
-                    </span>
-                    <span>{point}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Section: La Solución Implementada */}
-          <div
-            className={`rounded-2xl p-5 sm:p-7 space-y-4 border ${
-              isLight
-                ? 'bg-white border-zinc-200/90'
-                : 'bg-[#15151a] border-transparent'
-            }`}
-          >
-            <div
-              className={`flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] ${
-                isLight ? 'text-emerald-700' : 'text-emerald-400'
-              }`}
-            >
-              <Sparkles className="h-4 w-4" />
-              <span>
-                {isEn
-                  ? 'Strategic Solution & Architecture'
-                  : 'Solución Estratégica & Arquitectura'}
-              </span>
-            </div>
-
-            <div>
-              <h3
-                className={`text-lg sm:text-xl font-semibold ${
-                  isLight ? 'text-zinc-950' : 'text-white'
-                }`}
-              >
-                {project.solutionDetailed.headline}
-              </h3>
-              <p
-                className={`mt-2 text-sm leading-relaxed ${
-                  isLight ? 'text-zinc-600' : 'text-zinc-300'
-                }`}
-              >
-                {project.solutionDetailed.description}
-              </p>
-            </div>
-
-            <div className="pt-2 space-y-2">
-              <p
-                className={`text-xs font-medium uppercase tracking-wider ${
-                  isLight ? 'text-zinc-500' : 'text-zinc-400'
-                }`}
-              >
-                {isEn ? 'Strategic pillars executed:' : 'Pilares estratégicos ejecutados:'}
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                {project.solutionDetailed.strategyPoints.map((strategy) => (
-                  <div
-                    key={strategy}
-                    className={`rounded-xl p-3.5 text-xs leading-relaxed flex items-start gap-2 ${
-                      isLight
-                        ? 'bg-zinc-50 border border-zinc-200/80 text-zinc-700'
-                        : 'bg-black/40 text-zinc-300'
-                    }`}
-                  >
-                    <span
-                      className={`shrink-0 font-bold ${
-                        isLight ? 'text-emerald-700' : 'text-emerald-400'
-                      }`}
-                    >
-                      ✓
-                    </span>
-                    <span>{strategy}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Section: Funcionalidades Clave Desarrolladas */}
-          <div className="space-y-3">
-            <div
-              className={`flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] ${
-                isLight ? 'text-zinc-700' : 'text-zinc-300'
-              }`}
-            >
-              <Wrench className="h-4 w-4" />
-              <span>
-                {isEn ? 'Key Features Developed' : 'Funcionalidades Clave Desarrolladas'}
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              {project.keyFeatures.map((feature, idx) => (
-                <div
-                  key={feature.title}
-                  className={`rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-2 border ${
+                  key={metric.label}
+                  className={`rounded-xl p-4 flex flex-col justify-between gap-1.5 border ${
                     isLight
-                      ? 'bg-white border-zinc-200/90'
+                      ? 'bg-white border-zinc-200/90 shadow-xs'
                       : 'bg-[#15151a] border-transparent'
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span
-                      className={`font-mono text-xs font-semibold ${
-                        isLight ? 'text-zinc-700' : 'text-zinc-300'
-                      }`}
-                    >
-                      0{idx + 1}.
-                    </span>
-                    <span
-                      className={`text-[10px] uppercase font-mono tracking-wider ${
-                        isLight ? 'text-zinc-400' : 'text-zinc-500'
-                      }`}
-                    >
-                      Feature
-                    </span>
-                  </div>
-                  <h4
-                    className={`text-sm font-semibold ${
-                      isLight ? 'text-zinc-950' : 'text-white'
+                  <div
+                    className={`flex items-center justify-between text-xs ${
+                      isLight ? 'text-zinc-500' : 'text-zinc-400'
                     }`}
                   >
-                    {feature.title}
-                  </h4>
+                    <span>{metric.label}</span>
+                    <TrendingUp className="h-3.5 w-3.5 text-amber-400" />
+                  </div>
+                  <div className="text-2xl sm:text-3xl font-bold font-mono tracking-tight text-amber-400">
+                    {metric.value}
+                  </div>
                   <p
-                    className={`text-xs leading-relaxed ${
+                    className={`text-[11px] leading-snug ${
                       isLight ? 'text-zinc-600' : 'text-zinc-400'
                     }`}
                   >
-                    {feature.description}
+                    {metric.detail}
                   </p>
                 </div>
               ))}
             </div>
-          </div>
+          )}
 
-          {/* Section: Stack Tecnológico & Entregables */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {/* Factual Project Overview when detailed problem/solution are not provided */}
+          {!displayProblem && !displaySolution && (
             <div
-              className={`rounded-2xl p-5 sm:p-6 space-y-3 border ${
+              className={`rounded-2xl p-5 sm:p-6 space-y-2.5 border ${
+                isLight
+                  ? 'bg-white border-zinc-200/90'
+                  : 'bg-[#15151a] border-transparent'
+              }`}
+            >
+              <div className="flex items-center justify-between gap-3">
+                <span
+                  className={`text-xs font-semibold uppercase tracking-[0.2em] ${
+                    isLight ? 'text-zinc-500' : 'text-zinc-400'
+                  }`}
+                >
+                  {isEn ? 'Project Overview' : 'Descripción General'}
+                </span>
+                <span
+                  className={`text-xs font-medium ${
+                    isLight ? 'text-emerald-700' : 'text-emerald-400'
+                  }`}
+                >
+                  {displayStatusLabel}
+                </span>
+              </div>
+              <p
+                className={`text-sm leading-relaxed ${
+                  isLight ? 'text-zinc-700' : 'text-zinc-300'
+                }`}
+              >
+                {displaySummary}
+              </p>
+            </div>
+          )}
+
+          {/* Section: El Problema Detallado */}
+          {displayProblem && (
+            <div
+              className={`rounded-2xl p-5 sm:p-7 space-y-4 border ${
                 isLight
                   ? 'bg-white border-zinc-200/90'
                   : 'bg-[#15151a] border-transparent'
@@ -450,32 +297,233 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
             >
               <div
                 className={`flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] ${
+                  isLight ? 'text-rose-600' : 'text-rose-400'
+                }`}
+              >
+                <AlertCircle className="h-4 w-4" />
+                <span>
+                  {isEn ? 'Problem & Project Need' : 'Problema y Necesidad del Proyecto'}
+                </span>
+              </div>
+
+              <div>
+                <h3
+                  className={`text-lg sm:text-xl font-semibold ${
+                    isLight ? 'text-zinc-950' : 'text-white'
+                  }`}
+                >
+                  {displayProblem.headline}
+                </h3>
+                <p
+                  className={`mt-2 text-sm leading-relaxed ${
+                    isLight ? 'text-zinc-600' : 'text-zinc-300'
+                  }`}
+                >
+                  {displayProblem.description}
+                </p>
+              </div>
+
+              <div className="pt-2 space-y-2">
+                <p
+                  className={`text-xs font-medium uppercase tracking-wider ${
+                    isLight ? 'text-zinc-500' : 'text-zinc-400'
+                  }`}
+                >
+                  {isEn ? 'Key needs to resolve:' : 'Necesidades clave a resolver:'}
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  {displayProblem.painPoints.map((point) => (
+                    <div
+                      key={point}
+                      className={`rounded-xl p-3.5 text-xs leading-relaxed flex items-start gap-2 ${
+                        isLight
+                          ? 'bg-zinc-50 border border-zinc-200/80 text-zinc-700'
+                          : 'bg-black/40 text-zinc-300'
+                      }`}
+                    >
+                      <span
+                        className={`shrink-0 font-bold ${
+                          isLight ? 'text-rose-600' : 'text-rose-400'
+                        }`}
+                      >
+                        •
+                      </span>
+                      <span>{point}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Section: La Solución Empleada */}
+          {displaySolution && (
+            <div
+              className={`rounded-2xl p-5 sm:p-7 space-y-4 border ${
+                isLight
+                  ? 'bg-white border-zinc-200/90'
+                  : 'bg-[#15151a] border-transparent'
+              }`}
+            >
+              <div
+                className={`flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] ${
+                  isLight ? 'text-emerald-700' : 'text-emerald-400'
+                }`}
+              >
+                <Sparkles className="h-4 w-4" />
+                <span>
+                  {isEn ? 'Solution Implemented' : 'Solución Empleada'}
+                </span>
+              </div>
+
+              <div>
+                <h3
+                  className={`text-lg sm:text-xl font-semibold ${
+                    isLight ? 'text-zinc-950' : 'text-white'
+                  }`}
+                >
+                  {displaySolution.headline}
+                </h3>
+                <p
+                  className={`mt-2 text-sm leading-relaxed ${
+                    isLight ? 'text-zinc-600' : 'text-zinc-300'
+                  }`}
+                >
+                  {displaySolution.description}
+                </p>
+              </div>
+
+              <div className="pt-2 space-y-2">
+                <p
+                  className={`text-xs font-medium uppercase tracking-wider ${
+                    isLight ? 'text-zinc-500' : 'text-zinc-400'
+                  }`}
+                >
+                  {isEn ? 'How it was implemented:' : 'Cómo se resolvió en el sitio:'}
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  {displaySolution.strategyPoints.map((strategy) => (
+                    <div
+                      key={strategy}
+                      className={`rounded-xl p-3.5 text-xs leading-relaxed flex items-start gap-2 ${
+                        isLight
+                          ? 'bg-zinc-50 border border-zinc-200/80 text-zinc-700'
+                          : 'bg-black/40 text-zinc-300'
+                      }`}
+                    >
+                      <span
+                        className={`shrink-0 font-bold ${
+                          isLight ? 'text-emerald-700' : 'text-emerald-400'
+                        }`}
+                      >
+                        ✓
+                      </span>
+                      <span>{strategy}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Section: Funcionalidades Clave Desarrolladas */}
+          {displayFeatures && displayFeatures.length > 0 && (
+            <div className="space-y-3">
+              <div
+                className={`flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] ${
                   isLight ? 'text-zinc-700' : 'text-zinc-300'
                 }`}
               >
-                <Layers className="h-4 w-4" />
-                <span>{isEn ? 'Tech Stack Used' : 'Stack Tecnológico Utilizado'}</span>
+                <Wrench className="h-4 w-4" />
+                <span>
+                  {isEn ? 'Key Sections & Features' : 'Secciones y Funciones Implementadas'}
+                </span>
               </div>
-              <p className={`text-xs ${isLight ? 'text-zinc-600' : 'text-zinc-400'}`}>
-                {isEn
-                  ? 'Modern infrastructure built for maximum speed and security:'
-                  : 'Infraestructura moderna para garantizar máxima velocidad y seguridad:'}
-              </p>
-              <div className="flex flex-wrap gap-2 pt-1">
-                {project.techStack.map((tech) => (
-                  <span
-                    key={tech}
-                    className={`rounded-lg px-3 py-1.5 text-xs font-mono ${
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                {displayFeatures.map((feature, idx) => (
+                  <div
+                    key={feature.title}
+                    className={`rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-2 border ${
                       isLight
-                        ? 'bg-zinc-100 border border-zinc-200 text-zinc-800'
-                        : 'bg-black/60 text-zinc-200'
+                        ? 'bg-white border-zinc-200/90'
+                        : 'bg-[#15151a] border-transparent'
                     }`}
                   >
-                    {tech}
-                  </span>
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className={`font-mono text-xs font-semibold ${
+                          isLight ? 'text-zinc-700' : 'text-zinc-300'
+                        }`}
+                      >
+                        0{idx + 1}.
+                      </span>
+                      <span
+                        className={`text-[10px] uppercase font-mono tracking-wider ${
+                          isLight ? 'text-zinc-400' : 'text-zinc-500'
+                        }`}
+                      >
+                        {isEn ? 'Module' : 'Módulo'}
+                      </span>
+                    </div>
+                    <h4
+                      className={`text-sm font-semibold ${
+                        isLight ? 'text-zinc-950' : 'text-white'
+                      }`}
+                    >
+                      {feature.title}
+                    </h4>
+                    <p
+                      className={`text-xs leading-relaxed ${
+                        isLight ? 'text-zinc-600' : 'text-zinc-400'
+                      }`}
+                    >
+                      {feature.description}
+                    </p>
+                  </div>
                 ))}
               </div>
             </div>
+          )}
+
+          {/* Section: Stack Tecnológico & Entregables */}
+          <div
+            className={`grid grid-cols-1 gap-4 ${
+              project.techStack && project.techStack.length > 0 ? 'md:grid-cols-2' : ''
+            }`}
+          >
+            {project.techStack && project.techStack.length > 0 && (
+              <div
+                className={`rounded-2xl p-5 sm:p-6 space-y-3 border ${
+                  isLight
+                    ? 'bg-white border-zinc-200/90'
+                    : 'bg-[#15151a] border-transparent'
+                }`}
+              >
+                <div
+                  className={`flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] ${
+                    isLight ? 'text-zinc-700' : 'text-zinc-300'
+                  }`}
+                >
+                  <Layers className="h-4 w-4" />
+                  <span>{isEn ? 'Tech Stack Used' : 'Stack Tecnológico Utilizado'}</span>
+                </div>
+                <div className="flex flex-wrap gap-2 pt-1">
+                  {project.techStack.map((tech) => (
+                    <span
+                      key={tech}
+                      className={`rounded-lg px-3 py-1.5 text-xs font-mono ${
+                        isLight
+                          ? 'bg-zinc-100 border border-zinc-200 text-zinc-800'
+                          : 'bg-black/60 text-zinc-200'
+                      }`}
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
 
             <div
               className={`rounded-2xl p-5 sm:p-6 space-y-3 border ${
@@ -494,15 +542,15 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                     isLight ? 'text-emerald-700' : 'text-emerald-400'
                   }`}
                 />
-                <span>{isEn ? 'Included Deliverables' : 'Entregables Incluidos'}</span>
+                <span>{isEn ? 'Included Scope' : 'Alcance del Proyecto'}</span>
               </div>
               <p className={`text-xs ${isLight ? 'text-zinc-600' : 'text-zinc-400'}`}>
                 {isEn
-                  ? 'Closed scope delivered production-ready:'
-                  : 'Alcance cerrado entregado listo para producción:'}
+                  ? 'Elements implemented in the live site:'
+                  : 'Elementos implementados en el sitio en línea:'}
               </p>
               <ul className="space-y-1.5 pt-1">
-                {project.deliverables.map((item) => (
+                {displayDeliverables.map((item) => (
                   <li
                     key={item}
                     className={`text-xs flex items-start gap-2 ${
@@ -547,13 +595,13 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                 }`}
               >
                 {isEn
-                  ? "Let's build a solution with this level of craft and impact."
-                  : 'Construyamos una solución con este nivel de detalle e impacto.'}
+                  ? "Let's build a solution tailored to your project."
+                  : 'Construyamos una solución adaptada a tu proyecto.'}
               </h3>
               <p className={`text-xs mt-1 ${isLight ? 'text-zinc-600' : 'text-zinc-400'}`}>
                 {isEn
-                  ? 'Custom engineering with modern architecture · 100% code ownership & guaranteed scope.'
-                  : 'Desarrollo a medida con arquitectura moderna · Código 100% tuyo y alcance garantizado.'}
+                  ? 'Custom design and development tailored to your needs.'
+                  : 'Diseño y desarrollo a medida según las necesidades de tu negocio.'}
               </p>
             </div>
 

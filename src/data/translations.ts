@@ -178,49 +178,49 @@ export const EN_QUOTE_TYPES: Record<
   landing: {
     label: 'Landing page',
     weeks: '5–7 days',
-    description: 'Single-page site focused on capturing leads.',
+    description: 'Single focused page built to capture leads and messages.',
   },
   corporativo: {
     label: 'Business website',
     weeks: '1–2 wks',
-    description: 'Multi-page website for your company or brand.',
+    description: 'Website for your business with services, gallery, and contact.',
   },
   ecommerce: {
-    label: 'Shopify Store',
+    label: 'Online store',
     weeks: '2–3 wks',
-    description: 'Catalog, variants, shipping, and payments.',
+    description: 'Product catalog, cart, shipping, and online checkout.',
   },
   amedida: {
-    label: 'Web app',
-    weeks: '3–4 wks',
-    description: 'Custom platform, portal, or booking system.',
+    label: 'Web app or system',
+    weeks: '2–4 wks',
+    description: 'Custom portal, internal dashboard, or booking system.',
   },
   appmovil: {
     label: 'Mobile app',
     weeks: '4–6 wks',
-    description: 'Production-ready iOS and Android app.',
+    description: 'iOS and Android app connected to your business.',
   },
 };
 
 export const EN_QUOTE_SCALES: Record<string, { label: string; screens: string }> = {
   compacto: { label: 'Essential', screens: '1–3 views' },
-  crecimiento: { label: 'Growth', screens: '4–8 views' },
-  escalable: { label: 'Scalable', screens: '10+ views' },
+  crecimiento: { label: 'Business', screens: '4–7 views' },
+  escalable: { label: 'Complete', screens: '8+ views' },
 };
 
 export const EN_QUOTE_TIERS: Record<string, { label: string }> = {
   esencial: { label: 'Minimalist' },
   editorial: { label: 'Editorial & Motion' },
-  flagship: { label: 'Flagship 3D' },
+  flagship: { label: 'Interactive 3D' },
 };
 
 export const EN_QUOTE_ADDONS: Record<string, string> = {
-  whatsapp: 'Direct WhatsApp flow',
-  seo: 'Technical SEO & Google Maps',
+  whatsapp: 'WhatsApp button & flow',
+  seo: 'Local SEO & Google Maps',
   copy: 'Sales copywriting',
-  reservas: 'Online booking & calendar',
-  pagos: 'Online payment gateway',
-  cms: 'Self-managed admin panel',
+  reservas: 'Booking & calendar',
+  pagos: 'Online card payments',
+  cms: 'Self-editable admin panel',
 };
 
 export const EN_PORTFOLIO_OVERRIDES: Record<
@@ -229,120 +229,149 @@ export const EN_PORTFOLIO_OVERRIDES: Record<
     subtitle: string;
     category: string;
     summary: string;
-    outcomeMetric: string;
+    statusLabel: string;
+    deliverables?: string[];
+    keyFeatures?: { title: string; description: string }[];
+    problemDetailed?: {
+      headline: string;
+      description: string;
+      painPoints: string[];
+    };
+    solutionDetailed?: {
+      headline: string;
+      description: string;
+      strategyPoints: string[];
+    };
   }
 > = {
   'steel-home': {
-    subtitle: 'Modular steel construction',
-    category: 'Architecture & Construction',
+    subtitle: 'Light construction with Steel Framing System',
+    category: 'Construction · Corporate Website',
     summary:
-      'Corporate site and architectural showcase for a modern steel-frame home builder with model gallery and direct quote funnel.',
-    outcomeMetric: '+180% residential quote requests',
+      'Corporate website for Steel Home Honduras S de RL focused on light Steel Framing construction, featuring Home, About Us, Portfolio, FAQ, and direct Contact sections.',
+    statusLabel: 'Live site · Online',
+    deliverables: [
+      'Main showcase for light construction with Steel Framing System',
+      'About Us section presenting the company',
+      'Portfolio section to display completed projects',
+      'Frequently Asked Questions section',
+      'Contact section for direct inquiries',
+    ],
+    keyFeatures: [
+      {
+        title: 'Home & structural showcase',
+        description: 'Hero focused on light Steel Framing System construction in Honduras.',
+      },
+      {
+        title: 'About Us',
+        description: 'Company presentation for Steel Home Honduras S de RL.',
+      },
+      {
+        title: 'Project portfolio',
+        description: 'Dedicated section showcasing completed steel-frame structures.',
+      },
+      {
+        title: 'FAQ & Contact',
+        description: 'Clear answers to common questions and direct contact channel.',
+      },
+    ],
+    problemDetailed: {
+      headline: 'Clearly presenting the Steel Framing construction system in Honduras',
+      description:
+        'Introducing a light steel construction alternative requires explaining how the system works, presenting the company, and showcasing real builds in one organized website.',
+      painPoints: [
+        'Communicating light construction with the Steel Framing System clearly from the first screen.',
+        'Bringing together company background, project portfolio, and frequently asked questions in one place.',
+        'Providing a visible and direct contact channel from any section of the site.',
+      ],
+    },
+    solutionDetailed: {
+      headline: 'Corporate website structured around clear informative sections and direct contact',
+      description:
+        'Built the corporate website for Steel Home Honduras S de RL with a hero dedicated to the building system and top navigation to every core section.',
+      strategyPoints: [
+        'Main showcase centered on light Steel Framing System construction in Honduras.',
+        'Top navigation linking to Home, About Us, Portfolio, and Frequently Asked Questions.',
+        'Direct Contact section integrated into the main header for project inquiries.',
+      ],
+    },
   },
   'franco-ligue': {
-    subtitle: '2026 Futsal Tournament',
+    subtitle: '2026 Season',
     category: 'Sports Web Platform',
     summary:
-      'Official web platform with real-time standings, matchday schedules, team statistics, and tactical tournament management.',
-    outcomeMetric: '100% live matchday & table tracking',
-  },
-  norden: {
-    subtitle: 'The mountain is the measure',
-    category: 'Outerwear E-Commerce',
-    summary:
-      'Minimalist flagship store for technical mountain outerwear with subtle topographic maps, thermal field tests, and direct checkout.',
-    outcomeMetric: '+154% direct winter launch sales',
-  },
-  'nostalgic-cars': {
-    subtitle: 'Limited 90s edition',
-    category: 'Collector Automotive',
-    summary:
-      'Editorial showcase for classic sports car imports with frosted-glass provenance dossiers and private auction requests.',
-    outcomeMetric: '38 private reservations in first 30 days',
-  },
-  barblob: {
-    subtitle: 'The art of the cut',
-    category: 'Signature Barbershop',
-    summary:
-      'Immersive digital experience with real-time barber scheduling, ritual catalog, and integrated monthly membership.',
-    outcomeMetric: '+165% direct online bookings in 4 months',
-  },
-  'aether-audio': {
-    subtitle: 'Acoustic precision silence',
-    category: 'Hardware E-Commerce',
-    summary:
-      'Flagship store for wireless studio headphones with real-time finish selector and one-step checkout.',
-    outcomeMetric: '+142% mobile conversion rate in 90 days',
-  },
-  'airpods-pro': {
-    subtitle: 'High-precision wireless audio',
-    category: 'Hardware E-Commerce · Audio',
-    summary:
-      'Flagship-style minimalist showcase on pure black canvas for wireless ANC earbuds with clear specs and one-click checkout.',
-    outcomeMetric: '+148% mobile traffic conversion',
-  },
-  'atelier-solis': {
-    subtitle: 'Essential fashion & natural fabrics',
-    category: 'Fashion E-Commerce · Retail',
-    summary:
-      'Framed editorial storefront with classic serif typography for essential apparel, capsule drops, and direct size shopping.',
-    outcomeMetric: '+132% capsule collection orders',
-  },
-  'calma-dental': {
-    subtitle: 'Aesthetic & digital dentistry',
-    category: 'Health & Dental Clinic',
-    summary:
-      'Modern clinical website that removes dental anxiety, explains treatments clearly, and turns visits into confirmed appointments.',
-    outcomeMetric: '3.1x online booked appointments',
-  },
-  'molino-cafe': {
-    subtitle: 'Specialty coffee & daily roast',
-    category: 'Hospitality & Coffee Shop',
-    summary:
-      'Warm web presence for a specialty coffee bar and micro-roaster with interactive menu, origin notes, and fresh bean sales.',
-    outcomeMetric: '+165% whole-bean coffee orders',
-  },
-  'filo-corte': {
-    subtitle: 'Precision classic barbershop',
-    category: 'Barbershop & Grooming',
-    summary:
-      'Clean brutalist-inspired website for a boutique barbershop with service catalog, barber selection, and instant booking.',
-    outcomeMetric: '96% weekly booking occupancy',
-  },
-  'estudio-trazo': {
-    subtitle: 'Residential & spatial architecture',
-    category: 'Architecture & Design',
-    summary:
-      'Architectural portfolio with visible structural grid, complete project dossiers, and selective private commission intake.',
-    outcomeMetric: '+190% schematic design inquiries',
+      'Web platform for Franco Ligue 2026 Season featuring live standings, matchdays, statistics, squads, official semifinal brackets, and an admin panel.',
+    statusLabel: 'Live site · Online',
+    deliverables: [
+      'Standings table with points and semifinal qualification zones',
+      'Standings, Matchdays, Statistics, and Squads sections',
+      'Official semifinal and final brackets updated from standings',
+      'Spectator mode, live cloud indicator, and Admin access',
+      'Dark and light theme toggle',
+    ],
+    keyFeatures: [
+      {
+        title: 'Standings Table',
+        description:
+          'Regular phase positions (PJ, G, E, P, DG, PTS), form streak, and semifinal qualification zones.',
+      },
+      {
+        title: 'Official Semifinal & Final Brackets',
+        description: 'Matchups updated directly from the standings (1st vs 4th and 2nd vs 3rd).',
+      },
+      {
+        title: 'Matchdays, Stats & Squads',
+        description: 'Tabbed navigation for schedule, player/team stats, and rosters.',
+      },
+      {
+        title: 'Spectator Mode & Admin',
+        description: 'Public live view for players and fans alongside tournament admin access.',
+      },
+    ],
+    problemDetailed: {
+      headline: 'Centralizing live 2026 Season tracking in a single tournament portal',
+      description:
+        'Following a league with a regular phase, custom scoring rules, form streaks, squads, and knockout brackets gets confusing when details are scattered or not updated live.',
+      painPoints: [
+        'Keeping standings (PJ, G, E, P, DG, PTS) up to date while clearly distinguishing semifinal spots (1st – 4th) and eliminated positions (5th – 7th).',
+        'Combining matchdays, statistics, and team squads for all 7 clubs in one interface.',
+        'Updating official semifinal and final matchups directly in sync with table rankings.',
+      ],
+    },
+    solutionDetailed: {
+      headline: 'Live sports web platform with spectator mode and built-in admin panel',
+      description:
+        'Built the UEFA Franco Ligue 2026 Season web app with live cloud sync, tabbed tournament views, and integrated management tools.',
+      strategyPoints: [
+        'Live standings table using the league scoring system (3 pts win, 2 pts draw, 1 pt loss), form streak, and qualification zones.',
+        'Tabbed navigation for Standings, Matchdays, Statistics, and Squads alongside official semifinal and final brackets.',
+        'Spectator Mode with Live Cloud status for fans, dark/light theme toggle, and Admin access to manage the tournament.',
+      ],
+    },
   },
   'apple-web': {
     subtitle: 'AirPods Pro 3 · apple.com',
     category: 'Hardware E-Commerce · Minimalism',
-    summary:
-      'Live desktop capture of the official Apple AirPods Pro 3 page: crisp white-canvas presentation, free engraving options, and direct purchase flow.',
-    outcomeMetric: 'Global hardware conversion benchmark',
+    summary: 'Minimalist dark-canvas product showcase reference.',
+    statusLabel: 'Visual reference',
   },
   'porsche-web': {
     subtitle: '911 GT3 · porsche.com',
     category: 'Luxury Automotive · Editorial',
-    summary:
-      'Live desktop capture of the official Porsche 911 GT3 page: iconic side profile on a crisp studio canvas, body selector, and configurator access.',
-    outcomeMetric: 'High-impact luxury brand experience',
+    summary: 'Clean editorial automotive showcase reference.',
+    statusLabel: 'Visual reference',
   },
   'rolex-web': {
     subtitle: 'Haute Horlogerie · rolex.com',
     category: 'Luxury & Craftsmanship · Editorial',
-    summary:
-      'Live desktop capture of the official Rolex website: centered crown masthead, macro timepiece photography, and minimalist luxury navigation.',
-    outcomeMetric: 'Global luxury brand benchmark',
+    summary: 'Minimalist typography and macro timepiece photography reference.',
+    statusLabel: 'Visual reference',
   },
   'spotify-web': {
     subtitle: 'Official Web Player · spotify.com',
     category: 'Web App · Entertainment',
-    summary:
-      'Live desktop capture of the official Spotify web app: library sidebar, top search bar, and dark high-contrast catalog.',
-    outcomeMetric: 'Real-time web app ergonomics',
+    summary: 'Modular dark-interface web catalog reference.',
+    statusLabel: 'Visual reference',
   },
 };
 

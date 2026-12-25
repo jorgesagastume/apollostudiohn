@@ -136,6 +136,19 @@
     0 2px 8px rgba(0, 0, 0, 0.35);
 }
 
+/* Card hover-lift — 1% expansion with cubic-bezier(0, 0, 0.5, 1) */
+.float-card {
+  will-change: transform;
+  transform: scale(1);
+  transition:
+    transform 0.3s cubic-bezier(0, 0, 0.5, 1),
+    border-color 0.3s cubic-bezier(0, 0, 0.5, 1);
+}
+
+.float-card:hover {
+  transform: scale(1.01);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

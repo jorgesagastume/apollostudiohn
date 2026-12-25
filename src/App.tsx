@@ -22,6 +22,9 @@ import { QuoteSection } from './components/QuoteSection';
 import { SectionTransition } from './components/SectionTransition';
 import { ServicesSection } from './components/ServicesSection';
 import { SupportWarrantyPage } from './components/SupportWarrantyPage';
+import { FloatingCard } from './components/FloatingCard';
+import studioStandardsImg from './assets/images/studio_standards_detail_1798069943176.jpg';
+import faqDeskImg from './assets/images/apollo_faq_desk_1798084572922.jpg';
 
 type AppRouteKey =
   | 'inicio'
@@ -44,7 +47,7 @@ const BASE_PATH = import.meta.env.BASE_URL.endsWith('/')
 const ROUTE_TO_SECTION: Partial<Record<AppRouteKey, string | null>> = {
   inicio: null,
   servicios: 'servicios',
-  paquetes: 'servicios',
+  paquetes: 'cotizar',
   preguntas: 'faq',
   'quienes-somos': 'quienes-somos',
   cotizar: 'cotizar',
@@ -97,14 +100,14 @@ const ROUTE_SEO_META: Record<
   },
   paquetes: {
     es: {
-      title: 'Paquetes y Soluciones | Diseño web en Tegucigalpa — Apollo Studio',
+      title: 'Cotizador a medida | Diseño web en Tegucigalpa — Apollo Studio',
       description:
-        'Conoce nuestros paquetes de diseño web en Tegucigalpa, tiendas en línea, desarrollo de aplicaciones móviles en Honduras y sistemas web a la medida.',
+        'Arma una cotización a tu medida para diseño web en Tegucigalpa, tiendas en línea, aplicaciones móviles en Honduras y sistemas web.',
     },
     en: {
-      title: 'Packages & Solutions | Web Design in Tegucigalpa — Apollo Studio',
+      title: 'Custom Quote | Web Design in Tegucigalpa — Apollo Studio',
       description:
-        'Discover tailored packages for web design in Tegucigalpa, mobile app development in Honduras, and custom web systems.',
+        'Build a tailored quote for web design in Tegucigalpa, online stores, mobile app development in Honduras, and custom web systems.',
     },
   },
   'quienes-somos': {
@@ -828,45 +831,78 @@ export default function App() {
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {DIFFERENTIATORS.map((item) => {
-                const translated = isEn ? EN_DIFFERENTIATORS[item.label] : undefined;
-                const metric = translated?.metric ?? item.metric;
-                const label = translated?.label ?? item.label;
-                const detail = translated?.detail ?? item.detail;
-                return (
-                  <div
-                    key={item.label}
-                    className={`rounded-[28px] border p-6 sm:p-7 space-y-2 ${
-                      isLight
-                        ? 'border-zinc-200/90 bg-white shadow-[0_14px_36px_rgba(0,0,0,0.05)]'
-                        : 'border-white/[0.08] bg-gradient-to-b from-[#141418] to-[#0c0c0f] shadow-[0_14px_36px_rgba(0,0,0,0.3)]'
-                    }`}
-                  >
-                    <div
-                      className={`text-2xl sm:text-3xl font-bold tracking-tight font-mono tabular-nums ${
-                        isLight ? 'text-zinc-950' : 'text-white'
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-6 gap-y-11 items-stretch">
+              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-10">
+                {DIFFERENTIATORS.map((item, idx) => {
+                  const translated = isEn ? EN_DIFFERENTIATORS[item.label] : undefined;
+                  const metric = translated?.metric ?? item.metric;
+                  const label = translated?.label ?? item.label;
+                  const detail = translated?.detail ?? item.detail;
+                  return (
+                    <FloatingCard
+                      key={item.label}
+                      delayIndex={idx}
+                      tiltStrength={8}
+                      innerClassName={`rounded-[28px] border p-6 sm:p-7 flex flex-col justify-between gap-2 ${
+                        isLight
+                          ? 'border-zinc-200/90 bg-white hover:border-zinc-400'
+                          : 'border-white/[0.12] bg-gradient-to-b from-[#16161b] to-[#0c0c0f] hover:border-white/30'
                       }`}
                     >
-                      {metric}
-                    </div>
-                    <div
-                      className={`text-sm font-semibold ${
-                        isLight ? 'text-zinc-800' : 'text-zinc-200'
-                      }`}
-                    >
-                      {label}
-                    </div>
-                    <p
-                      className={`text-xs leading-relaxed ${
-                        isLight ? 'text-zinc-600' : 'text-zinc-400'
-                      }`}
-                    >
-                      {detail}
-                    </p>
-                  </div>
-                );
-              })}
+                      <div
+                        className={`text-2xl sm:text-3xl font-bold tracking-tight font-mono tabular-nums ${
+                          isLight ? 'text-zinc-950' : 'text-white'
+                        }`}
+                      >
+                        {metric}
+                      </div>
+                      <div className="space-y-1.5 pt-2">
+                        <div
+                          className={`text-sm font-semibold ${
+                            isLight ? 'text-zinc-800' : 'text-zinc-200'
+                          }`}
+                        >
+                          {label}
+                        </div>
+                        <p
+                          className={`text-xs leading-relaxed ${
+                            isLight ? 'text-zinc-600' : 'text-zinc-400'
+                          }`}
+                        >
+                          {detail}
+                        </p>
+                      </div>
+                    </FloatingCard>
+                  );
+                })}
+              </div>
+
+              <FloatingCard
+                className="lg:col-span-5"
+                delayIndex={2}
+                tiltStrength={5}
+                innerClassName={`relative min-h-[260px] lg:min-h-0 rounded-[28px] overflow-hidden border ${
+                  isLight ? 'border-zinc-200/90' : 'border-white/[0.12]'
+                }`}
+              >
+                <img
+                  src={studioStandardsImg}
+                  alt={
+                    isEn
+                      ? 'Minimalist corporate glass architecture'
+                      : 'Arquitectura corporativa minimalista en cristal'
+                  }
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#080809]/85 via-[#080809]/35 to-transparent"
+                />
+                <p className="absolute inset-x-6 bottom-6 text-xs uppercase tracking-[0.18em] font-medium text-zinc-200">
+                  {isEn ? 'Precision in every detail' : 'Precisión en cada detalle'}
+                </p>
+              </FloatingCard>
             </div>
           </div>
         </section>
@@ -879,21 +915,41 @@ export default function App() {
           }`}
         >
           <div className="mx-auto max-w-4xl px-6">
-            <div className="mb-10">
-              <p
-                className={`text-xs uppercase tracking-[0.2em] font-semibold mb-2.5 ${
-                  isLight ? 'text-zinc-500' : 'text-zinc-400'
+            <div className="mb-10 grid grid-cols-1 sm:grid-cols-12 gap-6 items-end">
+              <div className="sm:col-span-7">
+                <p
+                  className={`text-xs uppercase tracking-[0.2em] font-semibold mb-2.5 ${
+                    isLight ? 'text-zinc-500' : 'text-zinc-400'
+                  }`}
+                >
+                  {isEn ? 'Frequently asked questions' : 'Preguntas frecuentes'}
+                </p>
+                <h2
+                  className={`text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] ${
+                    isLight ? 'text-zinc-950' : 'text-white'
+                  }`}
+                >
+                  {isEn ? 'Direct answers before starting' : 'Respuestas directas antes de empezar'}
+                </h2>
+              </div>
+              <div
+                className={`sm:col-span-5 aspect-[16/9] overflow-hidden rounded-[22px] border ${
+                  isLight
+                    ? 'border-zinc-200/90 shadow-[0_12px_28px_rgba(0,0,0,0.05)]'
+                    : 'border-white/[0.08] shadow-[0_14px_34px_rgba(0,0,0,0.35)]'
                 }`}
               >
-                {isEn ? 'Frequently asked questions' : 'Preguntas frecuentes'}
-              </p>
-              <h2
-                className={`text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] ${
-                  isLight ? 'text-zinc-950' : 'text-white'
-                }`}
-              >
-                {isEn ? 'Direct answers before starting' : 'Respuestas directas antes de empezar'}
-              </h2>
+                <img
+                  src={faqDeskImg}
+                  alt={
+                    isEn
+                      ? 'Minimalist studio desk with notebook and brass pen'
+                      : 'Escritorio minimalista del estudio con libreta y pluma'
+                  }
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                />
+              </div>
             </div>
 
             <div className="space-y-3">
@@ -902,10 +958,10 @@ export default function App() {
                 return (
                   <div
                     key={faq.question}
-                    className={`rounded-3xl border px-6 transition-colors ${
+                    className={`float-card rounded-3xl border px-6 ${
                       isLight
-                        ? 'border-zinc-200/90 bg-white hover:border-zinc-300 shadow-[0_8px_24px_rgba(0,0,0,0.03)]'
-                        : 'border-white/[0.07] bg-[#101013]/90 hover:border-white/15'
+                        ? 'border-zinc-200/90 bg-white hover:border-zinc-300'
+                        : 'border-white/[0.07] bg-[#101013]/90 hover:border-white/20'
                     }`}
                   >
                     <button
@@ -947,10 +1003,10 @@ export default function App() {
 
             {/* Tarjeta de duda personalizada */}
             <div
-              className={`mt-6 rounded-[28px] border p-6 sm:p-8 ${
+              className={`mt-6 float-card rounded-[28px] border p-6 sm:p-8 ${
                 isLight
-                  ? 'bg-white border-zinc-200/90 shadow-[0_18px_45px_rgba(0,0,0,0.06)]'
-                  : 'bg-gradient-to-br from-[#141418] to-[#0c0c0f] border-white/[0.08] shadow-[0_18px_45px_rgba(0,0,0,0.35)]'
+                  ? 'bg-white border-zinc-200/90'
+                  : 'bg-gradient-to-br from-[#141418] to-[#0c0c0f] border-white/[0.08]'
               }`}
             >
               {customSubmitted ? (

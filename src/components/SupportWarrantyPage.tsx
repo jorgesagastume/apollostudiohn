@@ -232,10 +232,10 @@ export const SupportWarrantyPage: React.FC<SupportWarrantyPageProps> = ({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <article
-              className={`rounded-[28px] border p-6 sm:p-8 ${
+              className={`float-card rounded-[28px] border p-6 sm:p-8 ${
                 isLight
-                  ? 'bg-white border-zinc-200/90 shadow-[0_12px_32px_rgba(0,0,0,0.05)]'
-                  : 'bg-gradient-to-b from-[#141418] to-[#0c0c0f] border-white/[0.08] shadow-[0_14px_36px_rgba(0,0,0,0.3)]'
+                  ? 'bg-white border-zinc-200/90'
+                  : 'bg-gradient-to-b from-[#141418] to-[#0c0c0f] border-white/[0.08]'
               }`}
             >
               <div className="flex items-center justify-between gap-2 mb-4">
@@ -274,10 +274,10 @@ export const SupportWarrantyPage: React.FC<SupportWarrantyPageProps> = ({
             </article>
 
             <article
-              className={`rounded-[28px] border p-6 sm:p-8 ${
+              className={`float-card rounded-[28px] border p-6 sm:p-8 ${
                 isLight
-                  ? 'bg-white border-zinc-200/90 shadow-[0_12px_32px_rgba(0,0,0,0.05)]'
-                  : 'bg-gradient-to-b from-[#111115] to-[#0b0b0e] border-white/[0.07] shadow-[0_14px_36px_rgba(0,0,0,0.25)]'
+                  ? 'bg-white border-zinc-200/90'
+                  : 'bg-gradient-to-b from-[#111115] to-[#0b0b0e] border-white/[0.07]'
               }`}
             >
               <div className="flex items-center justify-between gap-2 mb-4">
@@ -356,10 +356,10 @@ export const SupportWarrantyPage: React.FC<SupportWarrantyPageProps> = ({
               return (
                 <article
                   key={item.titleEs}
-                  className={`rounded-[28px] border p-6 sm:p-7 flex flex-col justify-between gap-4 ${
+                  className={`float-card rounded-[28px] border p-6 sm:p-7 flex flex-col justify-between gap-4 ${
                     isLight
-                      ? 'bg-white border-zinc-200/90 shadow-[0_12px_32px_rgba(0,0,0,0.05)]'
-                      : 'bg-gradient-to-b from-[#141418] to-[#0c0c0f] border-white/[0.08] shadow-[0_14px_36px_rgba(0,0,0,0.3)]'
+                      ? 'bg-white border-zinc-200/90'
+                      : 'bg-gradient-to-b from-[#141418] to-[#0c0c0f] border-white/[0.08]'
                   }`}
                 >
                   <div>
@@ -418,9 +418,9 @@ export const SupportWarrantyPage: React.FC<SupportWarrantyPageProps> = ({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <article
-              className={`rounded-[28px] border p-6 sm:p-8 flex flex-col justify-between gap-4 ${
+              className={`float-card rounded-[28px] border p-6 sm:p-8 flex flex-col justify-between gap-4 ${
                 isLight
-                  ? 'bg-white border-zinc-200/90 shadow-[0_12px_32px_rgba(0,0,0,0.05)]'
+                  ? 'bg-white border-zinc-200/90'
                   : 'bg-gradient-to-b from-[#141418] to-[#0c0c0f] border-white/[0.08]'
               }`}
             >
@@ -457,9 +457,9 @@ export const SupportWarrantyPage: React.FC<SupportWarrantyPageProps> = ({
             </article>
 
             <article
-              className={`rounded-[28px] border p-6 sm:p-8 flex flex-col justify-between gap-4 ${
+              className={`float-card rounded-[28px] border p-6 sm:p-8 flex flex-col justify-between gap-4 ${
                 isLight
-                  ? 'bg-white border-zinc-200/90 shadow-[0_12px_32px_rgba(0,0,0,0.05)]'
+                  ? 'bg-white border-zinc-200/90'
                   : 'bg-gradient-to-b from-[#141418] to-[#0c0c0f] border-white/[0.08]'
               }`}
             >

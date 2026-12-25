@@ -1,6 +1,11 @@
 import React, { useState } from 'react';
 import { useLocale } from '../context/LocaleContext';
 import { useTheme } from '../context/ThemeContext';
+import { FloatingCard } from './FloatingCard';
+import studioWorkspaceImg from '../assets/images/studio_workspace_wide_1798069942738.jpg';
+import aboutTeamImg from '../assets/images/apollo_about_team_1798084535957.jpg';
+import aboutArchImg from '../assets/images/apollo_about_lounge_1798084556414.jpg';
+import aboutDetailImg from '../assets/images/apollo_about_craft_1798084555705.jpg';
 
 interface StoryStep {
   number: string;
@@ -108,6 +113,38 @@ export const AboutSection: React.FC = () => {
           </p>
         </div>
 
+        {/* Architectural Studio Banner */}
+        <figure className="space-y-4 pb-2">
+          <FloatingCard
+            delayIndex={0}
+            tiltStrength={3}
+            innerClassName={`relative aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden rounded-[32px] border ${
+              isLight ? 'border-zinc-200/90' : 'border-white/[0.12]'
+            }`}
+          >
+            <img
+              src={studioWorkspaceImg}
+              alt={
+                isEn
+                  ? 'Apollo Studio minimalist meeting space'
+                  : 'Sala de juntas minimalista de Apollo Studio'
+              }
+              loading="lazy"
+              className="h-full w-full object-cover object-center"
+            />
+          </FloatingCard>
+          <figcaption
+            className={`flex items-center justify-between gap-4 px-1 text-[11px] uppercase tracking-[0.16em] ${
+              isLight ? 'text-zinc-500' : 'text-zinc-500'
+            }`}
+          >
+            <span>Tegucigalpa, Honduras</span>
+            <span>
+              {isEn ? 'Digital design & engineering' : 'Diseño e ingeniería digital'}
+            </span>
+          </figcaption>
+        </figure>
+
         {/* Historia y Principios (Tabbed) */}
         <div>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
@@ -181,14 +218,17 @@ export const AboutSection: React.FC = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {(aboutTab === 'story' ? ORIGIN_STORY : WORK_PRINCIPLES).map((item) => (
-              <article
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-x-6 gap-y-10">
+            {(aboutTab === 'story' ? ORIGIN_STORY : WORK_PRINCIPLES).map((item, idx) => (
+              <FloatingCard
                 key={item.number}
-                className={`rounded-[28px] border p-6 sm:p-7 flex flex-col gap-2.5 ${
+                as="article"
+                delayIndex={idx}
+                tiltStrength={7}
+                innerClassName={`rounded-[28px] border p-6 sm:p-7 flex flex-col gap-2.5 ${
                   isLight
-                    ? 'bg-white border-zinc-200/90 shadow-[0_12px_32px_rgba(0,0,0,0.05)]'
-                    : 'bg-gradient-to-b from-[#141418] to-[#0c0c0f] border-white/[0.08] shadow-[0_16px_40px_rgba(0,0,0,0.3)]'
+                    ? 'bg-white border-zinc-200/90 hover:border-zinc-400'
+                    : 'bg-gradient-to-b from-[#16161b] to-[#0c0c0f] border-white/[0.12] hover:border-white/30'
                 }`}
               >
                 <span
@@ -212,9 +252,60 @@ export const AboutSection: React.FC = () => {
                 >
                   {isEn ? item.bodyEn : item.body}
                 </p>
-              </article>
+              </FloatingCard>
             ))}
           </div>
+        </div>
+
+        {/* Studio Culture & Craft — 3-Photo Editorial Gallery */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {[
+            {
+              src: aboutTeamImg,
+              altEs: 'Fundadores revisando propuestas impresas',
+              altEn: 'Founders reviewing printed design proposals',
+              captionEs: 'Dirección directa',
+              captionEn: 'Direct leadership',
+            },
+            {
+              src: aboutArchImg,
+              altEs: 'Recepción minimalista en madera y travertino',
+              altEn: 'Minimalist oak and travertine reception lounge',
+              captionEs: 'Espacio del estudio',
+              captionEn: 'Studio environment',
+            },
+            {
+              src: aboutDetailImg,
+              altEs: 'Manos alineando muestras de color y retículas',
+              altEn: 'Hands aligning color swatches and grid cards',
+              captionEs: 'Criterio en cada detalle',
+              captionEn: 'Craft in every detail',
+            },
+          ].map((photo, idx) => (
+            <figure key={photo.captionEs} className="space-y-4">
+              <FloatingCard
+                delayIndex={idx + 1}
+                tiltStrength={6}
+                innerClassName={`relative aspect-[4/3] w-full overflow-hidden rounded-[24px] border ${
+                  isLight ? 'border-zinc-200/90' : 'border-white/[0.12]'
+                }`}
+              >
+                <img
+                  src={photo.src}
+                  alt={isEn ? photo.altEn : photo.altEs}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                />
+              </FloatingCard>
+              <figcaption
+                className={`px-1 text-[11px] uppercase tracking-[0.16em] ${
+                  isLight ? 'text-zinc-500' : 'text-zinc-500'
+                }`}
+              >
+                {isEn ? photo.captionEn : photo.captionEs}
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </div>
     </section>
