@@ -666,13 +666,21 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
 
       {/* 2 Fluid Interleaved Showcase Cards (Curved on desktop, seamless on mobile) */}
       <div className="relative z-10 mx-auto mt-16 sm:mt-24 max-w-[1360px] px-0 sm:px-6 space-y-0 md:space-y-6">
-        {/* Row 1: AirPods Pro Card Left / Text Right */}
+        {/* Row 1: Modern Tegucigalpa city architecture photo Left / Text Right */}
         <div className="grid grid-cols-1 md:grid-cols-2 md:rounded-[32px] md:overflow-hidden md:border md:border-white/[0.08] md:bg-gradient-to-br md:from-[#121216] md:to-[#09090b] md:shadow-[0_24px_64px_rgba(0,0,0,0.45)]">
-          <div className="relative block w-full aspect-[16/9] overflow-hidden bg-[#000000] order-1 md:order-1">
-            <PortfolioSlideArt
-              project={HERO_CAROUSEL_PROJECTS[0]}
-              isActive={true}
-              compact={false}
+          <div className="relative block w-full aspect-[4/3] sm:aspect-[16/10] md:aspect-[16/10] overflow-hidden bg-[#000000] order-1 md:order-1">
+            <img
+              src={`${import.meta.env.BASE_URL}assets/honduras/tgu_centro_civico.jpg`}
+              alt={
+                isEn
+                  ? 'Modern glass towers and plaza at Centro Cívico Gubernamental in Tegucigalpa, Honduras'
+                  : 'Torres modernas de cristal y plaza del Centro Cívico Gubernamental en Tegucigalpa, Honduras'
+              }
+              className="h-full w-full object-cover object-[50%_58%]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080809]/40 via-transparent to-[#080809]/15"
             />
           </div>
 
@@ -727,11 +735,11 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
             </div>
           </div>
 
-          <div className="relative block w-full aspect-[16/9] overflow-hidden bg-[#080809] order-1 md:order-2">
+          <div className="relative block w-full aspect-[4/3] sm:aspect-[16/10] md:aspect-[16/10] overflow-hidden bg-[#080809] order-1 md:order-2">
             <img
-              src={`${import.meta.env.BASE_URL}assets/pexels/830891.jpg`}
-              alt="Rascacielos modernos de cristal y arquitectura digital en Tegucigalpa — Apollo Studio"
-              className="h-full w-full object-cover object-center"
+              src={`${import.meta.env.BASE_URL}assets/aistudio/ac520bd7-64e0-488e-84dc-7fb222f2583b_bb0e166a.jpeg`}
+              alt="Vista nocturna de torres modernas en Tegucigalpa, Honduras — Apollo Studio"
+              className="h-full w-full object-cover object-[50%_40%]"
             />
             <div
               aria-hidden="true"

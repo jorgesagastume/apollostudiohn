@@ -2,10 +2,10 @@ import React, { useState } from 'react';
 import { useLocale } from '../context/LocaleContext';
 import { useTheme } from '../context/ThemeContext';
 import { FloatingCard } from './FloatingCard';
-const studioWorkspaceImg = `${import.meta.env.BASE_URL}assets/pexels/443383.jpg`;
-const aboutTeamImg = `${import.meta.env.BASE_URL}assets/pexels/3183150.jpg`;
-const aboutArchImg = `${import.meta.env.BASE_URL}assets/pexels/3184291.jpg`;
-const aboutDetailImg = `${import.meta.env.BASE_URL}assets/pexels/374074.jpg`;
+const studioWorkspaceImg = `${import.meta.env.BASE_URL}assets/honduras/tgu_summer.jpg`;
+const aboutTeamImg = `${import.meta.env.BASE_URL}assets/honduras/tgu_skyline_tower.jpg`;
+const aboutArchImg = `${import.meta.env.BASE_URL}assets/honduras/tgu_clouds.jpg`;
+const aboutDetailImg = `${import.meta.env.BASE_URL}assets/honduras/tgu_view.jpg`;
 
 interface StoryStep {
   number: string;
@@ -126,11 +126,11 @@ export const AboutSection: React.FC = () => {
               src={studioWorkspaceImg}
               alt={
                 isEn
-                  ? 'Modern glass skyscraper towers and contemporary studio architecture'
-                  : 'Rascacielos modernos de cristal y arquitectura corporativa contemporánea'
+                  ? 'Panoramic skyline of modern towers in Tegucigalpa, Honduras'
+                  : 'Panorámica de torres modernas y montañas en Tegucigalpa, Honduras'
               }
               loading="lazy"
-              className="h-full w-full object-cover object-center"
+              className="h-full w-full object-cover object-[50%_58%]"
             />
           </FloatingCard>
           <figcaption
@@ -262,27 +262,30 @@ export const AboutSection: React.FC = () => {
           {[
             {
               src: aboutTeamImg,
-              altEs: 'Equipo de tecnología en sala ejecutiva con vista a rascacielos y laptops',
-              altEn: 'Tech team in executive glass boardroom with skyline view and laptops',
-              captionEs: 'Estrategia y equipo',
-              captionEn: 'Strategy & team',
+              altEs: 'Torre moderna de cristal y panorama urbano de Tegucigalpa, Honduras',
+              altEn: 'Modern glass tower and urban skyline of Tegucigalpa, Honduras',
+              captionEs: 'Zona corporativa de Tegucigalpa',
+              captionEn: 'Tegucigalpa corporate district',
+              position: 'object-[50%_38%]',
             },
             {
               src: aboutArchImg,
-              altEs: 'Rascacielos iluminados y arquitectura moderna en metrópolis',
-              altEn: 'Illuminated modern skyscrapers and metropolitan architecture',
-              captionEs: 'Visión y escala moderna',
-              captionEn: 'Modern scale & vision',
+              altEs: 'Vista urbana de edificios en Tegucigalpa bajo cielo despejado con nubes',
+              altEn: 'Urban skyline of Tegucigalpa under bright blue sky with clouds',
+              captionEs: 'Horizonte de la capital',
+              captionEn: 'Capital city skyline',
+              position: 'object-[50%_68%]',
             },
             {
               src: aboutDetailImg,
-              altEs: 'Laptop moderna de alta gama con teclado retroiluminado en espacio oscuro',
-              altEn: 'High-end modern laptop with backlit keyboard in dark studio space',
-              captionEs: 'Hardware y precisión',
-              captionEn: 'Hardware & craft',
+              altEs: 'Panorámica aérea de la ciudad de Tegucigalpa y sus montañas',
+              altEn: 'Aerial panorama of Tegucigalpa city and surrounding mountains',
+              captionEs: 'Valle de Tegucigalpa',
+              captionEn: 'Tegucigalpa valley',
+              position: 'object-[50%_52%]',
             },
           ].map((photo, idx) => (
-            <figure key={photo.captionEs} className="space-y-4">
+            <figure key={photo.captionEs}>
               <FloatingCard
                 delayIndex={idx + 1}
                 tiltStrength={6}
@@ -294,16 +297,9 @@ export const AboutSection: React.FC = () => {
                   src={photo.src}
                   alt={isEn ? photo.altEn : photo.altEs}
                   loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                  className={`h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04] ${photo.position}`}
                 />
               </FloatingCard>
-              <figcaption
-                className={`px-1 text-[11px] uppercase tracking-[0.16em] ${
-                  isLight ? 'text-zinc-500' : 'text-zinc-500'
-                }`}
-              >
-                {isEn ? photo.captionEn : photo.captionEs}
-              </figcaption>
             </figure>
           ))}
         </div>

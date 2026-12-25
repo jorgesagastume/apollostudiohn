@@ -7,14 +7,14 @@ import { FloatingCard } from './FloatingCard';
 import { PROCESS_STAGES, SERVICES } from '../data/portfolioData';
 import { EN_PROCESS_STAGES, EN_SERVICES } from '../data/translations';
 const serviceWebImg = `${import.meta.env.BASE_URL}assets/pexels/574071.jpg`;
-const serviceMobileImg = `${import.meta.env.BASE_URL}assets/pexels/1092644.jpg`;
-const serviceSystemImg = `${import.meta.env.BASE_URL}assets/pexels/4348401.jpg`;
-const serviceAuditImg = `${import.meta.env.BASE_URL}assets/pexels/3861964.jpg`;
-const processBriefingImg = `${import.meta.env.BASE_URL}assets/pexels/1181406.jpg`;
-const processDesignImg = `${import.meta.env.BASE_URL}assets/pexels/4974914.jpg`;
-const processDevImg = `${import.meta.env.BASE_URL}assets/pexels/4974920.jpg`;
-const processLaunchImg = `${import.meta.env.BASE_URL}assets/pexels/443383.jpg`;
-const ctaOfficeImg = `${import.meta.env.BASE_URL}assets/pexels/830891.jpg`;
+const serviceMobileImg = `${import.meta.env.BASE_URL}assets/aistudio/pexels-doouglasma-14666028_7dec0506.jpg`;
+const serviceSystemImg = `${import.meta.env.BASE_URL}assets/pexels/196644.jpg`;
+const serviceAuditImg = `${import.meta.env.BASE_URL}assets/pexels/1181263.jpg`;
+const processBriefingImg = `${import.meta.env.BASE_URL}assets/pexels/3183150.jpg`;
+const processDesignImg = `${import.meta.env.BASE_URL}assets/pexels/374074.jpg`;
+const processDevImg = `${import.meta.env.BASE_URL}assets/pexels/1181244.jpg`;
+const processLaunchImg = `${import.meta.env.BASE_URL}assets/pexels/3184291.jpg`;
+const ctaOfficeImg = `${import.meta.env.BASE_URL}assets/honduras/tgu_skyline_2020s.jpg`;
 
 const SERVICE_IMAGES: Record<string, string> = {
   '01.': serviceWebImg,
@@ -23,11 +23,23 @@ const SERVICE_IMAGES: Record<string, string> = {
   '04.': serviceAuditImg,
 };
 
+const SERVICE_IMG_POSITIONS: Record<string, string> = {
+  '02.': 'object-[50%_58%]',
+  '04.': 'object-[50%_35%]',
+};
+
 const STAGE_IMAGES: Record<string, string> = {
   '01': processBriefingImg,
   '02': processDesignImg,
   '03': processDevImg,
   '04': processLaunchImg,
+};
+
+const STAGE_IMG_POSITIONS: Record<string, string> = {
+  '01': 'object-center',
+  '02': 'object-[50%_35%]',
+  '03': 'object-[50%_40%]',
+  '04': 'object-[50%_26%]',
 };
 
 interface ServicesSectionProps {
@@ -115,12 +127,14 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectQuoteT
                   }`}
                 >
                   <div>
-                    <div className="relative aspect-[16/9] w-full overflow-hidden bg-zinc-900">
+                    <div className="relative aspect-[4/3] sm:aspect-[16/10] w-full overflow-hidden bg-zinc-900">
                       <img
                         src={coverImg}
                         alt={title}
                         loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                        className={`h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] ${
+                          SERVICE_IMG_POSITIONS[service.number] ?? 'object-center'
+                        }`}
                       />
                       <div
                         aria-hidden="true"
@@ -316,13 +330,15 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectQuoteT
                   : 'bg-gradient-to-br from-[#16161b] to-[#0c0c0f] border-white/[0.12]'
               }`}
             >
-              <div className="relative h-44 sm:h-52 w-full overflow-hidden bg-zinc-900">
+              <div className="relative aspect-[4/3] sm:aspect-[16/9] lg:aspect-auto lg:h-60 w-full overflow-hidden bg-zinc-900">
                 <img
                   key={activeStage.id}
                   src={STAGE_IMAGES[activeStage.id] ?? processBriefingImg}
                   alt={translatedStage?.title ?? activeStage.title}
                   loading="lazy"
-                  className="h-full w-full object-cover transition-opacity duration-300"
+                  className={`h-full w-full object-cover transition-opacity duration-300 ${
+                    STAGE_IMG_POSITIONS[activeStage.id] ?? 'object-center'
+                  }`}
                 />
                 <div
                   aria-hidden="true"
@@ -462,7 +478,11 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectQuoteT
         >
           <img
             src={ctaOfficeImg}
-            alt={isEn ? 'Modern glass skyscraper towers and urban architecture' : 'Rascacielos y arquitectura moderna de cristal'}
+            alt={
+              isEn
+                ? 'Nighttime twilight panorama of Tegucigalpa, Honduras'
+                : 'Panorámica nocturna de Tegucigalpa, Honduras al anochecer'
+            }
             loading="lazy"
             className="absolute inset-0 h-full w-full object-cover"
           />

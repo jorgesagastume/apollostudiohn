@@ -23,8 +23,8 @@ import { SectionTransition } from './components/SectionTransition';
 import { ServicesSection } from './components/ServicesSection';
 import { SupportWarrantyPage } from './components/SupportWarrantyPage';
 import { FloatingCard } from './components/FloatingCard';
-const studioStandardsImg = `${import.meta.env.BASE_URL}assets/pexels/2404843.jpg`;
-const faqDeskImg = `${import.meta.env.BASE_URL}assets/pexels/3861958.jpg`;
+const studioStandardsImg = `${import.meta.env.BASE_URL}assets/aistudio/DSCF1309-1_14baf7f7.jpg`;
+const faqDeskImg = `${import.meta.env.BASE_URL}assets/pexels/3184360.jpg`;
 
 type AppRouteKey =
   | 'inicio'
@@ -881,7 +881,7 @@ export default function App() {
                 className="lg:col-span-5"
                 delayIndex={2}
                 tiltStrength={5}
-                innerClassName={`relative min-h-[260px] lg:min-h-0 rounded-[28px] overflow-hidden border ${
+                innerClassName={`relative aspect-[4/5] sm:aspect-[4/3] lg:aspect-auto lg:min-h-[340px] rounded-[28px] overflow-hidden border ${
                   isLight ? 'border-zinc-200/90' : 'border-white/[0.12]'
                 }`}
               >
@@ -889,11 +889,11 @@ export default function App() {
                   src={studioStandardsImg}
                   alt={
                     isEn
-                      ? 'Modern skyscraper cityscape and corporate high-rise architecture'
-                      : 'Panorama de rascacielos y arquitectura corporativa moderna'
+                      ? 'Modern blue glass corporate tower in Tegucigalpa, Honduras'
+                      : 'Torre corporativa moderna de cristal en Tegucigalpa, Honduras'
                   }
                   loading="lazy"
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover object-[50%_28%]"
                 />
                 <div
                   aria-hidden="true"
@@ -933,7 +933,7 @@ export default function App() {
                 </h2>
               </div>
               <div
-                className={`sm:col-span-5 aspect-[16/9] overflow-hidden rounded-[22px] border ${
+                className={`sm:col-span-5 aspect-[4/3] sm:aspect-[16/10] overflow-hidden rounded-[22px] border ${
                   isLight
                     ? 'border-zinc-200/90 shadow-[0_12px_28px_rgba(0,0,0,0.05)]'
                     : 'border-white/[0.08] shadow-[0_14px_34px_rgba(0,0,0,0.35)]'
@@ -943,11 +943,11 @@ export default function App() {
                   src={faqDeskImg}
                   alt={
                     isEn
-                      ? 'Modern high-tech workstation with laptop and ultrawide screens'
-                      : 'Estación de trabajo tecnológica moderna con laptop y monitores para soporte continuo'
+                      ? 'Team answering client questions together around a tablet and laptop'
+                      : 'Equipo resolviendo dudas de un proyecto frente a tablet y laptop'
                   }
                   loading="lazy"
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover object-[50%_22%]"
                 />
               </div>
             </div>
