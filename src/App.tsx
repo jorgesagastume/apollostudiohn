@@ -23,6 +23,7 @@ import { SectionTransition } from './components/SectionTransition';
 import { ServicesSection } from './components/ServicesSection';
 import { SupportWarrantyPage } from './components/SupportWarrantyPage';
 import { FloatingCard } from './components/FloatingCard';
+import { NotFoundPage } from './components/NotFoundPage';
 const studioStandardsImg = `${import.meta.env.BASE_URL}assets/aistudio/DSCF1309-1_14baf7f7.jpg`;
 const faqDeskImg = `${import.meta.env.BASE_URL}assets/pexels/3184360.jpg`;
 
@@ -36,9 +37,10 @@ type AppRouteKey =
   | 'cotizar'
   | 'garantia-y-mantenimiento'
   | 'terminos-y-condiciones'
-  | 'politica-de-privacidad';
+  | 'politica-de-privacidad'
+  | 'not-found';
 
-type ActivePageState = 'home' | 'portfolio' | 'warranty' | 'terms' | 'privacy';
+type ActivePageState = 'home' | 'portfolio' | 'warranty' | 'terms' | 'privacy' | 'not-found';
 
 const BASE_PATH = import.meta.env.BASE_URL.endsWith('/')
   ? import.meta.env.BASE_URL
@@ -182,6 +184,18 @@ const ROUTE_SEO_META: Record<
         'Learn how Apollo Studio handles contact and quote details submitted on apollostudiohn.com and how to request updates or data deletion.',
     },
   },
+  'not-found': {
+    es: {
+      title: 'Página no encontrada (404) | Apollo Studio',
+      description:
+        'La dirección que buscaste no existe o cambió de lugar. Vuelve al inicio de Apollo Studio.',
+    },
+    en: {
+      title: 'Page not found (404) | Apollo Studio',
+      description:
+        'The address you looked for doesn’t exist or has moved. Return to Apollo Studio home.',
+    },
+  },
 };
 
 function upsertHeadMeta(
@@ -211,6 +225,9 @@ function parseRouteFromLocation(): AppRouteKey {
     : rawPath.replace(/^\/+/, '');
   const normalized = relative.replace(/^\/+|\/+$/g, '').toLowerCase();
 
+  if (normalized === '' || normalized === 'inicio' || normalized === 'index.html') {
+    return 'inicio';
+  }
   if (normalized === 'portfolio' || normalized === 'proyectos') return 'portfolio';
   if (normalized === 'servicios') return 'servicios';
   if (normalized === 'paquetes') return 'paquetes';
@@ -222,7 +239,7 @@ function parseRouteFromLocation(): AppRouteKey {
   }
   if (normalized === 'terminos-y-condiciones') return 'terminos-y-condiciones';
   if (normalized === 'politica-de-privacidad') return 'politica-de-privacidad';
-  return 'inicio';
+  return 'not-found';
 }
 
 function getPageStateForRoute(route: AppRouteKey): ActivePageState {
@@ -230,6 +247,7 @@ function getPageStateForRoute(route: AppRouteKey): ActivePageState {
   if (route === 'garantia-y-mantenimiento') return 'warranty';
   if (route === 'terminos-y-condiciones') return 'terms';
   if (route === 'politica-de-privacidad') return 'privacy';
+  if (route === 'not-found') return 'not-found';
   return 'home';
 }
 
@@ -298,7 +316,10 @@ export default function App() {
     };
   }, [activePage]);
 
-  const isHeaderDarkText = isLight && (activePage !== 'home' || scrolledIntoLight);
+  const isHeaderDarkText =
+    isLight &&
+    activePage !== 'not-found' &&
+    (activePage !== 'home' || scrolledIntoLight);
 
   const scrollToSectionByRoute = (route: AppRouteKey, instant = false) => {
     const sectionId = ROUTE_TO_SECTION[route];
@@ -314,6 +335,7 @@ export default function App() {
   };
 
   useEffect(() => {
+    const isNotFound = activeRoute === 'not-found';
     const meta = ROUTE_SEO_META[activeRoute][isEn ? 'en' : 'es'];
     const canonicalUrl =
       activeRoute === 'inicio' ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}/${activeRoute}`;
@@ -328,7 +350,6 @@ export default function App() {
       'og:description',
       meta.description
     );
-    upsertHeadMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
     upsertHeadMeta('meta[name="twitter:title"]', 'name', 'twitter:title', meta.title);
     upsertHeadMeta(
       'meta[name="twitter:description"]',
@@ -337,13 +358,30 @@ export default function App() {
       meta.description
     );
 
+    let robotsTag = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
     let canonicalTag = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (!canonicalTag) {
-      canonicalTag = document.createElement('link');
-      canonicalTag.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonicalTag);
+
+    if (isNotFound) {
+      upsertHeadMeta('meta[name="robots"]', 'name', 'robots', 'noindex, nofollow');
+      if (canonicalTag) {
+        canonicalTag.remove();
+      }
+      const ogUrlTag = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
+      if (ogUrlTag) {
+        ogUrlTag.remove();
+      }
+    } else {
+      if (robotsTag) {
+        robotsTag.remove();
+      }
+      upsertHeadMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
+      if (!canonicalTag) {
+        canonicalTag = document.createElement('link');
+        canonicalTag.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonicalTag);
+      }
+      canonicalTag.setAttribute('href', canonicalUrl);
     }
-    canonicalTag.setAttribute('href', canonicalUrl);
   }, [activeRoute, isEn]);
 
   useEffect(() => {
@@ -786,6 +824,8 @@ export default function App() {
             onSwitchLegal={openLegalPage}
             onOpenWarranty={openWarrantyPage}
           />
+        ) : activePage === 'not-found' ? (
+          <NotFoundPage onBackHome={() => navigateHomeToRoute('inicio')} />
         ) : (
           <>
             {/* Hero Interactive 3D Portfolio Carousel */}
