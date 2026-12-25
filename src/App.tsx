@@ -23,8 +23,8 @@ import { SectionTransition } from './components/SectionTransition';
 import { ServicesSection } from './components/ServicesSection';
 import { SupportWarrantyPage } from './components/SupportWarrantyPage';
 import { FloatingCard } from './components/FloatingCard';
-import studioStandardsImg from './assets/images/studio_standards_detail_1798069943176.jpg';
-import faqDeskImg from './assets/images/apollo_faq_desk_1798084572922.jpg';
+const studioStandardsImg = `${import.meta.env.BASE_URL}assets/pexels/2404843.jpg`;
+const faqDeskImg = `${import.meta.env.BASE_URL}assets/pexels/3861958.jpg`;
 
 type AppRouteKey =
   | 'inicio'
@@ -889,8 +889,8 @@ export default function App() {
                   src={studioStandardsImg}
                   alt={
                     isEn
-                      ? 'Minimalist corporate glass architecture'
-                      : 'Arquitectura corporativa minimalista en cristal'
+                      ? 'Modern skyscraper cityscape and corporate high-rise architecture'
+                      : 'Panorama de rascacielos y arquitectura corporativa moderna'
                   }
                   loading="lazy"
                   className="h-full w-full object-cover"
@@ -943,8 +943,8 @@ export default function App() {
                   src={faqDeskImg}
                   alt={
                     isEn
-                      ? 'Minimalist studio desk with notebook and brass pen'
-                      : 'Escritorio minimalista del estudio con libreta y pluma'
+                      ? 'Modern high-tech workstation with laptop and ultrawide screens'
+                      : 'Estación de trabajo tecnológica moderna con laptop y monitores para soporte continuo'
                   }
                   loading="lazy"
                   className="h-full w-full object-cover"

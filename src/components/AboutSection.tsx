@@ -2,10 +2,10 @@ import React, { useState } from 'react';
 import { useLocale } from '../context/LocaleContext';
 import { useTheme } from '../context/ThemeContext';
 import { FloatingCard } from './FloatingCard';
-import studioWorkspaceImg from '../assets/images/studio_workspace_wide_1798069942738.jpg';
-import aboutTeamImg from '../assets/images/apollo_about_team_1798084535957.jpg';
-import aboutArchImg from '../assets/images/apollo_about_lounge_1798084556414.jpg';
-import aboutDetailImg from '../assets/images/apollo_about_craft_1798084555705.jpg';
+const studioWorkspaceImg = `${import.meta.env.BASE_URL}assets/pexels/443383.jpg`;
+const aboutTeamImg = `${import.meta.env.BASE_URL}assets/pexels/3183150.jpg`;
+const aboutArchImg = `${import.meta.env.BASE_URL}assets/pexels/3184291.jpg`;
+const aboutDetailImg = `${import.meta.env.BASE_URL}assets/pexels/374074.jpg`;
 
 interface StoryStep {
   number: string;
@@ -126,8 +126,8 @@ export const AboutSection: React.FC = () => {
               src={studioWorkspaceImg}
               alt={
                 isEn
-                  ? 'Apollo Studio minimalist meeting space'
-                  : 'Sala de juntas minimalista de Apollo Studio'
+                  ? 'Modern glass skyscraper towers and contemporary studio architecture'
+                  : 'Rascacielos modernos de cristal y arquitectura corporativa contemporánea'
               }
               loading="lazy"
               className="h-full w-full object-cover object-center"
@@ -262,24 +262,24 @@ export const AboutSection: React.FC = () => {
           {[
             {
               src: aboutTeamImg,
-              altEs: 'Fundadores revisando propuestas impresas',
-              altEn: 'Founders reviewing printed design proposals',
-              captionEs: 'Dirección directa',
-              captionEn: 'Direct leadership',
+              altEs: 'Equipo de tecnología en sala ejecutiva con vista a rascacielos y laptops',
+              altEn: 'Tech team in executive glass boardroom with skyline view and laptops',
+              captionEs: 'Estrategia y equipo',
+              captionEn: 'Strategy & team',
             },
             {
               src: aboutArchImg,
-              altEs: 'Recepción minimalista en madera y travertino',
-              altEn: 'Minimalist oak and travertine reception lounge',
-              captionEs: 'Espacio del estudio',
-              captionEn: 'Studio environment',
+              altEs: 'Rascacielos iluminados y arquitectura moderna en metrópolis',
+              altEn: 'Illuminated modern skyscrapers and metropolitan architecture',
+              captionEs: 'Visión y escala moderna',
+              captionEn: 'Modern scale & vision',
             },
             {
               src: aboutDetailImg,
-              altEs: 'Manos alineando muestras de color y retículas',
-              altEn: 'Hands aligning color swatches and grid cards',
-              captionEs: 'Criterio en cada detalle',
-              captionEn: 'Craft in every detail',
+              altEs: 'Laptop moderna de alta gama con teclado retroiluminado en espacio oscuro',
+              altEn: 'High-end modern laptop with backlit keyboard in dark studio space',
+              captionEs: 'Hardware y precisión',
+              captionEn: 'Hardware & craft',
             },
           ].map((photo, idx) => (
             <figure key={photo.captionEs} className="space-y-4">

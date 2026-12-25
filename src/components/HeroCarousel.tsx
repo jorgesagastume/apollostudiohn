@@ -729,9 +729,9 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
 
           <div className="relative block w-full aspect-[16/9] overflow-hidden bg-[#080809] order-1 md:order-2">
             <img
-              src={`${import.meta.env.BASE_URL}assets/aistudio/pexels-anna-belousova-130658517-10325490_20c95fac.jpg`}
-              alt="Espacio de diseño web y desarrollo de aplicaciones móviles en Tegucigalpa — Apollo Studio"
-              className="h-full w-full object-cover object-[50%_70%]"
+              src={`${import.meta.env.BASE_URL}assets/pexels/830891.jpg`}
+              alt="Rascacielos modernos de cristal y arquitectura digital en Tegucigalpa — Apollo Studio"
+              className="h-full w-full object-cover object-center"
             />
             <div
               aria-hidden="true"

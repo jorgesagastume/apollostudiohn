@@ -6,15 +6,15 @@ import { LiquidGlassButton } from './LiquidGlass';
 import { FloatingCard } from './FloatingCard';
 import { PROCESS_STAGES, SERVICES } from '../data/portfolioData';
 import { EN_PROCESS_STAGES, EN_SERVICES } from '../data/translations';
-import serviceWebImg from '../assets/images/service_web_design_1798069941056.jpg';
-import serviceMobileImg from '../assets/images/service_mobile_apps_1798069942138.jpg';
-import serviceSystemImg from '../assets/images/service_design_systems_1798069942600.jpg';
-import serviceAuditImg from '../assets/images/service_ux_audit_1798069942437.jpg';
-import processBriefingImg from '../assets/images/apollo_proc_briefing_1798084534769.jpg';
-import processDesignImg from '../assets/images/apollo_proc_design_1798084535548.jpg';
-import processDevImg from '../assets/images/apollo_proc_dev_1798084535364.jpg';
-import processLaunchImg from '../assets/images/apollo_proc_launch_1798084537124.jpg';
-import ctaOfficeImg from '../assets/images/cta_executive_office_1798069943583.jpg';
+const serviceWebImg = `${import.meta.env.BASE_URL}assets/pexels/574071.jpg`;
+const serviceMobileImg = `${import.meta.env.BASE_URL}assets/pexels/1092644.jpg`;
+const serviceSystemImg = `${import.meta.env.BASE_URL}assets/pexels/4348401.jpg`;
+const serviceAuditImg = `${import.meta.env.BASE_URL}assets/pexels/3861964.jpg`;
+const processBriefingImg = `${import.meta.env.BASE_URL}assets/pexels/1181406.jpg`;
+const processDesignImg = `${import.meta.env.BASE_URL}assets/pexels/4974914.jpg`;
+const processDevImg = `${import.meta.env.BASE_URL}assets/pexels/4974920.jpg`;
+const processLaunchImg = `${import.meta.env.BASE_URL}assets/pexels/443383.jpg`;
+const ctaOfficeImg = `${import.meta.env.BASE_URL}assets/pexels/830891.jpg`;
 
 const SERVICE_IMAGES: Record<string, string> = {
   '01.': serviceWebImg,
@@ -462,7 +462,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectQuoteT
         >
           <img
             src={ctaOfficeImg}
-            alt={isEn ? 'Apollo Studio executive corridor' : 'Espacio ejecutivo de Apollo Studio'}
+            alt={isEn ? 'Modern glass skyscraper towers and urban architecture' : 'Rascacielos y arquitectura moderna de cristal'}
             loading="lazy"
             className="absolute inset-0 h-full w-full object-cover"
           />
