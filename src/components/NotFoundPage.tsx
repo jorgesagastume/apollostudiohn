@@ -3,6 +3,7 @@ import { ArrowLeft } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useLocale } from '../context/LocaleContext';
 import { LiquidGlassButton } from './LiquidGlass';
+import { ParallaxImage } from './ParallaxImage';
 
 const tguNightBackdrop = `${import.meta.env.BASE_URL}assets/honduras/tgu_night_long_exposure.jpg`;
 
@@ -26,12 +27,16 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({ onBackHome }) => {
         className="pointer-events-none absolute inset-0 -z-20 bg-gradient-to-b from-[#080809] via-[#0e1118] to-[#080809]"
       >
         {!imageFailed && (
-          <img
+          <ParallaxImage
+            fill
+            mode="hero"
             src={tguNightBackdrop}
             alt=""
+            intensity={20}
+            loading="eager"
             referrerPolicy="no-referrer"
             onError={() => setImageFailed(true)}
-            className="h-full w-full object-cover object-[50%_58%]"
+            imgClassName="object-[50%_58%]"
           />
         )}
       </div>

@@ -2,10 +2,11 @@ import React, { useState } from 'react';
 import { useLocale } from '../context/LocaleContext';
 import { useTheme } from '../context/ThemeContext';
 import { FloatingCard } from './FloatingCard';
+import { ParallaxImage } from './ParallaxImage';
 const studioWorkspaceImg = `${import.meta.env.BASE_URL}assets/honduras/tgu_summer.jpg`;
-const aboutTeamImg = `${import.meta.env.BASE_URL}assets/honduras/tgu_skyline_tower.jpg`;
-const aboutArchImg = `${import.meta.env.BASE_URL}assets/honduras/tgu_clouds.jpg`;
-const aboutDetailImg = `${import.meta.env.BASE_URL}assets/honduras/tgu_view.jpg`;
+const aboutTeamImg = `${import.meta.env.BASE_URL}assets/honduras/tgu_campus.jpg`;
+const aboutArchImg = `${import.meta.env.BASE_URL}assets/honduras/tgu_teatro.jpg`;
+const aboutDetailImg = `${import.meta.env.BASE_URL}assets/honduras/tgu_catedral.jpg`;
 
 interface StoryStep {
   number: string;
@@ -122,15 +123,16 @@ export const AboutSection: React.FC = () => {
               isLight ? 'border-zinc-200/90' : 'border-white/[0.12]'
             }`}
           >
-            <img
+            <ParallaxImage
+              fill
               src={studioWorkspaceImg}
               alt={
                 isEn
                   ? 'Panoramic skyline of modern towers in Tegucigalpa, Honduras'
                   : 'Panorámica de torres modernas y montañas en Tegucigalpa, Honduras'
               }
-              loading="lazy"
-              className="h-full w-full object-cover object-[50%_58%]"
+              intensity={20}
+              imgClassName="object-[50%_58%]"
             />
           </FloatingCard>
           <figcaption
@@ -257,32 +259,32 @@ export const AboutSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Studio Culture & Craft — 3-Photo Editorial Gallery */}
+        {/* Architectural Landmarks — 3 Distinct Buildings in Tegucigalpa */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {[
             {
               src: aboutTeamImg,
-              altEs: 'Torre moderna de cristal y panorama urbano de Tegucigalpa, Honduras',
-              altEn: 'Modern glass tower and urban skyline of Tegucigalpa, Honduras',
-              captionEs: 'Zona corporativa de Tegucigalpa',
-              captionEn: 'Tegucigalpa corporate district',
-              position: 'object-[50%_38%]',
+              altEs: 'Columnata y fachada de campus universitario en Tegucigalpa, Honduras',
+              altEn: 'Colonnade and facade of a university campus in Tegucigalpa, Honduras',
+              captionEs: 'Campus en Tegucigalpa',
+              captionEn: 'Campus in Tegucigalpa',
+              position: 'object-[50%_46%]',
             },
             {
               src: aboutArchImg,
-              altEs: 'Vista urbana de edificios en Tegucigalpa bajo cielo despejado con nubes',
-              altEn: 'Urban skyline of Tegucigalpa under bright blue sky with clouds',
-              captionEs: 'Horizonte de la capital',
-              captionEn: 'Capital city skyline',
-              position: 'object-[50%_68%]',
+              altEs: 'Fachada de piedra del Teatro Nacional Manuel Bonilla en Tegucigalpa, Honduras',
+              altEn: 'Stone facade of the Manuel Bonilla National Theater in Tegucigalpa, Honduras',
+              captionEs: 'Teatro Nacional Manuel Bonilla',
+              captionEn: 'Manuel Bonilla National Theater',
+              position: 'object-[50%_42%]',
             },
             {
               src: aboutDetailImg,
-              altEs: 'Panorámica aérea de la ciudad de Tegucigalpa y sus montañas',
-              altEn: 'Aerial panorama of Tegucigalpa city and surrounding mountains',
-              captionEs: 'Valle de Tegucigalpa',
-              captionEn: 'Tegucigalpa valley',
-              position: 'object-[50%_52%]',
+              altEs: 'Campanario de la Catedral Metropolitana de Tegucigalpa entre palmeras',
+              altEn: 'Bell tower of the Metropolitan Cathedral of Tegucigalpa framed by palm trees',
+              captionEs: 'Catedral Metropolitana de Tegucigalpa',
+              captionEn: 'Metropolitan Cathedral of Tegucigalpa',
+              position: 'object-[50%_38%]',
             },
           ].map((photo, idx) => (
             <figure key={photo.captionEs}>
@@ -293,11 +295,12 @@ export const AboutSection: React.FC = () => {
                   isLight ? 'border-zinc-200/90' : 'border-white/[0.12]'
                 }`}
               >
-                <img
+                <ParallaxImage
+                  fill
                   src={photo.src}
                   alt={isEn ? photo.altEn : photo.altEs}
-                  loading="lazy"
-                  className={`h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04] ${photo.position}`}
+                  intensity={16}
+                  imgClassName={`transition-transform duration-500 ease-out group-hover:scale-[1.04] ${photo.position}`}
                 />
               </FloatingCard>
             </figure>

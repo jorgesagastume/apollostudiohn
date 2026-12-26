@@ -24,6 +24,7 @@ import { ServicesSection } from './components/ServicesSection';
 import { SupportWarrantyPage } from './components/SupportWarrantyPage';
 import { FloatingCard } from './components/FloatingCard';
 import { NotFoundPage } from './components/NotFoundPage';
+import { ParallaxImage } from './components/ParallaxImage';
 const studioStandardsImg = `${import.meta.env.BASE_URL}assets/aistudio/DSCF1309-1_14baf7f7.jpg`;
 const faqDeskImg = `${import.meta.env.BASE_URL}assets/pexels/3184360.jpg`;
 
@@ -925,15 +926,16 @@ export default function App() {
                   isLight ? 'border-zinc-200/90' : 'border-white/[0.12]'
                 }`}
               >
-                <img
+                <ParallaxImage
+                  fill
                   src={studioStandardsImg}
                   alt={
                     isEn
                       ? 'Modern blue glass corporate tower in Tegucigalpa, Honduras'
                       : 'Torre corporativa moderna de cristal en Tegucigalpa, Honduras'
                   }
-                  loading="lazy"
-                  className="h-full w-full object-cover object-[50%_28%]"
+                  intensity={20}
+                  imgClassName="object-[50%_28%]"
                 />
                 <div
                   aria-hidden="true"
@@ -979,15 +981,15 @@ export default function App() {
                     : 'border-white/[0.08] shadow-[0_14px_34px_rgba(0,0,0,0.35)]'
                 }`}
               >
-                <img
+                <ParallaxImage
                   src={faqDeskImg}
                   alt={
                     isEn
                       ? 'Team answering client questions together around a tablet and laptop'
                       : 'Equipo resolviendo dudas de un proyecto frente a tablet y laptop'
                   }
-                  loading="lazy"
-                  className="h-full w-full object-cover object-[50%_22%]"
+                  intensity={16}
+                  imgClassName="object-[50%_22%]"
                 />
               </div>
             </div>

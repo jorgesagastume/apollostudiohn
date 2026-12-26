@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useLocale } from '../context/LocaleContext';
 import { HERO_CAROUSEL_PROJECTS } from '../data/portfolioData';
 import { LiquidGlassButton } from './LiquidGlass';
+import { ParallaxImage } from './ParallaxImage';
 import { PortfolioSlideArt } from './PortfolioSlideArt';
 
 interface HeroCarouselProps {
@@ -669,14 +670,16 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
         {/* Row 1: Modern Tegucigalpa city architecture photo Left / Text Right */}
         <div className="grid grid-cols-1 md:grid-cols-2 md:rounded-[32px] md:overflow-hidden md:border md:border-white/[0.08] md:bg-gradient-to-br md:from-[#121216] md:to-[#09090b] md:shadow-[0_24px_64px_rgba(0,0,0,0.45)]">
           <div className="relative block w-full aspect-[4/3] sm:aspect-[16/10] md:aspect-[16/10] overflow-hidden bg-[#000000] order-1 md:order-1">
-            <img
+            <ParallaxImage
               src={`${import.meta.env.BASE_URL}assets/honduras/tgu_centro_civico.jpg`}
               alt={
                 isEn
                   ? 'Modern glass towers and plaza at Centro Cívico Gubernamental in Tegucigalpa, Honduras'
                   : 'Torres modernas de cristal y plaza del Centro Cívico Gubernamental en Tegucigalpa, Honduras'
               }
-              className="h-full w-full object-cover object-[50%_58%]"
+              intensity={20}
+              loading="eager"
+              imgClassName="object-[50%_58%]"
             />
             <div
               aria-hidden="true"
@@ -736,10 +739,11 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
           </div>
 
           <div className="relative block w-full aspect-[4/3] sm:aspect-[16/10] md:aspect-[16/10] overflow-hidden bg-[#080809] order-1 md:order-2">
-            <img
+            <ParallaxImage
               src={`${import.meta.env.BASE_URL}assets/aistudio/ac520bd7-64e0-488e-84dc-7fb222f2583b_bb0e166a.jpeg`}
               alt="Vista nocturna de torres modernas en Tegucigalpa, Honduras — Apollo Studio"
-              className="h-full w-full object-cover object-[50%_40%]"
+              intensity={20}
+              imgClassName="object-[50%_40%]"
             />
             <div
               aria-hidden="true"

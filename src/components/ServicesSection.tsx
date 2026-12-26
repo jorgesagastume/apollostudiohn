@@ -4,6 +4,7 @@ import { useLocale } from '../context/LocaleContext';
 import { useTheme } from '../context/ThemeContext';
 import { LiquidGlassButton } from './LiquidGlass';
 import { FloatingCard } from './FloatingCard';
+import { ParallaxImage } from './ParallaxImage';
 import { PROCESS_STAGES, SERVICES } from '../data/portfolioData';
 import { EN_PROCESS_STAGES, EN_SERVICES } from '../data/translations';
 const serviceWebImg = `${import.meta.env.BASE_URL}assets/pexels/574071.jpg`;
@@ -128,11 +129,11 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectQuoteT
                 >
                   <div>
                     <div className="relative aspect-[4/3] sm:aspect-[16/10] w-full overflow-hidden bg-zinc-900">
-                      <img
+                      <ParallaxImage
                         src={coverImg}
                         alt={title}
-                        loading="lazy"
-                        className={`h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] ${
+                        intensity={16}
+                        imgClassName={`transition-transform duration-500 ease-out group-hover:scale-[1.03] ${
                           SERVICE_IMG_POSITIONS[service.number] ?? 'object-center'
                         }`}
                       />
@@ -331,12 +332,12 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectQuoteT
               }`}
             >
               <div className="relative aspect-[4/3] sm:aspect-[16/9] lg:aspect-auto lg:h-60 w-full overflow-hidden bg-zinc-900">
-                <img
+                <ParallaxImage
                   key={activeStage.id}
                   src={STAGE_IMAGES[activeStage.id] ?? processBriefingImg}
                   alt={translatedStage?.title ?? activeStage.title}
-                  loading="lazy"
-                  className={`h-full w-full object-cover transition-opacity duration-300 ${
+                  intensity={16}
+                  imgClassName={`transition-opacity duration-300 ${
                     STAGE_IMG_POSITIONS[activeStage.id] ?? 'object-center'
                   }`}
                 />
@@ -476,15 +477,15 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectQuoteT
             isLight ? 'border-zinc-200/90' : 'border-amber-400/25'
           }`}
         >
-          <img
+          <ParallaxImage
+            fill
             src={ctaOfficeImg}
             alt={
               isEn
                 ? 'Nighttime twilight panorama of Tegucigalpa, Honduras'
                 : 'Panorámica nocturna de Tegucigalpa, Honduras al anochecer'
             }
-            loading="lazy"
-            className="absolute inset-0 h-full w-full object-cover"
+            intensity={22}
           />
           <div
             aria-hidden="true"
