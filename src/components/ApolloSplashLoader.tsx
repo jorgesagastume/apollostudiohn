@@ -120,7 +120,7 @@ interface SampledPoint {
  */
 async function sampleOfficialApolloLogo(maxParticles: number): Promise<SampledPoint[]> {
   const baseUrl = import.meta.env.BASE_URL;
-  const logoImg = await loadImage(`${baseUrl}assets/apollo-logo-navy-square.png?v=7`);
+  const logoImg = await loadImage(`${baseUrl}assets/apollo-logo-navy-square.png?v=8`);
 
   const sampleSize = 512;
   const canvas = document.createElement('canvas');
