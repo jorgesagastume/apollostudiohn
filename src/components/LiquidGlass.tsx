@@ -1,13 +1,17 @@
 import React, { useEffect, useRef, useState } from 'react';
 
+export type LiquidGlassMode = 'pill' | 'lens';
+
 interface FilterEntry {
   id: string;
   w: number;
   h: number;
   r: number;
+  mode: LiquidGlassMode;
   mapUrl: string;
   baseScale: number;
   caOffset: number;
+  softBlur: number;
 }
 
 type RegistryListener = () => void;
@@ -20,9 +24,11 @@ let sharedGlCanvas: HTMLCanvasElement | null = null;
 let sharedGl: WebGLRenderingContext | null = null;
 let sharedGlProgram: WebGLProgram | null = null;
 let sharedGlUniforms: {
+  uTexRes: WebGLUniformLocation | null;
   uRes: WebGLUniformLocation | null;
   uHalf: WebGLUniformLocation | null;
   uRadius: WebGLUniformLocation | null;
+  uLens: WebGLUniformLocation | null;
 } | null = null;
 let glInitAttempted = false;
 
@@ -74,12 +80,17 @@ function ensureWebGL(): boolean {
       void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }
     `;
 
-    // Exact SDF capsule math with flat clean center and outer-rim refraction only
+    // Capsule SDF displacement shader:
+    // - u_lens = 0 ('pill'): outer-rim refraction with flat center
+    // - u_lens = 1 ('lens'): smooth convex glass body distortion that warps the background
+    //   passing underneath the pill without harsh mirror reflections on the border
     const fsSource = `
       precision highp float;
+      uniform vec2 u_texRes;
       uniform vec2 u_res;
       uniform vec2 u_half;
       uniform float u_radius;
+      uniform float u_lens;
 
       float sdCapsule(vec2 p, vec2 b, float r) {
         vec2 d = abs(p) - b;
@@ -95,21 +106,31 @@ function ensureWebGL(): boolean {
       }
 
       void main() {
-        vec2 px = vec2(gl_FragCoord.x, u_res.y - gl_FragCoord.y);
+        vec2 uv = gl_FragCoord.xy / u_texRes;
+        vec2 px = vec2(uv.x * u_res.x, (1.0 - uv.y) * u_res.y);
         vec2 center = u_res * 0.5;
         float r = clamp(u_radius, 1.0, min(u_half.x, u_half.y));
         vec2 b = max(u_half - vec2(r), vec2(0.0));
         vec2 rel = px - center;
         float dist = sdCapsule(rel, b, r);
 
-        // Strictly 0.0 displacement in the interior for razor-sharp text/icons
-        float rimWidth = r * 0.42;
-        float rimMask = smoothstep(-rimWidth, -1.0, dist);
-        float edgeCurve = pow(rimMask, 2.4);
+        vec2 rawBend = vec2(0.0);
 
-        vec2 n = capsuleNormal(rel, b, r);
-        // Stronger lateral bending like a thick lens edge, normalized to [0..1]
-        vec2 rawBend = n * vec2(1.15, 0.45) * edgeCurve;
+        if (u_lens > 0.5) {
+          // Clear, smooth full-body optical lens (no high-frequency ripples to avoid pixelation).
+          vec2 nUv = rel / max(u_half, vec2(1.0));
+          float pillBendY = -nUv.y * 0.96;
+          float pillBendX = -nUv.x * (0.32 + 0.62 * abs(nUv.x));
+          rawBend = vec2(pillBendX, pillBendY);
+        } else {
+          // Strictly 0.0 displacement in the interior for razor-sharp text/icons on small buttons
+          float rimWidth = r * 0.42;
+          float rimMask = smoothstep(-rimWidth, -1.0, dist);
+          float edgeCurve = pow(rimMask, 2.4);
+          vec2 n = capsuleNormal(rel, b, r);
+          rawBend = n * vec2(1.15, 0.45) * edgeCurve;
+        }
+
         vec2 clampedBend = clamp(rawBend, vec2(-1.0), vec2(1.0));
         vec2 encoded = vec2(0.5) + clampedBend * 0.49;
 
@@ -160,9 +181,11 @@ function ensureWebGL(): boolean {
     sharedGl = gl;
     sharedGlProgram = program;
     sharedGlUniforms = {
+      uTexRes: gl.getUniformLocation(program, 'u_texRes'),
       uRes: gl.getUniformLocation(program, 'u_res'),
       uHalf: gl.getUniformLocation(program, 'u_half'),
       uRadius: gl.getUniformLocation(program, 'u_radius'),
+      uLens: gl.getUniformLocation(program, 'u_lens'),
     };
     return true;
   } catch {
@@ -177,7 +200,14 @@ function ensureWebGL(): boolean {
 /**
  * Pure 2D-canvas fallback matching the exact GLSL SDF math if WebGL is unavailable.
  */
-function renderDisplacementMap2D(texW: number, texH: number, radiusPx: number): string {
+function renderDisplacementMap2D(
+  texW: number,
+  texH: number,
+  worldW: number,
+  worldH: number,
+  radiusPx: number,
+  mode: LiquidGlassMode
+): string {
   const canvas = document.createElement('canvas');
   canvas.width = texW;
   canvas.height = texH;
@@ -186,10 +216,10 @@ function renderDisplacementMap2D(texW: number, texH: number, radiusPx: number): 
 
   const img = ctx.createImageData(texW, texH);
   const data = img.data;
-  const cx = texW * 0.5;
-  const cy = texH * 0.5;
-  const halfX = texW * 0.5;
-  const halfY = texH * 0.5;
+  const cx = worldW * 0.5;
+  const cy = worldH * 0.5;
+  const halfX = worldW * 0.5;
+  const halfY = worldH * 0.5;
   const r = Math.max(1, Math.min(radiusPx, Math.min(halfX, halfY)));
   const bx = Math.max(0, halfX - r);
   const by = Math.max(0, halfY - r);
@@ -210,33 +240,38 @@ function renderDisplacementMap2D(texW: number, texH: number, radiusPx: number): 
 
   for (let y = 0; y < texH; y++) {
     for (let x = 0; x < texW; x++) {
-      const rx = x + 0.5 - cx;
-      const ry = y + 0.5 - cy;
+      const rx = ((x + 0.5) / texW) * worldW - cx;
+      const ry = ((y + 0.5) / texH) * worldH - cy;
       const dist = sdCapsule(rx, ry);
-      const rimMask = smoothstep(-rimWidth, -1.0, dist);
-      const edgeCurve = Math.pow(rimMask, 2.4);
 
-      let red = 128;
-      let green = 128;
+      let bendX = 0;
+      let bendY = 0;
 
-      if (edgeCurve > 0.0001) {
-        const e = 1.5;
-        const gx = sdCapsule(rx + e, ry) - sdCapsule(rx - e, ry);
-        const gy = sdCapsule(rx, ry + e) - sdCapsule(rx, ry - e);
-        const glen = Math.hypot(gx, gy);
-        if (glen > 0.0001) {
-          const nx = gx / glen;
-          const ny = gy / glen;
-          const bendX = Math.max(-1, Math.min(1, nx * 1.15 * edgeCurve));
-          const bendY = Math.max(-1, Math.min(1, ny * 0.45 * edgeCurve));
-          red = Math.round((0.5 + bendX * 0.49) * 255);
-          green = Math.round((0.5 + bendY * 0.49) * 255);
-        }
+      const e = 1.5;
+      const gx = sdCapsule(rx + e, ry) - sdCapsule(rx - e, ry);
+      const gy = sdCapsule(rx, ry + e) - sdCapsule(rx, ry - e);
+      const glen = Math.hypot(gx, gy);
+      const nx = glen > 0.0001 ? gx / glen : 0;
+      const ny = glen > 0.0001 ? gy / glen : 0;
+
+      if (mode === 'lens') {
+        const nUvX = rx / Math.max(halfX, 1);
+        const nUvY = ry / Math.max(halfY, 1);
+        bendX = -nUvX * (0.32 + 0.62 * Math.abs(nUvX));
+        bendY = -nUvY * 0.96;
+      } else {
+        const rimMask = smoothstep(-rimWidth, -1.0, dist);
+        const edgeCurve = Math.pow(rimMask, 2.4);
+        bendX = nx * 1.15 * edgeCurve;
+        bendY = ny * 0.45 * edgeCurve;
       }
 
+      bendX = Math.max(-1, Math.min(1, bendX));
+      bendY = Math.max(-1, Math.min(1, bendY));
+
       const idx = (y * texW + x) * 4;
-      data[idx] = red;
-      data[idx + 1] = green;
+      data[idx] = Math.round((0.5 + bendX * 0.49) * 255);
+      data[idx + 1] = Math.round((0.5 + bendY * 0.49) * 255);
       data[idx + 2] = 128;
       data[idx + 3] = 255;
     }
@@ -246,24 +281,39 @@ function renderDisplacementMap2D(texW: number, texH: number, radiusPx: number): 
   return canvas.toDataURL('image/png');
 }
 
-function getOrCreateFilter(rawW: number, rawH: number, rawR: number): FilterEntry | null {
+function getOrCreateFilter(
+  rawW: number,
+  rawH: number,
+  rawR: number,
+  mode: LiquidGlassMode = 'pill'
+): FilterEntry | null {
   if (typeof window === 'undefined' || !supportsLiveSvgBackdrop()) return null;
 
-  // Quantize to 4px buckets so matching pills share a single cached SDF texture
-  const w = Math.max(24, Math.round(rawW / 4) * 4);
-  const h = Math.max(20, Math.round(rawH / 4) * 4);
+  // Match exact pill dimensions for lens mode (no 512px clamping!) so Chromium
+  // backdrop-filter feImage spans 100% of wide capsules edge-to-edge instead of a corner.
+  const w =
+    mode === 'lens'
+      ? Math.max(24, Math.round(rawW))
+      : Math.max(24, Math.round(rawW / 4) * 4);
+  const h =
+    mode === 'lens'
+      ? Math.max(20, Math.round(rawH))
+      : Math.max(20, Math.round(rawH / 4) * 4);
   const r = Math.max(4, Math.min(Math.round(rawR / 2) * 2, Math.floor(Math.min(w, h) * 0.5)));
-  const id = `lg-sdf-${w}x${h}-r${r}`;
+  const id = `lg-sdf-${mode}-${w}x${h}-r${r}`;
 
   const existing = filterRegistry.get(id);
   if (existing) return existing;
 
-  // Respect devicePixelRatio capped at 2 and keep textures crisp & compact
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const texW = Math.min(512, Math.round(w * dpr));
-  const texH = Math.min(512, Math.round(h * dpr));
-  const scaleRatio = texW / w;
-  const texR = r * scaleRatio;
+  const texW =
+    mode === 'lens'
+      ? Math.min(2048, Math.max(64, Math.round(w * (w <= 600 ? dpr : 1))))
+      : Math.min(512, Math.max(64, Math.round(w * dpr)));
+  const texH =
+    mode === 'lens'
+      ? Math.min(512, Math.max(48, Math.round(h * (w <= 600 ? dpr : 1))))
+      : Math.min(256, Math.max(48, Math.round(h * dpr)));
 
   let mapUrl = '';
 
@@ -272,9 +322,11 @@ function getOrCreateFilter(rawW: number, rawH: number, rawR: number): FilterEntr
     sharedGlCanvas.height = texH;
     sharedGl.viewport(0, 0, texW, texH);
     sharedGl.useProgram(sharedGlProgram);
-    if (sharedGlUniforms.uRes) sharedGl.uniform2f(sharedGlUniforms.uRes, texW, texH);
-    if (sharedGlUniforms.uHalf) sharedGl.uniform2f(sharedGlUniforms.uHalf, texW * 0.5, texH * 0.5);
-    if (sharedGlUniforms.uRadius) sharedGl.uniform1f(sharedGlUniforms.uRadius, texR);
+    if (sharedGlUniforms.uTexRes) sharedGl.uniform2f(sharedGlUniforms.uTexRes, texW, texH);
+    if (sharedGlUniforms.uRes) sharedGl.uniform2f(sharedGlUniforms.uRes, w, h);
+    if (sharedGlUniforms.uHalf) sharedGl.uniform2f(sharedGlUniforms.uHalf, w * 0.5, h * 0.5);
+    if (sharedGlUniforms.uRadius) sharedGl.uniform1f(sharedGlUniforms.uRadius, r);
+    if (sharedGlUniforms.uLens) sharedGl.uniform1f(sharedGlUniforms.uLens, mode === 'lens' ? 1.0 : 0.0);
     sharedGl.drawArrays(sharedGl.TRIANGLES, 0, 6);
     try {
       mapUrl = sharedGlCanvas.toDataURL('image/png');
@@ -284,22 +336,30 @@ function getOrCreateFilter(rawW: number, rawH: number, rawR: number): FilterEntr
   }
 
   if (!mapUrl) {
-    mapUrl = renderDisplacementMap2D(texW, texH, texR);
+    mapUrl = renderDisplacementMap2D(texW, texH, w, h, r, mode);
   }
   if (!mapUrl) return null;
 
-  // Proportional rim refraction & very subtle RGB chromatic aberration strictly on outer edge
-  const baseScale = Math.max(8, Math.min(30, Math.round(h * 0.36)));
-  const caOffset = Math.max(1.2, Number((baseScale * 0.2).toFixed(1)));
+  const baseScale =
+    mode === 'lens'
+      ? Math.max(12, Math.min(20, Math.round(h * 0.3)))
+      : Math.max(8, Math.min(30, Math.round(h * 0.36)));
+  const caOffset =
+    mode === 'lens'
+      ? 0
+      : Math.max(1.2, Number((baseScale * 0.2).toFixed(1)));
+  const softBlur = mode === 'lens' ? 0.75 : 0;
 
   const entry: FilterEntry = {
     id,
     w,
     h,
     r,
+    mode,
     mapUrl,
     baseScale,
     caOffset,
+    softBlur,
   };
 
   filterRegistry.set(id, entry);
@@ -334,77 +394,124 @@ export const LiquidGlassFilterRegistry: React.FC = () => {
       className="pointer-events-none fixed left-0 top-0 h-0 w-0 overflow-hidden"
     >
       <defs>
-        {filters.map((f) => (
-          <filter
-            key={f.id}
-            id={f.id}
-            x="0%"
-            y="0%"
-            width="100%"
-            height="100%"
-            filterUnits="objectBoundingBox"
-            colorInterpolationFilters="sRGB"
-          >
-            <feImage
-              href={f.mapUrl}
+        {filters.map((f) =>
+          f.mode === 'lens' ? (
+            <filter
+              key={f.id}
+              id={f.id}
               x="0"
               y="0"
+              width={f.w}
+              height={f.h}
+              filterUnits="userSpaceOnUse"
+              primitiveUnits="userSpaceOnUse"
+              colorInterpolationFilters="sRGB"
+            >
+              <feImage
+                href={f.mapUrl}
+                x="0"
+                y="0"
+                width={f.w}
+                height={f.h}
+                preserveAspectRatio="none"
+                result="sdfMap"
+              />
+              {/* Pre-displacement duplicate-edge anti-aliasing prevents stepping */}
+              <feGaussianBlur
+                in="SourceGraphic"
+                stdDeviation={f.softBlur}
+                edgeMode="duplicate"
+                result="smoothSrc"
+              />
+              {/* Smooth full-body liquid refraction across 100% of the element */}
+              <feDisplacementMap
+                in="smoothSrc"
+                in2="sdfMap"
+                scale={f.baseScale}
+                xChannelSelector="R"
+                yChannelSelector="G"
+                result="refracted"
+              />
+              {/* Tiny post-pass smooth melts nearest-neighbor pixelation inside Chromium */}
+              <feGaussianBlur
+                in="refracted"
+                stdDeviation={0.45}
+                edgeMode="duplicate"
+              />
+            </filter>
+          ) : (
+            <filter
+              key={f.id}
+              id={f.id}
+              x="0%"
+              y="0%"
               width="100%"
               height="100%"
-              preserveAspectRatio="none"
-              result="sdfMap"
-            />
+              filterUnits="objectBoundingBox"
+              colorInterpolationFilters="sRGB"
+            >
+              <feImage
+                href={f.mapUrl}
+                x="0"
+                y="0"
+                width="100%"
+                height="100%"
+                preserveAspectRatio="none"
+                result="sdfMap"
+              />
+              <>
+                {/* Optical rim refraction with subtle RGB chromatic dispersion */}
+                <feDisplacementMap
+                  in="SourceGraphic"
+                  in2="sdfMap"
+                  scale={f.baseScale + f.caOffset}
+                  xChannelSelector="R"
+                  yChannelSelector="G"
+                  result="dispR"
+                />
+                <feColorMatrix
+                  in="dispR"
+                  type="matrix"
+                  values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"
+                  result="red"
+                />
 
-            {/* Rim-only lateral refraction with subtle RGB dispersion (0% in center) */}
-            <feDisplacementMap
-              in="SourceGraphic"
-              in2="sdfMap"
-              scale={f.baseScale + f.caOffset}
-              xChannelSelector="R"
-              yChannelSelector="G"
-              result="dispR"
-            />
-            <feColorMatrix
-              in="dispR"
-              type="matrix"
-              values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"
-              result="red"
-            />
+                <feDisplacementMap
+                  in="SourceGraphic"
+                  in2="sdfMap"
+                  scale={f.baseScale}
+                  xChannelSelector="R"
+                  yChannelSelector="G"
+                  result="dispG"
+                />
+                <feColorMatrix
+                  in="dispG"
+                  type="matrix"
+                  values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0"
+                  result="green"
+                />
 
-            <feDisplacementMap
-              in="SourceGraphic"
-              in2="sdfMap"
-              scale={f.baseScale}
-              xChannelSelector="R"
-              yChannelSelector="G"
-              result="dispG"
-            />
-            <feColorMatrix
-              in="dispG"
-              type="matrix"
-              values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0"
-              result="green"
-            />
+                <feDisplacementMap
+                  in="SourceGraphic"
+                  in2="sdfMap"
+                  scale={Math.max(0, f.baseScale - f.caOffset)}
+                  xChannelSelector="R"
+                  yChannelSelector="G"
+                  result="dispB"
+                />
+                <feColorMatrix
+                  in="dispB"
+                  type="matrix"
+                  values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0"
+                  result="blue"
+                />
 
-            <feDisplacementMap
-              in="SourceGraphic"
-              in2="sdfMap"
-              scale={Math.max(0, f.baseScale - f.caOffset)}
-              xChannelSelector="R"
-              yChannelSelector="G"
-              result="dispB"
-            />
-            <feColorMatrix
-              in="dispB"
-              type="matrix"
-              values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0"
-              result="blue"
-            />
-
-            <feBlend in="red" in2="green" mode="screen" result="rg" />
-            <feBlend in="rg" in2="blue" mode="screen" />
-          </filter>
-        ))}
+                <feBlend in="red" in2="green" mode="screen" result="rg" />
+                <feBlend in="rg" in2="blue" mode="screen" />
+              </>
+            </filter>
+          )
+        )}
       </defs>
     </svg>
   );
@@ -416,7 +523,10 @@ export const LiquidGlassFilterRegistry: React.FC = () => {
  * - Pauses/skips filter work for elements outside the viewport via IntersectionObserver.
  * - Falls back cleanly to CSS backdrop-filter if WebGL/SVG backdrop refraction is unavailable.
  */
-export function useLiquidGlassPill<T extends HTMLElement = HTMLButtonElement>(enabled = true) {
+export function useLiquidGlassPill<T extends HTMLElement = HTMLButtonElement>(
+  enabled = true,
+  mode: LiquidGlassMode = 'pill'
+) {
   const ref = useRef<T | null>(null);
   const [filterId, setFilterId] = useState<string | null>(null);
 
@@ -439,7 +549,7 @@ export function useLiquidGlassPill<T extends HTMLElement = HTMLButtonElement>(en
       if (rect.width < 12 || rect.height < 12) return;
       const computed = window.getComputedStyle(ref.current);
       const rawRadius = parseFloat(computed.borderTopLeftRadius) || rect.height * 0.5;
-      const entry = getOrCreateFilter(rect.width, rect.height, rawRadius);
+      const entry = getOrCreateFilter(rect.width, rect.height, rawRadius, mode);
       setFilterId(entry ? entry.id : null);
     };
 
@@ -485,7 +595,7 @@ export function useLiquidGlassPill<T extends HTMLElement = HTMLButtonElement>(en
       observer?.disconnect();
       resizeObserver?.disconnect();
     };
-  }, [enabled]);
+  }, [enabled, mode]);
 
   const style: React.CSSProperties | undefined =
     enabled && filterId
@@ -500,6 +610,7 @@ export function useLiquidGlassPill<T extends HTMLElement = HTMLButtonElement>(en
 
 interface LiquidGlassButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   enabled?: boolean;
+  mode?: LiquidGlassMode;
 }
 
 /**
@@ -507,19 +618,28 @@ interface LiquidGlassButtonProps extends React.ButtonHTMLAttributes<HTMLButtonEl
  */
 export const LiquidGlassButton: React.FC<LiquidGlassButtonProps> = ({
   enabled = true,
+  mode = 'lens',
   className = '',
   style,
   children,
   ...rest
 }) => {
-  const { ref, style: glassStyle, hasLiveRefraction } = useLiquidGlassPill<HTMLButtonElement>(enabled);
+  const { ref, style: glassStyle, hasLiveRefraction } = useLiquidGlassPill<HTMLButtonElement>(
+    enabled,
+    mode
+  );
+  const glassClass = enabled
+    ? mode === 'lens'
+      ? 'liquid-glass-lens'
+      : 'liquid-glass-pill'
+    : '';
 
   return (
     <button
       ref={ref}
       style={glassStyle ? { ...style, ...glassStyle } : style}
       data-liquid-live={hasLiveRefraction ? 'true' : undefined}
-      className={`${enabled ? 'liquid-glass-pill' : ''} ${className}`.trim()}
+      className={`${glassClass} ${className}`.trim()}
       {...rest}
     >
       {children}

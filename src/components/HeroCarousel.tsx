@@ -547,6 +547,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
           <div className="pointer-events-none hidden md:flex absolute inset-x-0 bottom-11 z-30 items-center justify-center gap-3 px-4">
             <LiquidGlassButton
               type="button"
+              mode="lens"
               onClick={() => rotateBySteps(-1)}
               aria-label={isEn ? 'Previous project' : 'Proyecto anterior'}
               className="pointer-events-auto inline-flex min-h-[44px] items-center gap-2 rounded-full px-6 py-2.5 text-sm font-medium text-white whitespace-nowrap shrink-0 cursor-pointer"
@@ -557,6 +558,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
 
             <LiquidGlassButton
               type="button"
+              mode="lens"
               onClick={() => rotateBySteps(1)}
               aria-label={isEn ? 'Next project' : 'Proyecto siguiente'}
               className="pointer-events-auto inline-flex min-h-[44px] items-center gap-2 rounded-full px-6 py-2.5 text-sm font-medium text-white whitespace-nowrap shrink-0 cursor-pointer"
@@ -571,6 +573,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
         <div className="relative z-10 mt-3 flex md:hidden items-center justify-center gap-3 px-6">
           <LiquidGlassButton
             type="button"
+            mode="lens"
             onClick={() => rotateBySteps(-1)}
             aria-label={isEn ? 'Previous project' : 'Proyecto anterior'}
             className="inline-flex min-h-[44px] items-center gap-2 rounded-full px-6 py-2.5 text-xs sm:text-sm font-medium text-white whitespace-nowrap shrink-0 cursor-pointer"
@@ -581,6 +584,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
 
           <LiquidGlassButton
             type="button"
+            mode="lens"
             onClick={() => rotateBySteps(1)}
             aria-label={isEn ? 'Next project' : 'Proyecto siguiente'}
             className="inline-flex min-h-[44px] items-center gap-2 rounded-full px-6 py-2.5 text-xs sm:text-sm font-medium text-white whitespace-nowrap shrink-0 cursor-pointer"

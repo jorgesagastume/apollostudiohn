@@ -13,9 +13,8 @@ export const LocaleDropdown: React.FC<LocaleDropdownProps> = ({ forceDarkText })
   const { isLight } = useTheme();
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const { ref: menuGlassRef, style: menuGlassStyle } = useLiquidGlassPill<HTMLDivElement>(
-    open && !isLight
-  );
+  const { ref: menuGlassRef, style: menuGlassStyle, hasLiveRefraction: menuHasLive } =
+    useLiquidGlassPill<HTMLDivElement>(open, 'lens');
 
   const useDarkText = forceDarkText !== undefined ? forceDarkText : isLight;
 
@@ -57,7 +56,7 @@ export const LocaleDropdown: React.FC<LocaleDropdownProps> = ({ forceDarkText })
         className={`inline-flex min-h-[40px] items-center gap-1.5 sm:gap-2 bg-transparent px-1.5 py-2 text-xs sm:text-sm font-medium transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
           useDarkText
             ? 'text-zinc-950 hover:text-zinc-700'
-            : 'text-zinc-100 hover:text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]'
+            : 'text-zinc-100 hover:text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]'
         }`}
       >
         {language === 'es' ? <HondurasFlag /> : <USFlag />}
@@ -81,11 +80,12 @@ export const LocaleDropdown: React.FC<LocaleDropdownProps> = ({ forceDarkText })
         <div
           ref={menuGlassRef}
           style={menuGlassStyle}
+          data-liquid-live={menuHasLive ? 'true' : undefined}
           role="menu"
           className={`absolute right-0 mt-2.5 w-60 rounded-2xl p-3 z-50 space-y-3 ${
             isLight
-              ? 'border border-zinc-200 bg-white/95 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.12)]'
-              : 'liquid-glass-panel'
+              ? 'liquid-glass-lens-panel-light'
+              : 'liquid-glass-lens-panel'
           }`}
         >
           {/* Language Section */}

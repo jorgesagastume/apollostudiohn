@@ -15,7 +15,11 @@ import { HeroCarousel } from './components/HeroCarousel';
 import { LocaleDropdown } from './components/LocaleDropdown';
 import { LegalPage, LegalPageType } from './components/LegalPage';
 import { LogosPage } from './components/LogosPage';
-import { LiquidGlassButton, LiquidGlassFilterRegistry } from './components/LiquidGlass';
+import {
+  LiquidGlassButton,
+  LiquidGlassFilterRegistry,
+  useLiquidGlassPill,
+} from './components/LiquidGlass';
 import { PlatformMarquee } from './components/PlatformMarquee';
 import { PortfolioPage } from './components/PortfolioPage';
 import { ProjectModal } from './components/ProjectModal';
@@ -347,6 +351,30 @@ export default function App() {
     activePage !== 'not-found' &&
     (activePage !== 'home' || scrolledIntoLight);
 
+  const headerCapsuleRef = useRef<HTMLDivElement | null>(null);
+  const {
+    ref: headerGlassRef,
+    style: headerGlassStyle,
+    hasLiveRefraction: hasHeaderLiveRefraction,
+  } = useLiquidGlassPill<HTMLDivElement>(!menuOpen, 'lens');
+
+  const handleHeaderPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const el = headerCapsuleRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    el.style.setProperty('--lg-mx', `${x.toFixed(1)}%`);
+    el.style.setProperty('--lg-my', `${y.toFixed(1)}%`);
+    el.style.setProperty('--lg-hover', '1');
+  };
+
+  const handleHeaderPointerLeave = () => {
+    const el = headerCapsuleRef.current;
+    if (!el) return;
+    el.style.setProperty('--lg-hover', '0');
+  };
+
   const scrollToSectionByRoute = (route: AppRouteKey, instant = false) => {
     const sectionId = ROUTE_TO_SECTION[route];
     const behavior: ScrollBehavior = instant ? 'auto' : 'smooth';
@@ -542,11 +570,39 @@ export default function App() {
       )}
       <LiquidGlassFilterRegistry />
 
-      {/* Top Navigation Bar — 100% transparent header with golden Apollo Studio text */}
-      <header
-        className="fixed inset-x-0 top-0 z-50 bg-transparent border-b border-transparent transition-all duration-300"
-      >
-        <div className="relative mx-auto flex h-20 max-w-[1440px] items-center justify-between gap-4 sm:gap-8 px-6">
+      {/* Top Navigation Bar — Floating Agentic Liquid Glass Capsule */}
+      <header className="fixed inset-x-0 top-0 z-50 pointer-events-none px-3 sm:px-6 pt-3 sm:pt-4 transition-all duration-300">
+        <div
+          ref={headerCapsuleRef}
+          onPointerMove={handleHeaderPointerMove}
+          onPointerLeave={handleHeaderPointerLeave}
+          className="pointer-events-auto relative mx-auto flex h-14 sm:h-16 max-w-[1380px] items-center justify-between gap-3 sm:gap-6 rounded-full px-4 sm:px-6"
+        >
+          {/* Dedicated Liquid Glass Backdrop Layer (kept sibling to avoid clipping/blocking LocaleDropdown refraction) */}
+          <div
+            ref={headerGlassRef}
+            style={headerGlassStyle}
+            aria-hidden="true"
+            data-liquid-live={hasHeaderLiveRefraction ? 'true' : undefined}
+            className={`pointer-events-none absolute inset-0 rounded-full transition-all duration-300 ${
+              menuOpen
+                ? 'opacity-0'
+                : isHeaderDarkText
+                  ? 'liquid-glass-header-light opacity-100'
+                  : 'liquid-glass-header opacity-100'
+            }`}
+          />
+
+          {/* Pointer-reactive caustic specular sheen */}
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-0 overflow-hidden rounded-full ${
+              menuOpen ? 'opacity-0' : ''
+            }`}
+          >
+            <div className="liquid-glass-header-sheen absolute inset-0" />
+          </div>
+
           {/* Zone 1: Logo Mark + Apollo Studio */}
           <a
             href={getRouteHref('inicio')}
@@ -554,14 +610,20 @@ export default function App() {
               e.preventDefault();
               navigateHomeToRoute('inicio');
             }}
-            className="flex items-center gap-3 whitespace-nowrap shrink-0 group drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]"
+            className={`relative z-10 flex items-center gap-2.5 sm:gap-3 whitespace-nowrap shrink-0 group ${
+              isHeaderDarkText ? '' : 'drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]'
+            }`}
           >
             <img
               src={`${import.meta.env.BASE_URL}assets/apollo-logo-mark.png?v=9`}
               alt="Logotipo de Apollo Studio — Diseño web en Tegucigalpa, Honduras"
-              className="h-10 sm:h-11 w-auto object-contain shrink-0 transition-transform duration-200 group-hover:scale-105"
+              className="h-8 sm:h-9 w-auto object-contain shrink-0 transition-transform duration-200 group-hover:scale-105"
             />
-            <span className="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-amber-400 transition-colors duration-200">
+            <span
+              className={`font-serif text-lg sm:text-xl font-semibold tracking-tight transition-colors duration-200 ${
+                isHeaderDarkText ? 'text-zinc-950' : 'text-amber-400'
+              }`}
+            >
               Apollo Studio
             </span>
           </a>
@@ -569,7 +631,7 @@ export default function App() {
           {/* Zone 2: Desktop Horizontal Page Links */}
           <nav
             aria-label="Navegación principal"
-            className="hidden md:flex items-center gap-6 lg:gap-8"
+            className="relative z-10 hidden md:flex items-center gap-1 lg:gap-1.5"
           >
             {MENU_LINKS.map((item) => {
               const isActive = activeRoute === item.key;
@@ -585,32 +647,36 @@ export default function App() {
                       navigateHomeToRoute(item.key);
                     }
                   }}
-                  className={`relative py-1 text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
+                  className={`relative px-3.5 lg:px-4 py-1.5 rounded-full text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
                     isHeaderDarkText
                       ? isActive
                         ? 'text-zinc-950 font-semibold'
                         : 'text-zinc-600 hover:text-zinc-950'
                       : isActive
-                        ? 'text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]'
-                        : 'text-zinc-200 hover:text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]'
+                        ? 'text-white'
+                        : 'text-zinc-200/90 hover:text-white'
                   }`}
                 >
-                  <span>{isEn ? item.labelEn : item.labelEs}</span>
                   {isActive && (
-                    <span
+                    <motion.span
+                      layoutId="header-active-pill"
                       aria-hidden="true"
-                      className={`absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full transition-colors duration-200 ${
-                        isHeaderDarkText ? 'bg-zinc-950' : 'bg-amber-400'
+                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                      className={`absolute inset-0 -z-10 rounded-full ${
+                        isHeaderDarkText
+                          ? 'bg-zinc-950/[0.06]'
+                          : 'bg-white/[0.1]'
                       }`}
                     />
                   )}
+                  <span>{isEn ? item.labelEn : item.labelEs}</span>
                 </a>
               );
             })}
           </nav>
 
           {/* Zone 3: Language & Currency Switcher + Mobile Hamburger Trigger */}
-          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <div className="relative z-10 flex items-center gap-1.5 sm:gap-2 shrink-0">
             <LocaleDropdown forceDarkText={isHeaderDarkText} />
 
             <button
