@@ -740,10 +740,10 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
 
           <div className="relative block w-full aspect-[4/3] sm:aspect-[16/10] md:aspect-[16/10] overflow-hidden bg-[#080809] order-1 md:order-2">
             <ParallaxImage
-              src={`${import.meta.env.BASE_URL}assets/aistudio/ac520bd7-64e0-488e-84dc-7fb222f2583b_bb0e166a.jpeg`}
+              src={`${import.meta.env.BASE_URL}assets/aistudio/zz95pe7c3yx61_d597d614.jpg`}
               alt="Vista nocturna de torres modernas en Tegucigalpa, Honduras — Apollo Studio"
               intensity={20}
-              imgClassName="object-[50%_40%]"
+              imgClassName="object-[50%_65%]"
             />
             <div
               aria-hidden="true"

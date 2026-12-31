@@ -44,7 +44,7 @@ const LOGO_ASSETS: LogoAsset[] = [
     descriptionEn:
       'Ideal for profile pictures, social media, and avatars, with APOLLO on one line and STUDIO on the next.',
     formatLabel: 'PNG · 1:1 · Fondo #0b1329',
-    src: `${import.meta.env.BASE_URL}assets/apollo-logo-navy-square.png?v=9`,
+    src: `${import.meta.env.BASE_URL}assets/aistudio/apollo_instagram__1__a3e9d68d.png`,
     downloadName: 'apollo-studio-logo-cuadrado.png',
     previewClass: 'bg-[#0b1329]',
     aspectClass: 'aspect-square',
