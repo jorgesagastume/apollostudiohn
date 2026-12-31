@@ -29,10 +29,10 @@ const LOGO_ASSETS: LogoAsset[] = [
       'Versión principal como la del encabezado del sitio web, con el isotipo a la izquierda y Apollo Studio en una línea.',
     descriptionEn:
       'Primary version matching the website header, with the mark on the left and Apollo Studio on a single line.',
-    formatLabel: 'PNG · 16:9 · Fondo #0b1933',
-    src: `${import.meta.env.BASE_URL}assets/apollo-logo-navy-horizontal.png`,
+    formatLabel: 'PNG · 16:9 · Fondo #0b1329',
+    src: `${import.meta.env.BASE_URL}assets/apollo-logo-navy-horizontal.png?v=7`,
     downloadName: 'apollo-studio-logo-horizontal.png',
-    previewClass: 'bg-[#0b1933]',
+    previewClass: 'bg-[#0b1329]',
     aspectClass: 'aspect-video',
   },
   {
@@ -40,13 +40,13 @@ const LOGO_ASSETS: LogoAsset[] = [
     titleEs: 'Logo cuadrado (azul marino)',
     titleEn: 'Square logo (navy blue)',
     descriptionEs:
-      'Ideal para fotos de perfil, redes sociales y avatares, con Apollo en una línea y Studio en otra.',
+      'Ideal para fotos de perfil, redes sociales y avatares, con APOLLO en una línea y STUDIO en otra.',
     descriptionEn:
-      'Ideal for profile pictures, social media, and avatars, with Apollo on one line and Studio on the next.',
-    formatLabel: 'PNG · 1:1 · Fondo #0b1933',
-    src: `${import.meta.env.BASE_URL}assets/apollo-logo-navy-square.png`,
+      'Ideal for profile pictures, social media, and avatars, with APOLLO on one line and STUDIO on the next.',
+    formatLabel: 'PNG · 1:1 · Fondo #0b1329',
+    src: `${import.meta.env.BASE_URL}assets/apollo-logo-navy-square.png?v=7`,
     downloadName: 'apollo-studio-logo-cuadrado.png',
-    previewClass: 'bg-[#0b1933]',
+    previewClass: 'bg-[#0b1329]',
     aspectClass: 'aspect-square',
   },
   {
@@ -60,7 +60,7 @@ const LOGO_ASSETS: LogoAsset[] = [
     formatLabel: 'PNG · Transparente · #fbbf24',
     src: `${import.meta.env.BASE_URL}assets/apollo-logo-mark.png?v=3`,
     downloadName: 'apollo-studio-isotipo.png',
-    previewClass: 'bg-[#0b1933] p-8',
+    previewClass: 'bg-[#0b1329] p-8',
     aspectClass: 'aspect-square',
   },
 ];
@@ -74,7 +74,7 @@ const BRAND_COLORS = [
   {
     nameEs: 'Azul marino',
     nameEn: 'Navy Blue',
-    hex: '#0b1933',
+    hex: '#0b1329',
   },
 ];
 
@@ -137,8 +137,8 @@ export const LogosPage: React.FC<LogosPageProps> = ({ onBackHome }) => {
             }`}
           >
             {isEn
-              ? 'Public download page with the unified yellow (#fbbf24) and navy blue (#0b1933) brand files.'
-              : 'Página pública de descarga con el amarillo unificado (#fbbf24) y fondo azul marino (#0b1933).'}
+              ? 'Public download page with the unified yellow (#fbbf24) and navy blue (#0b1329) brand files.'
+              : 'Página pública de descarga con el amarillo unificado (#fbbf24) y fondo azul marino (#0b1329).'}
           </p>
         </div>
 
