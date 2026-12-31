@@ -493,7 +493,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectQuoteT
           />
 
           <div className="relative z-10 max-w-xl">
-            <p className="text-xs uppercase tracking-[0.18em] font-semibold text-amber-300/90">
+            <p className="text-xs uppercase tracking-[0.18em] font-semibold text-amber-400">
               {isEn ? 'Available for new projects' : 'Disponible para nuevos proyectos'}
             </p>
             <h3 className="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-white">

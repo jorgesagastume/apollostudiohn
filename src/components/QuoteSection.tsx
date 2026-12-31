@@ -571,9 +571,7 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
                               <div className="truncate">{getAddonLabel(addon)}</div>
                               {isSuggested && !active && (
                                 <div
-                                  className={`text-[10px] leading-tight mt-0.5 ${
-                                    isLight ? 'text-amber-700' : 'text-amber-300/80'
-                                  }`}
+                                  className="text-[10px] leading-tight mt-0.5 text-amber-400"
                                 >
                                   {isEn ? 'Common for this project' : 'Útil para este proyecto'}
                                 </div>
@@ -862,7 +860,7 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
                   <li key={item} className="flex items-center gap-2">
                     <Check
                       className={`h-3 w-3 shrink-0 ${
-                        isLight ? 'text-zinc-900' : 'text-amber-300/90'
+                        isLight ? 'text-zinc-900' : 'text-amber-400'
                       }`}
                     />
                     <span>{item}</span>

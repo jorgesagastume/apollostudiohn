@@ -76,7 +76,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Sección Contáctanos para consultas directas',
     ],
     quoteTypeId: 'corporativo',
-    accentHex: '#d4a359',
+    accentHex: '#fbbf24',
     surfaceGradient: 'from-[#1a1815] via-[#101012] to-[#080809]',
     keyFeatures: [
       {

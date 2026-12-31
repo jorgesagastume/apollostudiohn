@@ -14,6 +14,7 @@ import { ApolloSplashLoader } from './components/ApolloSplashLoader';
 import { HeroCarousel } from './components/HeroCarousel';
 import { LocaleDropdown } from './components/LocaleDropdown';
 import { LegalPage, LegalPageType } from './components/LegalPage';
+import { LogosPage } from './components/LogosPage';
 import { LiquidGlassButton, LiquidGlassFilterRegistry } from './components/LiquidGlass';
 import { PlatformMarquee } from './components/PlatformMarquee';
 import { PortfolioPage } from './components/PortfolioPage';
@@ -39,9 +40,17 @@ type AppRouteKey =
   | 'garantia-y-mantenimiento'
   | 'terminos-y-condiciones'
   | 'politica-de-privacidad'
+  | 'logo'
   | 'not-found';
 
-type ActivePageState = 'home' | 'portfolio' | 'warranty' | 'terms' | 'privacy' | 'not-found';
+type ActivePageState =
+  | 'home'
+  | 'portfolio'
+  | 'warranty'
+  | 'terms'
+  | 'privacy'
+  | 'logos'
+  | 'not-found';
 
 const BASE_PATH = import.meta.env.BASE_URL.endsWith('/')
   ? import.meta.env.BASE_URL
@@ -185,6 +194,18 @@ const ROUTE_SEO_META: Record<
         'Learn how Apollo Studio handles contact and quote details submitted on apollostudiohn.com and how to request updates or data deletion.',
     },
   },
+  logo: {
+    es: {
+      title: 'Logotipos Oficiales | Apollo Studio',
+      description:
+        'Descarga los logotipos oficiales públicos de Apollo Studio en versión horizontal, cuadrada con fondo azul marino e isotipo transparente (#fbbf24).',
+    },
+    en: {
+      title: 'Official Logos | Apollo Studio',
+      description:
+        'Download the official public Apollo Studio logos in horizontal and square navy versions plus the transparent brand mark (#fbbf24).',
+    },
+  },
   'not-found': {
     es: {
       title: 'Página no encontrada (404) | Apollo Studio',
@@ -240,6 +261,7 @@ function parseRouteFromLocation(): AppRouteKey {
   }
   if (normalized === 'terminos-y-condiciones') return 'terminos-y-condiciones';
   if (normalized === 'politica-de-privacidad') return 'politica-de-privacidad';
+  if (normalized === 'logo') return 'logo';
   return 'not-found';
 }
 
@@ -248,6 +270,7 @@ function getPageStateForRoute(route: AppRouteKey): ActivePageState {
   if (route === 'garantia-y-mantenimiento') return 'warranty';
   if (route === 'terminos-y-condiciones') return 'terms';
   if (route === 'politica-de-privacidad') return 'privacy';
+  if (route === 'logo') return 'logos';
   if (route === 'not-found') return 'not-found';
   return 'home';
 }
@@ -285,11 +308,13 @@ export default function App() {
   const [customError, setCustomError] = useState('');
   const [customSubmitted, setCustomSubmitted] = useState(false);
   const [scrolledIntoLight, setScrolledIntoLight] = useState(false);
-  const [showSplash, setShowSplash] = useState(true);
+  const [showSplash, setShowSplash] = useState(() => initialRoute !== 'logo');
   const [heroRevealed, setHeroRevealed] = useState(() =>
-    typeof window !== 'undefined'
-      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      : false
+    initialRoute === 'logo'
+      ? true
+      : typeof window !== 'undefined'
+        ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        : false
   );
 
   useEffect(() => {
@@ -532,7 +557,7 @@ export default function App() {
             className="flex items-center gap-3 whitespace-nowrap shrink-0 group drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]"
           >
             <img
-              src={`${import.meta.env.BASE_URL}assets/apollo-logo-mark.png`}
+              src={`${import.meta.env.BASE_URL}assets/apollo-logo-mark.png?v=3`}
               alt="Logotipo de Apollo Studio — Diseño web en Tegucigalpa, Honduras"
               className="h-10 sm:h-11 w-auto object-contain shrink-0 transition-transform duration-200 group-hover:scale-105"
             />
@@ -825,6 +850,8 @@ export default function App() {
             onSwitchLegal={openLegalPage}
             onOpenWarranty={openWarrantyPage}
           />
+        ) : activePage === 'logos' ? (
+          <LogosPage onBackHome={() => navigateHomeToRoute('inicio')} />
         ) : activePage === 'not-found' ? (
           <NotFoundPage onBackHome={() => navigateHomeToRoute('inicio')} />
         ) : (
@@ -1229,7 +1256,7 @@ export default function App() {
             {/* Column 1: Brand & Direct Contact */}
             <div className="sm:col-span-6 flex items-start gap-3.5">
               <img
-                src={`${import.meta.env.BASE_URL}assets/apollo-logo-mark.png`}
+                src={`${import.meta.env.BASE_URL}assets/apollo-logo-mark.png?v=3`}
                 alt="Logotipo Apollo Studio Tegucigalpa"
                 className="h-8 w-auto object-contain shrink-0 mt-0.5"
               />
