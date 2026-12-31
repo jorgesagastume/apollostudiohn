@@ -557,7 +557,7 @@ export default function App() {
             className="flex items-center gap-3 whitespace-nowrap shrink-0 group drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]"
           >
             <img
-              src={`${import.meta.env.BASE_URL}assets/apollo-logo-mark.png?v=8`}
+              src={`${import.meta.env.BASE_URL}assets/apollo-logo-mark.png?v=9`}
               alt="Logotipo de Apollo Studio — Diseño web en Tegucigalpa, Honduras"
               className="h-10 sm:h-11 w-auto object-contain shrink-0 transition-transform duration-200 group-hover:scale-105"
             />
@@ -1256,7 +1256,7 @@ export default function App() {
             {/* Column 1: Brand & Direct Contact */}
             <div className="sm:col-span-6 flex items-start gap-3.5">
               <img
-                src={`${import.meta.env.BASE_URL}assets/apollo-logo-mark.png?v=8`}
+                src={`${import.meta.env.BASE_URL}assets/apollo-logo-mark.png?v=9`}
                 alt="Logotipo Apollo Studio Tegucigalpa"
                 className="h-8 w-auto object-contain shrink-0 mt-0.5"
               />

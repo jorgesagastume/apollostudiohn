@@ -30,7 +30,7 @@ const LOGO_ASSETS: LogoAsset[] = [
     descriptionEn:
       'Primary version matching the website header, with the mark on the left and Apollo Studio on a single line.',
     formatLabel: 'PNG · 16:9 · Fondo #0b1329',
-    src: `${import.meta.env.BASE_URL}assets/apollo-logo-navy-horizontal.png?v=8`,
+    src: `${import.meta.env.BASE_URL}assets/apollo-logo-navy-horizontal.png?v=9`,
     downloadName: 'apollo-studio-logo-horizontal.png',
     previewClass: 'bg-[#0b1329]',
     aspectClass: 'aspect-video',
@@ -44,7 +44,7 @@ const LOGO_ASSETS: LogoAsset[] = [
     descriptionEn:
       'Ideal for profile pictures, social media, and avatars, with APOLLO on one line and STUDIO on the next.',
     formatLabel: 'PNG · 1:1 · Fondo #0b1329',
-    src: `${import.meta.env.BASE_URL}assets/apollo-logo-navy-square.png?v=8`,
+    src: `${import.meta.env.BASE_URL}assets/apollo-logo-navy-square.png?v=9`,
     downloadName: 'apollo-studio-logo-cuadrado.png',
     previewClass: 'bg-[#0b1329]',
     aspectClass: 'aspect-square',
@@ -58,7 +58,7 @@ const LOGO_ASSETS: LogoAsset[] = [
     descriptionEn:
       'Apollo Studio bust mark without background in official #fbbf24 yellow, ready to overlay on any design.',
     formatLabel: 'PNG · Transparente · #fbbf24',
-    src: `${import.meta.env.BASE_URL}assets/apollo-logo-mark.png?v=8`,
+    src: `${import.meta.env.BASE_URL}assets/apollo-logo-mark.png?v=9`,
     downloadName: 'apollo-studio-isotipo.png',
     previewClass: 'bg-[#0b1329] p-8',
     aspectClass: 'aspect-square',
