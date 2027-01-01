@@ -202,7 +202,6 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                   isActive={true}
                   viewMode="mobile"
                   interactive={true}
-                  isLight={isLight}
                 />
               </IPhoneOutlineFrame>
             </div>
@@ -213,7 +212,6 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                 isActive={true}
                 viewMode="desktop"
                 interactive={true}
-                isLight={isLight}
               />
               {project.liveUrl && (
                 <a

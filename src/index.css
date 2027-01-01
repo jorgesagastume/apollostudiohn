@@ -222,37 +222,6 @@
   transform: scale(1.01);
 }
 
-@keyframes skeleton-shimmer {
-  0% {
-    background-position: 200% 0;
-  }
-  100% {
-    background-position: -200% 0;
-  }
-}
-
-.skeleton-shimmer {
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.04) 25%,
-    rgba(255, 255, 255, 0.12) 50%,
-    rgba(255, 255, 255, 0.04) 75%
-  );
-  background-size: 200% 100%;
-  animation: skeleton-shimmer 1.55s ease-in-out infinite;
-}
-
-.skeleton-shimmer-light {
-  background: linear-gradient(
-    90deg,
-    rgba(9, 9, 11, 0.05) 25%,
-    rgba(9, 9, 11, 0.12) 50%,
-    rgba(9, 9, 11, 0.05) 75%
-  );
-  background-size: 200% 100%;
-  animation: skeleton-shimmer 1.55s ease-in-out infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -263,9 +232,7 @@
     scroll-behavior: auto !important;
   }
 
-  .marquee-track,
-  .skeleton-shimmer,
-  .skeleton-shimmer-light {
+  .marquee-track {
     animation: none !important;
     transform: none !important;
   }

@@ -129,23 +129,6 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // Preload static carousel preview artwork while the initial splash animation runs
-  useEffect(() => {
-    const base = import.meta.env.BASE_URL;
-    const assetsToPreload = [
-      `${base}assets/steel-home-desktop.jpg`,
-      `${base}assets/apple-desktop.png`,
-      `${base}assets/porsche-desktop.png`,
-      `${base}assets/rolex-desktop.png`,
-      `${base}assets/spotify-desktop.png`,
-    ];
-    assetsToPreload.forEach((src) => {
-      const img = new Image();
-      img.decoding = 'async';
-      img.src = src;
-    });
-  }, []);
-
   const startAnimationToTarget = useCallback(() => {
     if (animFrameRef.current !== null) return;
     let lastTime = performance.now();
