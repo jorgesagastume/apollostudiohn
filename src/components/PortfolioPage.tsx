@@ -83,13 +83,21 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
                 : 'Sitios web y plataformas diseñadas a medida'}
             </h1>
             <p
-              className={`mt-4 text-sm sm:text-base leading-relaxed ${
+              className={`mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-pretty ${
                 isLight ? 'text-zinc-600' : 'text-zinc-400'
               }`}
             >
-              {isEn
-                ? 'Explore our active custom-built websites and web platforms.'
-                : 'Explora nuestros proyectos activos diseñados y desarrollados a medida.'}
+              {isEn ? (
+                <>
+                  Explore our active custom-built websites and{' '}
+                  <span className="sm:whitespace-nowrap">web platforms.</span>
+                </>
+              ) : (
+                <>
+                  Explora nuestros proyectos activos diseñados y desarrollados{' '}
+                  <span className="sm:whitespace-nowrap">a medida.</span>
+                </>
+              )}
             </p>
           </div>
 
@@ -260,7 +268,7 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
                     </div>
 
                     <p
-                      className={`text-xs sm:text-sm leading-relaxed line-clamp-3 ${
+                      className={`text-xs sm:text-sm leading-relaxed text-pretty ${
                         isLight ? 'text-zinc-600' : 'text-zinc-300'
                       }`}
                     >
@@ -333,10 +341,18 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
                 ? 'Want a website or platform for your brand?'
                 : '¿Quieres un sitio web o plataforma para tu marca?'}
             </h2>
-            <p className="mt-2.5 text-sm sm:text-base text-zinc-300">
-              {isEn
-                ? 'Estimate your project scope and timeline in seconds with our quote calculator.'
-                : 'Calcula el alcance y tiempo estimado de tu proyecto en segundos con nuestro cotizador.'}
+            <p className="mt-2.5 text-sm sm:text-base text-zinc-300 text-pretty max-w-lg">
+              {isEn ? (
+                <>
+                  Estimate your project scope and timeline in seconds with our{' '}
+                  <span className="sm:whitespace-nowrap">quote calculator.</span>
+                </>
+              ) : (
+                <>
+                  Calcula el alcance y tiempo estimado de tu proyecto en segundos con{' '}
+                  <span className="sm:whitespace-nowrap">nuestro cotizador.</span>
+                </>
+              )}
             </p>
           </div>
 

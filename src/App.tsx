@@ -1020,7 +1020,7 @@ export default function App() {
                     </div>
                     <div className="space-y-2">
                       <div
-                        className={`text-sm sm:text-base font-bold tracking-tight ${
+                        className={`text-sm sm:text-base font-bold tracking-tight text-balance ${
                           isLight ? 'text-zinc-900' : 'text-zinc-100'
                         }`}
                       >
@@ -1115,7 +1115,7 @@ export default function App() {
                                 : 'text-white hover:text-zinc-200'
                           }`}
                         >
-                          <span>{faq.question}</span>
+                          <span className="text-balance">{faq.question}</span>
                           <ChevronDown
                             className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
                               isLight
@@ -1130,7 +1130,7 @@ export default function App() {
                         </button>
                         {isOpen && (
                           <div
-                            className={`pb-6 pr-8 text-sm sm:text-[15px] leading-relaxed ${
+                            className={`pb-6 pr-8 text-sm sm:text-[15px] leading-relaxed text-pretty ${
                               isLight ? 'text-zinc-600' : 'text-zinc-300'
                             }`}
                           >

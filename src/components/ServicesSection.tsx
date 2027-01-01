@@ -95,13 +95,21 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectQuoteT
               </h2>
             </div>
             <p
-              className={`max-w-sm text-sm sm:text-base leading-relaxed md:text-right ${
+              className={`max-w-md lg:max-w-[440px] text-sm sm:text-base leading-relaxed md:text-right text-pretty ${
                 isLight ? 'text-zinc-600' : 'text-zinc-400'
               }`}
             >
-              {isEn
-                ? 'Websites, mobile apps, and systems ready to operate.'
-                : 'Sitios web, apps móviles y sistemas listos para operar.'}
+              {isEn ? (
+                <>
+                  Websites, mobile apps, and systems{' '}
+                  <span className="sm:whitespace-nowrap">ready to operate.</span>
+                </>
+              ) : (
+                <>
+                  Sitios web, apps móviles y sistemas{' '}
+                  <span className="sm:whitespace-nowrap">listos para operar.</span>
+                </>
+              )}
             </p>
           </div>
 
@@ -469,13 +477,21 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectQuoteT
               </h2>
             </div>
             <p
-              className={`max-w-sm text-sm leading-relaxed md:text-right ${
+              className={`max-w-md lg:max-w-[460px] text-sm leading-relaxed md:text-right text-pretty ${
                 isLight ? 'text-zinc-600' : 'text-zinc-400'
               }`}
             >
-              {isEn
-                ? 'Send the estimator below, we review it before our briefing call, and build step by step.'
-                : 'Envías el cotizador de abajo, lo revisamos antes del briefing y avanzamos paso a paso.'}
+              {isEn ? (
+                <>
+                  Send the estimator below, we review it before our briefing call, and build{' '}
+                  <span className="sm:whitespace-nowrap">step by step.</span>
+                </>
+              ) : (
+                <>
+                  Envías el cotizador de abajo, lo revisamos antes del briefing y avanzamos{' '}
+                  <span className="sm:whitespace-nowrap">paso a paso.</span>
+                </>
+              )}
             </p>
           </div>
 

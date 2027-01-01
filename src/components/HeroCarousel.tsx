@@ -615,12 +615,12 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
         </h1>
 
         <p
-          className="mx-auto mt-4 sm:mt-5 max-w-lg text-sm sm:text-base lg:text-lg text-zinc-300 leading-relaxed"
+          className="mx-auto mt-4 sm:mt-5 max-w-xl text-sm sm:text-base lg:text-lg text-zinc-300 leading-relaxed"
           style={{ textWrap: 'balance' }}
         >
           {isEn
-            ? 'Custom websites, apps, and systems built to turn visits into clients.'
-            : 'Webs, apps y sistemas a medida diseñados para convertir visitas en clientes.'}
+            ? 'Custom websites, apps, and systems built to turn visits into\u00A0clients.'
+            : 'Webs, apps y sistemas a medida diseñados para convertir visitas en\u00A0clientes.'}
         </p>
 
         {/* Primary Standout Amber CTA + Quiet Secondary Portfolio Link */}
@@ -716,10 +716,18 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
             >
               {isEn ? 'Grow your business' : 'Haz crecer tu negocio'}
             </h2>
-            <p className="mt-3.5 text-sm sm:text-[15px] text-zinc-300 leading-relaxed max-w-sm">
-              {isEn
-                ? 'Help people find you easily, trust your business from the first click, and message you without friction.'
-                : 'Haz que te encuentren rápido, confíen en tu negocio desde el primer clic y te escriban sin rodeos.'}
+            <p className="mt-3.5 text-sm sm:text-[15px] text-zinc-300 leading-relaxed max-w-md text-pretty">
+              {isEn ? (
+                <>
+                  Help people find you easily, trust your business from the first click, and{' '}
+                  <span className="sm:whitespace-nowrap">message you without friction.</span>
+                </>
+              ) : (
+                <>
+                  Haz que te encuentren rápido, confíen en tu negocio desde el primer clic y{' '}
+                  <span className="sm:whitespace-nowrap">te escriban sin rodeos.</span>
+                </>
+              )}
             </p>
             <div className="mt-6">
               <button
@@ -746,10 +754,18 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
             >
               {isEn ? 'Take your brand further' : 'Lleva tu marca más lejos'}
             </h2>
-            <p className="mt-3.5 text-sm sm:text-[15px] text-zinc-300 leading-relaxed max-w-sm">
-              {isEn
-                ? 'Look established from day one with a clear, credible image built around your real audience.'
-                : 'Proyecta una imagen seria desde el primer día y diferénciate de tu competencia.'}
+            <p className="mt-3.5 text-sm sm:text-[15px] text-zinc-300 leading-relaxed max-w-md text-pretty">
+              {isEn ? (
+                <>
+                  Look established from day one with a clear, credible image built around your{' '}
+                  <span className="sm:whitespace-nowrap">real audience.</span>
+                </>
+              ) : (
+                <>
+                  Proyecta una imagen seria desde el primer día y diferénciate de{' '}
+                  <span className="sm:whitespace-nowrap">tu competencia.</span>
+                </>
+              )}
             </p>
             <div className="mt-6">
               <button

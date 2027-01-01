@@ -252,13 +252,21 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
             </h2>
           </div>
           <p
-            className={`max-w-sm text-sm sm:text-base leading-relaxed md:text-right ${
+            className={`max-w-md lg:max-w-[460px] text-sm sm:text-base leading-relaxed md:text-right text-pretty ${
               isLight ? 'text-zinc-600' : 'text-zinc-400'
             }`}
           >
-            {isEn
-              ? 'Accessible pricing, one-time payment with no monthly fees, and a scope adapted to your business.'
-              : 'Precios accesibles, pago único sin mensualidades y alcance ajustado a tu negocio.'}
+            {isEn ? (
+              <>
+                Accessible pricing, one-time payment with no monthly fees, and a scope adapted{' '}
+                <span className="sm:whitespace-nowrap">to your business.</span>
+              </>
+            ) : (
+              <>
+                Precios accesibles, pago único sin mensualidades y alcance ajustado{' '}
+                <span className="sm:whitespace-nowrap">a tu negocio.</span>
+              </>
+            )}
           </p>
         </div>
 
@@ -382,7 +390,7 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
                             <div className="min-w-0">
                               <div className="text-sm font-semibold">{getTypeLabel(type)}</div>
                               <div
-                                className={`text-xs truncate mt-0.5 ${
+                                className={`text-xs leading-snug text-pretty mt-0.5 ${
                                   selected
                                     ? isLight
                                       ? 'text-zinc-300'
@@ -572,7 +580,7 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
                             }`}
                           >
                             <div className="min-w-0">
-                              <div className="truncate">{getAddonLabel(addon)}</div>
+                              <div className="leading-snug text-pretty">{getAddonLabel(addon)}</div>
                               {isSuggested && !active && (
                                 <div
                                   className="text-[10px] leading-tight mt-0.5 text-amber-400"
@@ -819,7 +827,7 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
 
                 {activeAddonItems.map((addon) => (
                   <div key={addon.id} className="flex items-center justify-between gap-2">
-                    <dt className="truncate text-zinc-300">
+                    <dt className="leading-snug text-pretty text-zinc-300">
                       {getAddonLabel(addon)}
                     </dt>
                     <dd className="font-mono tabular-nums shrink-0 text-white">

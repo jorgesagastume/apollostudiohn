@@ -103,13 +103,21 @@ export const AboutSection: React.FC = () => {
             </h2>
           </div>
           <p
-            className={`max-w-sm text-sm sm:text-base leading-relaxed md:text-right ${
+            className={`max-w-md lg:max-w-[460px] text-sm sm:text-base leading-relaxed md:text-right text-pretty ${
               isLight ? 'text-zinc-600' : 'text-zinc-400'
             }`}
           >
-            {isEn
-              ? 'Custom websites, apps, and systems. Never generic templates.'
-              : 'Webs, apps y sistemas a la medida. Sin plantillas genéricas.'}
+            {isEn ? (
+              <>
+                Custom websites, apps, and systems.{' '}
+                <span className="sm:whitespace-nowrap">Never generic templates.</span>
+              </>
+            ) : (
+              <>
+                Webs, apps y sistemas a la medida.{' '}
+                <span className="sm:whitespace-nowrap">Sin plantillas genéricas.</span>
+              </>
+            )}
           </p>
         </div>
 

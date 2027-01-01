@@ -26,6 +26,20 @@
     outline: 2px solid #fbbf24;
     outline-offset: 2px;
   }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dt,
+  dd {
+    text-wrap: pretty;
+  }
 }
 
 .perspective-stage {
