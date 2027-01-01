@@ -4,7 +4,11 @@ export type ProjectId =
   | 'apple-web'
   | 'porsche-web'
   | 'rolex-web'
-  | 'spotify-web';
+  | 'spotify-web'
+  | 'pulp-web'
+  | 'brand-web'
+  | 'outnoon-web'
+  | 'material-web';
 
 export interface ProjectFeature {
   title: string;
@@ -186,92 +190,95 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       ],
     },
   },
+  {
+    id: 'pulp-web',
+    title: 'Pulp Beverage Co.',
+    subtitle: 'Packaging & 3D Web Experience · Tamsin Kell',
+    category: 'E-Commerce · Packaging 360°',
+    year: '2026',
+    client: 'Pulp Beverage Co.',
+    domain: 'pulpbeverage.com',
+    summary:
+      'Experiencia web interactiva 360° para marca de bebidas con rotación de producto, tipografía audaz y diseño editorial.',
+    statusLabel: 'Sitio activo · En línea',
+    deliverables: [
+      'Visualizador 360° interactivo con rotación por arrastre',
+      'Tipografía expresiva y dirección de arte en amarillo vibrante',
+      'Secciones de especificaciones y presentación de producto',
+    ],
+    quoteTypeId: 'ecommerce',
+    accentHex: '#fbbf24',
+    surfaceGradient: 'from-[#2a2208] via-[#141004] to-[#080809]',
+  },
+  {
+    id: 'brand-web',
+    title: 'Brand Design Studio',
+    subtitle: 'Selected work & Editorial showcase',
+    category: 'Estudio de Diseño · Editorial',
+    year: '2026',
+    client: 'Brand Design Studio',
+    domain: 'brandstudio.design',
+    summary:
+      'Portafolio editorial de diseño de marca con tipografía serif elegante y cuadrícula fotográfica sobria.',
+    statusLabel: 'Sitio activo · En línea',
+    deliverables: [
+      'Cabecera editorial minimalista con tipografía serif',
+      'Galería de proyectos destacados con texturas cálidas',
+      'Navegación fluida hacia estudio y contacto',
+    ],
+    quoteTypeId: 'corporativo',
+    accentHex: '#d4af37',
+    surfaceGradient: 'from-[#1c1812] via-[#0f0d0a] to-[#080809]',
+  },
+  {
+    id: 'outnoon-web',
+    title: 'Outnoon Store',
+    subtitle: 'Editorial Fashion Store',
+    category: 'Moda y Lifestyle · E-Commerce',
+    year: '2026',
+    client: 'Outnoon',
+    domain: 'outnoon.com',
+    summary:
+      'Tienda en línea de moda editorial con fotografía de gran formato y selector de colecciones.',
+    statusLabel: 'Sitio activo · En línea',
+    deliverables: [
+      'Portada dividida con enfoque editorial de moda (Women y Men)',
+      'Menú superior con carrito de compras y buscador',
+      'Fotografía de producto de alta resolución',
+    ],
+    quoteTypeId: 'ecommerce',
+    accentHex: '#e5e5e5',
+    surfaceGradient: 'from-[#1a1a1c] via-[#0d0d0f] to-[#080809]',
+  },
+  {
+    id: 'material-web',
+    title: 'Material Bottle',
+    subtitle: 'Built for altitude · Sustainable e-commerce',
+    category: 'E-Commerce · Productos Sostenibles',
+    year: '2026',
+    client: 'Material Inc.',
+    domain: 'materialflask.com',
+    summary:
+      'Plataforma de comercio electrónico para botellas de acero inoxidable con selector de colores y especificaciones técnicas.',
+    statusLabel: 'Sitio activo · En línea',
+    deliverables: [
+      'Presentación de producto con selector interactivo de tonos (Alpine Sage, Basalt Black, Glacier Silver)',
+      'Sección de especificaciones técnicas y resistencia térmica',
+      'Botón directo de compra y carrito',
+    ],
+    quoteTypeId: 'ecommerce',
+    accentHex: '#4d7c0f',
+    surfaceGradient: 'from-[#13220f] via-[#0b1309] to-[#080809]',
+  },
 ];
 
 export const HERO_CAROUSEL_PROJECTS: PortfolioProject[] = [
-  {
-    id: 'apple-web',
-    title: 'Apple',
-    subtitle: 'AirPods Pro 3 · apple.com',
-    category: 'Hardware E-Commerce · Minimalismo',
-    year: '2026',
-    client: 'Apple Inc.',
-    domain: 'apple.com/shop/buy-airpods/airpods-pro-3',
-    summary:
-      'Referencia visual de diseño minimalista sobre fondo oscuro para presentación de producto y compra directa.',
-    statusLabel: 'Referencia visual',
-    deliverables: [
-      'Portada 16:9 de alto contraste sobre negro puro',
-      'Barra superior minimalista por línea de producto',
-      'Botón de compra directa y especificaciones claras',
-      'Adaptación fluida entre escritorio y móvil',
-    ],
-    quoteTypeId: 'ecommerce',
-    accentHex: '#0071e3',
-    surfaceGradient: 'from-[#141416] via-[#09090b] to-[#000000]',
-  },
-  PORTFOLIO_PROJECTS[0],
-  {
-    id: 'porsche-web',
-    title: 'Porsche',
-    subtitle: '911 GT3 · porsche.com',
-    category: 'Automotriz de Lujo · Editorial',
-    year: '2026',
-    client: 'Porsche',
-    domain: 'porsche.com',
-    summary:
-      'Referencia visual editorial automotriz con protagonismo fotográfico y navegación limpia.',
-    statusLabel: 'Referencia visual',
-    deliverables: [
-      'Hero de producto de alto impacto sobre fondo limpio',
-      'Selector interactivo de variantes de carrocería',
-      'Integración directa con configurador de modelos',
-    ],
-    quoteTypeId: 'corporativo',
-    accentHex: '#d5001c',
-    surfaceGradient: 'from-[#2a1215] via-[#140d0e] to-[#080809]',
-  },
-  {
-    id: 'rolex-web',
-    title: 'Rolex',
-    subtitle: 'Alta relojería · rolex.com',
-    category: 'Lujo & Artesanía · Editorial',
-    year: '2026',
-    client: 'Rolex',
-    domain: 'rolex.com',
-    summary:
-      'Referencia visual de sobriedad tipográfica y fotografía macro de detalle.',
-    statusLabel: 'Referencia visual',
-    deliverables: [
-      'Cabecera simétrica minimalista con emblema de marca',
-      'Fotografía macro protagonista a ancho completo',
-      'Selector limpio de modelos y colecciones',
-    ],
-    quoteTypeId: 'corporativo',
-    accentHex: '#006039',
-    surfaceGradient: 'from-[#0d241a] via-[#0c1410] to-[#080809]',
-  },
-  {
-    id: 'spotify-web',
-    title: 'Spotify',
-    subtitle: 'Web Player oficial · spotify.com',
-    category: 'App Web · Entretenimiento',
-    year: '2026',
-    client: 'Spotify',
-    domain: 'open.spotify.com',
-    summary:
-      'Referencia visual de interfaz oscura modular para aplicaciones web de catálogo.',
-    statusLabel: 'Referencia visual',
-    deliverables: [
-      'Panel lateral de navegación y biblioteca personal',
-      'Encabezado degradado dinámico según portada activa',
-      'Listado ordenado de elementos con barra de control',
-    ],
-    quoteTypeId: 'amedida',
-    accentHex: '#1db954',
-    surfaceGradient: 'from-[#0d2415] via-[#0b130e] to-[#080809]',
-  },
-  PORTFOLIO_PROJECTS[1],
+  PORTFOLIO_PROJECTS[0], // Steel Home
+  PORTFOLIO_PROJECTS[4], // Outnoon
+  PORTFOLIO_PROJECTS[2], // Pulp Beverage Co. (middle)
+  PORTFOLIO_PROJECTS[1], // Franco Ligue
+  PORTFOLIO_PROJECTS[3], // Brand Studio
+  PORTFOLIO_PROJECTS[5], // Material
 ];
 
 export interface ServiceItem {

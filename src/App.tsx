@@ -1,5 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Check, ChevronDown, Moon, Send, Sun } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  ChevronDown,
+  Mail,
+  Moon,
+  Send,
+  Sun,
+} from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   DIFFERENTIATORS,
@@ -1300,29 +1309,65 @@ export default function App() {
                   Apollo Studio
                 </span>
                 <div
-                  className={`mt-3 flex flex-col gap-2 text-xs ${
+                  className={`mt-3 flex flex-col gap-2.5 text-xs ${
                     isLight ? 'text-zinc-600' : 'text-zinc-400'
                   }`}
                 >
-                  <span>Tegucigalpa, Honduras</span>
-                  <a
-                    href="mailto:contacto@apollostudiohn.com"
-                    className={`transition-colors w-fit ${
-                      isLight ? 'hover:text-zinc-950' : 'hover:text-white'
-                    }`}
-                  >
-                    contacto@apollostudiohn.com
-                  </a>
-                  <a
-                    href="https://www.instagram.com/apollostudiohn/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`transition-colors w-fit ${
-                      isLight ? 'hover:text-zinc-950' : 'hover:text-white'
-                    }`}
-                  >
-                    Instagram @apollostudiohn
-                  </a>
+                  <div className="flex flex-col gap-2.5 pt-1">
+                    <a
+                      href="mailto:contacto@apollostudiohn.com"
+                      className={`inline-flex items-center gap-2 transition-colors w-fit ${
+                        isLight ? 'text-zinc-600 hover:text-zinc-950' : 'text-zinc-400 hover:text-white'
+                      }`}
+                    >
+                      <Mail className="h-4 w-4 shrink-0" />
+                      <span>contacto@apollostudiohn.com</span>
+                    </a>
+                    <a
+                      href="https://www.instagram.com/apollostudiohn/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`inline-flex items-center gap-2 transition-colors w-fit ${
+                        isLight ? 'text-zinc-600 hover:text-zinc-950' : 'text-zinc-400 hover:text-white'
+                      }`}
+                    >
+                      <svg
+                        className="h-4 w-4 shrink-0"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                      </svg>
+                      <span>Instagram @apollostudiohn</span>
+                    </a>
+                    <a
+                      href="https://www.tiktok.com/@apollostudiohn"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`inline-flex items-center gap-2 transition-colors w-fit ${
+                        isLight ? 'text-zinc-600 hover:text-zinc-950' : 'text-zinc-400 hover:text-white'
+                      }`}
+                    >
+                      <svg
+                        className="h-4 w-4 shrink-0"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
+                      </svg>
+                      <span>TikTok @apollostudiohn</span>
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>

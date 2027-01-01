@@ -88,6 +88,38 @@ const PROJECT_SCREENSHOTS: Record<ProjectId, ScreenshotConfig> = {
     desktopObjectPosition: 'top',
     desktopAspectClass: 'aspect-[1280/768]',
   },
+  'pulp-web': {
+    bgClass: 'bg-[#ffcc00]',
+    desktopSrc: `${BASE}assets/pulp-desktop.jpg`,
+    desktopAltEs: 'Vista previa de Pulp Beverage Co.',
+    desktopAltEn: 'Pulp Beverage Co. preview',
+    desktopObjectPosition: 'center',
+    desktopAspectClass: 'aspect-[1280/720]',
+  },
+  'brand-web': {
+    bgClass: 'bg-[#fafaf9]',
+    desktopSrc: `${BASE}assets/brand-desktop.png`,
+    desktopAltEs: 'Vista previa de Brand Design Studio',
+    desktopAltEn: 'Brand Design Studio preview',
+    desktopObjectPosition: 'center',
+    desktopAspectClass: 'aspect-[1280/720]',
+  },
+  'outnoon-web': {
+    bgClass: 'bg-[#18181b]',
+    desktopSrc: `${BASE}assets/outnoon-desktop.jpg`,
+    desktopAltEs: 'Vista previa de Outnoon Store',
+    desktopAltEn: 'Outnoon Store preview',
+    desktopObjectPosition: 'center',
+    desktopAspectClass: 'aspect-[1280/720]',
+  },
+  'material-web': {
+    bgClass: 'bg-[#eef2ec]',
+    desktopSrc: `${BASE}assets/material-desktop.png`,
+    desktopAltEs: 'Vista previa de Material Bottle',
+    desktopAltEn: 'Material Bottle preview',
+    desktopObjectPosition: 'center',
+    desktopAspectClass: 'aspect-[590/338]',
+  },
 };
 
 export function getProjectFrameMeta(projectId: ProjectId): {
