@@ -16,19 +16,9 @@ const EXIT_DISPERSE_MS = 1850;
 const EXIT_FADE_MS = 600;
 const SKIP_FADE_MS = 520;
 const SKIP_TOTAL_MS = 560;
+const MAX_PARTICLES = 15500;
 const INITIAL_CAM_Z = 9.0;
 const FOV_DEG = 42;
-
-function getAdaptiveParticleCount(): number {
-  if (typeof window === 'undefined') return 8500;
-  const w = window.innerWidth;
-  const nav = navigator as Navigator & { deviceMemory?: number };
-  const cores = nav.hardwareConcurrency ?? 6;
-  const mem = nav.deviceMemory ?? 8;
-  if (w < 640 || cores <= 4 || mem <= 4) return 5800;
-  if (w < 1024 || cores <= 6) return 8200;
-  return 10200;
-}
 
 function easeInOutCubic(t: number): number {
   return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -93,13 +83,16 @@ function createPinpointTexture(): THREE.CanvasTexture {
 }
 
 /**
- * Lightweight 2-harmonic displacement creating smooth undulating ridges
- * with less than half the per-frame trig work of a 4-layer noise pass.
+ * Deterministic multi-frequency pseudo-noise displacement creating energetic,
+ * chaotic undulating folds, creases, and rippling ridges on the sphere shell.
  */
 function sphereWarp(ux: number, uy: number, uz: number, t: number): number {
   const n1 = Math.sin(ux * 3.4 + t * 1.9) * Math.cos(uy * 3.1 - t * 1.55);
-  const n2 = Math.sin(uy * 5.2 + uz * 3.9 + t * 2.4) * 0.52;
-  return (n1 * 0.62 + n2 * 0.44) * 0.48;
+  const n2 = Math.sin(uy * 5.2 + uz * 3.9 + t * 2.4) * 0.58;
+  const n3 = Math.cos(uz * 6.8 - ux * 5.6 + t * 2.95) * 0.34;
+  const n4 = Math.sin((ux - uy + uz) * 9.5 - t * 3.6) * 0.18;
+  const pulse = Math.sin(t * 2.75) * 0.08;
+  return (n1 * 0.52 + n2 * 0.42 + n3 * 0.28 + n4 * 0.18) * 0.46 + pulse;
 }
 
 function loadImage(src: string): Promise<HTMLImageElement> {
@@ -129,7 +122,7 @@ async function sampleOfficialApolloLogo(maxParticles: number): Promise<SampledPo
   const baseUrl = import.meta.env.BASE_URL;
   const logoImg = await loadImage(`${baseUrl}assets/apollo-logo-navy-square.png?v=9`);
 
-  const sampleSize = 256;
+  const sampleSize = 512;
   const canvas = document.createElement('canvas');
   canvas.width = sampleSize;
   canvas.height = sampleSize;
@@ -341,7 +334,7 @@ export const ApolloSplashLoader: React.FC<ApolloSplashLoaderProps> = ({
     const init = async () => {
       let targets: SampledPoint[] = [];
       try {
-        targets = await sampleOfficialApolloLogo(getAdaptiveParticleCount());
+        targets = await sampleOfficialApolloLogo(MAX_PARTICLES);
       } catch {
         targets = [];
       }
@@ -367,13 +360,12 @@ export const ApolloSplashLoader: React.FC<ApolloSplashLoaderProps> = ({
       camera.position.set(0, 0, getResponsiveCamZ(currentWidth, currentHeight));
 
       renderer = new THREE.WebGLRenderer({
-        antialias: false,
+        antialias: !isSoftwareGl,
         alpha: true,
         powerPreference: 'high-performance',
       });
       renderer.outputColorSpace = THREE.SRGBColorSpace;
-      const maxDpr = currentWidth < 768 ? 1.5 : 1.75;
-      renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, maxDpr));
+      renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(currentWidth, currentHeight);
       container.appendChild(renderer.domElement);
 
@@ -651,12 +643,6 @@ export const ApolloSplashLoader: React.FC<ApolloSplashLoaderProps> = ({
       const tick = () => {
         if (disposed) return;
 
-        if (document.hidden) {
-          lastTickMs = performance.now();
-          frameId = window.setTimeout(tick, 120);
-          return;
-        }
-
         const now = performance.now();
         const dt = Math.min(0.05, Math.max(0.001, (now - lastTickMs) * 0.001));
         lastTickMs = now;
@@ -816,10 +802,10 @@ export const ApolloSplashLoader: React.FC<ApolloSplashLoaderProps> = ({
         colAttr.needsUpdate = true;
 
         const sizeProgress = easeInOutCubic(morphRaw);
-        const baseSize = currentWidth < 640 ? 0.072 : 0.062;
-        const logoSize = currentWidth < 640 ? 0.082 : 0.072;
+        const baseSize = currentWidth < 640 ? 0.062 : 0.054;
+        const logoSize = currentWidth < 640 ? 0.072 : 0.064;
         if (skipStart !== null) {
-          particleMat!.size = (currentWidth < 640 ? 0.066 : 0.056) * (1 - skipEased * 0.35);
+          particleMat!.size = (currentWidth < 640 ? 0.056 : 0.048) * (1 - skipEased * 0.35);
           particleMat!.opacity = Math.max(0, 0.96 * (1 - skipEased));
         } else if (exitStart !== null) {
           particleMat!.size = logoSize * (1 - exitEased * 0.16);
