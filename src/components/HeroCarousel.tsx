@@ -708,7 +708,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
 
           <div className="md:col-span-5 flex flex-col justify-center bg-[#080809] md:bg-transparent px-7 py-9 sm:px-10 sm:py-12 lg:px-12 text-left order-2 md:order-2">
             <p className="text-xs uppercase tracking-[0.2em] text-amber-400 font-semibold mb-3">
-              {isEn ? 'Visibility' : 'Presencia digital'}
+              {isEn ? 'More clients' : 'Más clientes'}
             </p>
             <h2
               className="text-2xl sm:text-3xl lg:text-[36px] font-extrabold tracking-[-0.025em] text-white leading-[1.08]"
@@ -718,8 +718,8 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
             </h2>
             <p className="mt-3.5 text-sm sm:text-[15px] text-zinc-300 leading-relaxed max-w-sm">
               {isEn
-                ? 'Digital storefronts designed to turn visits into sales.'
-                : 'Vitrinas digitales diseñadas para convertir visitas en ventas.'}
+                ? 'Help people find you easily, trust your business from the first click, and message you without friction.'
+                : 'Haz que te encuentren rápido, confíen en tu negocio desde el primer clic y te escriban sin rodeos.'}
             </p>
             <div className="mt-6">
               <button
@@ -738,7 +738,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-12 md:rounded-[30px] md:overflow-hidden md:border md:border-white/[0.1] md:bg-gradient-to-bl md:from-[#15151b] md:to-[#0c0c10] md:shadow-[0_28px_72px_rgba(0,0,0,0.55)]">
           <div className="md:col-span-5 flex flex-col justify-center bg-[#080809] md:bg-transparent px-7 py-9 sm:px-10 sm:py-12 lg:px-12 text-left order-2 md:order-1">
             <p className="text-xs uppercase tracking-[0.2em] text-amber-400 font-semibold mb-3">
-              {isEn ? 'Engineering' : 'Ingeniería a medida'}
+              {isEn ? 'Stand out' : 'Identidad propia'}
             </p>
             <h2
               className="text-2xl sm:text-3xl lg:text-[36px] font-extrabold tracking-[-0.025em] text-white leading-[1.08]"
@@ -748,8 +748,8 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
             </h2>
             <p className="mt-3.5 text-sm sm:text-[15px] text-zinc-300 leading-relaxed max-w-sm">
               {isEn
-                ? 'Custom design and engineering to close more clients.'
-                : 'Diseño e ingeniería a medida para cerrar más clientes.'}
+                ? 'Look established from day one with a clear, credible image built around your real audience.'
+                : 'Proyecta una imagen seria desde el primer día y diferénciate de tu competencia.'}
             </p>
             <div className="mt-6">
               <button
