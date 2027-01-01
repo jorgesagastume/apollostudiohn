@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Monitor, Smartphone } from 'lucide-react';
 import { useLocale } from '../context/LocaleContext';
 import { useTheme } from '../context/ThemeContext';
@@ -32,16 +32,43 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
   const isEn = language === 'en';
   const [activeFilter, setActiveFilter] = useState<FilterKey>('all');
   const [previewMode, setPreviewMode] = useState<'desktop' | 'mobile'>('desktop');
+  const [loadedMap, setLoadedMap] = useState<Record<string, boolean>>({});
+  const [minDelayDone, setMinDelayDone] = useState(false);
+  const [timedOut, setTimedOut] = useState(false);
 
   const filteredProjects = useMemo(() => {
     if (activeFilter === 'all') return PORTFOLIO_PROJECTS;
     return PORTFOLIO_PROJECTS.filter((project) => project.quoteTypeId === activeFilter);
   }, [activeFilter]);
 
+  // Brief shimmer reveal on entry & when toggling desktop/mobile, plus safety timeout
+  useEffect(() => {
+    setLoadedMap({});
+    setMinDelayDone(false);
+    setTimedOut(false);
+
+    const minTimer = window.setTimeout(() => setMinDelayDone(true), 450);
+    const maxTimer = window.setTimeout(() => setTimedOut(true), 4500);
+
+    return () => {
+      window.clearTimeout(minTimer);
+      window.clearTimeout(maxTimer);
+    };
+  }, [previewMode]);
+
+  const handleProjectLoadChange = useCallback((projectId: string, loaded: boolean) => {
+    setLoadedMap((prev) => {
+      if (prev[projectId] === loaded) return prev;
+      return { ...prev, [projectId]: loaded };
+    });
+  }, []);
+
+  const shimmerClass = isLight ? 'skeleton-shimmer-light' : 'skeleton-shimmer';
+
   return (
     <section
       aria-label={isEn ? 'Full Apollo Studio Portfolio' : 'Portfolio completo de Apollo Studio'}
-      className={`relative min-h-screen pt-28 pb-20 sm:pt-32 sm:pb-24 transition-colors duration-200 ${
+      className={`min-h-screen pt-28 pb-20 sm:pt-32 sm:pb-24 transition-colors duration-200 ${
         isLight ? 'bg-[#fafafa] text-zinc-950' : 'bg-[#080809] text-zinc-100'
       }`}
     >
@@ -169,6 +196,7 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
             const subtitle = override?.subtitle ?? project.subtitle;
             const summary = override?.summary ?? project.summary;
             const statusLabel = override?.statusLabel ?? project.statusLabel;
+            const isCardReady = (loadedMap[project.id] && minDelayDone) || timedOut;
 
             return (
               <article
@@ -180,7 +208,56 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
                     : 'bg-[#101013] border-white/[0.08] hover:border-white/20'
                 }`}
               >
-                {/* Real Card Content (mounted immediately so previews render right away) */}
+                {/* Smooth shimmer skeleton overlay while live preview & assets load */}
+                <div
+                  aria-hidden={isCardReady}
+                  className={`pointer-events-none absolute inset-0 z-20 flex flex-col justify-between transition-opacity duration-500 ${
+                    isLight ? 'bg-white' : 'bg-[#101013]'
+                  } ${isCardReady ? 'opacity-0' : 'opacity-100'}`}
+                >
+                  <div>
+                    {previewMode === 'desktop' ? (
+                      <div className={`aspect-[1440/928] w-full ${shimmerClass}`} />
+                    ) : (
+                      <div
+                        className={`flex items-center justify-center py-7 px-4 ${
+                          isLight ? 'bg-zinc-100/80' : 'bg-[#08080a]'
+                        }`}
+                      >
+                        <div className="h-[460px] sm:h-[520px]">
+                          <IPhoneOutlineFrame isLight={isLight} className="h-full">
+                            <div className={`h-full w-full ${shimmerClass}`} />
+                          </IPhoneOutlineFrame>
+                        </div>
+                      </div>
+                    )}
+
+                    <div className="p-6 space-y-3">
+                      <div className="flex items-center justify-between gap-3">
+                        <div className={`h-3 w-28 rounded-full ${shimmerClass}`} />
+                        <div className={`h-3 w-10 rounded-full ${shimmerClass}`} />
+                      </div>
+                      <div className="space-y-2">
+                        <div className={`h-5 w-48 rounded-full ${shimmerClass}`} />
+                        <div className={`h-3 w-36 rounded-full ${shimmerClass}`} />
+                      </div>
+                      <div className="space-y-2 pt-1">
+                        <div className={`h-3 w-full rounded-full ${shimmerClass}`} />
+                        <div className={`h-3 w-4/5 rounded-full ${shimmerClass}`} />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="px-6 pb-6 pt-2 flex items-center justify-between">
+                    <div className={`h-3 w-20 rounded-full ${shimmerClass}`} />
+                    <div className="flex items-center gap-3">
+                      <div className={`h-3 w-10 rounded-full ${shimmerClass}`} />
+                      <div className={`h-3 w-10 rounded-full ${shimmerClass}`} />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Real Card Content (mounted immediately so previews load in parallel) */}
                 <div>
                   {/* Preview Frame — Desktop or Outlined iPhone Mobile */}
                   {previewMode === 'desktop' ? (
@@ -195,6 +272,7 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
                           isActive={true}
                           viewMode="desktop"
                           isLight={isLight}
+                          onLoadChange={(loaded) => handleProjectLoadChange(project.id, loaded)}
                         />
                       </div>
                     </div>
@@ -211,6 +289,7 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
                             isActive={true}
                             viewMode="mobile"
                             isLight={isLight}
+                            onLoadChange={(loaded) => handleProjectLoadChange(project.id, loaded)}
                           />
                         </IPhoneOutlineFrame>
                       </div>

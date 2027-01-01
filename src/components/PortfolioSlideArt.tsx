@@ -86,10 +86,26 @@ const LiveSitePreview: React.FC<LiveSitePreviewProps> = ({
           src={fallbackSrc}
           alt={fallbackAlt}
           draggable={false}
-          className={`pointer-events-none h-full w-full object-cover object-top transition-opacity duration-200 ${
+          className={`pointer-events-none h-full w-full object-cover object-top transition-opacity duration-500 ${
             !staticOnly && loaded ? 'opacity-0' : 'opacity-100'
           }`}
         />
+      )}
+
+      {/* Smooth shimmer skeleton while live site loads */}
+      {!showFallback && !staticOnly && (
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-0 z-10 transition-opacity duration-500 ${
+            isLight ? 'bg-zinc-100' : bgClass
+          } ${loaded ? 'opacity-0' : 'opacity-100'}`}
+        >
+          <div
+            className={`h-full w-full ${
+              isLight ? 'skeleton-shimmer-light' : 'skeleton-shimmer'
+            }`}
+          />
+        </div>
       )}
 
       {!staticOnly && hasMeasured && (
@@ -106,9 +122,9 @@ const LiveSitePreview: React.FC<LiveSitePreviewProps> = ({
             transform: `scale(${scale})`,
             transformOrigin: 'top left',
           }}
-          className={`absolute left-0 top-0 border-0 opacity-100 ${
+          className={`absolute left-0 top-0 border-0 transition-opacity duration-500 ${
             interactive ? 'pointer-events-auto' : 'pointer-events-none'
-          }`}
+          } ${loaded ? 'opacity-100' : 'opacity-0'}`}
         />
       )}
     </div>
@@ -190,7 +206,7 @@ export const PortfolioSlideArt: React.FC<PortfolioSlideArtProps> = ({
       }
       return (
         <StaticImagePreview
-          src={`${import.meta.env.BASE_URL}assets/steel-home-desktop.webp`}
+          src={`${import.meta.env.BASE_URL}assets/steel-home-desktop.jpg`}
           alt="Vista previa desktop de Steel Home Honduras"
           bgClass="bg-[#131210]"
           imgClassName="object-cover object-top"
@@ -221,12 +237,10 @@ export const PortfolioSlideArt: React.FC<PortfolioSlideArtProps> = ({
       return (
         <div className="relative h-full w-full overflow-hidden bg-[#080809] select-none flex items-center justify-center">
           <img
-            src={`${import.meta.env.BASE_URL}assets/apple-desktop.webp`}
+            src={`${import.meta.env.BASE_URL}assets/apple-desktop.png`}
             alt="AirPods Pro 3 en Apple"
-            loading="eager"
-            decoding="async"
             draggable={false}
-            className="pointer-events-none h-full w-full object-cover object-center transform-gpu"
+            className="pointer-events-none h-full w-full object-cover object-center transform-gpu [image-rendering:-webkit-optimize-contrast]"
           />
         </div>
       );
@@ -236,12 +250,10 @@ export const PortfolioSlideArt: React.FC<PortfolioSlideArtProps> = ({
       return (
         <div className="relative h-full w-full overflow-hidden bg-[#080809] select-none flex items-center justify-center">
           <img
-            src={`${import.meta.env.BASE_URL}assets/porsche-desktop.webp`}
+            src={`${import.meta.env.BASE_URL}assets/porsche-desktop.png`}
             alt="Porsche 911 GT3"
-            loading="eager"
-            decoding="async"
             draggable={false}
-            className="pointer-events-none h-full w-full object-cover object-center transform-gpu"
+            className="pointer-events-none h-full w-full object-cover object-center transform-gpu [image-rendering:-webkit-optimize-contrast]"
           />
         </div>
       );
@@ -251,12 +263,10 @@ export const PortfolioSlideArt: React.FC<PortfolioSlideArtProps> = ({
       return (
         <div className="relative h-full w-full overflow-hidden bg-[#080809] select-none flex items-center justify-center">
           <img
-            src={`${import.meta.env.BASE_URL}assets/rolex-desktop.webp`}
+            src={`${import.meta.env.BASE_URL}assets/rolex-desktop.png`}
             alt="Rolex"
-            loading="eager"
-            decoding="async"
             draggable={false}
-            className="pointer-events-none h-full w-full object-cover object-center transform-gpu"
+            className="pointer-events-none h-full w-full object-cover object-center transform-gpu [image-rendering:-webkit-optimize-contrast]"
           />
         </div>
       );
@@ -266,10 +276,8 @@ export const PortfolioSlideArt: React.FC<PortfolioSlideArtProps> = ({
       return (
         <div className="relative h-full w-full overflow-hidden bg-[#121212] select-none">
           <img
-            src={`${import.meta.env.BASE_URL}assets/spotify-desktop.webp`}
+            src={`${import.meta.env.BASE_URL}assets/spotify-desktop.png`}
             alt="Captura real de escritorio de la aplicación web oficial de Spotify (open.spotify.com)"
-            loading="eager"
-            decoding="async"
             draggable={false}
             className="pointer-events-none h-full w-full object-cover object-top"
           />

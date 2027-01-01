@@ -20,28 +20,26 @@ function normalizeAngle(deg: number): number {
 
 const HERO_VIDEOS = [
   {
-    src: `${import.meta.env.BASE_URL}assets/aistudio/hero_1_opt.mp4`,
+    src: `${import.meta.env.BASE_URL}assets/aistudio/15370422_3840_2160_30fps_2ebd20de_2ebd20de.mp4`,
     playbackRate: 0.9,
     clipMs: 10000,
   },
   {
-    src: `${import.meta.env.BASE_URL}assets/aistudio/hero_2_opt.mp4`,
+    src: `${import.meta.env.BASE_URL}assets/aistudio/12939254_1080_1920_30fps_1cd807d4_1cd807d4.mp4`,
     playbackRate: 0.9,
     clipMs: 10000,
   },
   {
-    src: `${import.meta.env.BASE_URL}assets/aistudio/hero_3_opt.mp4`,
+    src: `${import.meta.env.BASE_URL}assets/aistudio/17435798_2160_3840_30fps_90770a22_90770a22.mp4`,
     playbackRate: 0.85,
     clipMs: 10000,
   },
   {
-    src: `${import.meta.env.BASE_URL}assets/aistudio/hero_4_opt.mp4`,
+    src: `${import.meta.env.BASE_URL}assets/aistudio/853969-hd_1920_1080_25fps__1__7e9fb0ef_7e9fb0ef.mp4`,
     playbackRate: 0.9,
     clipMs: 10000,
   },
 ] as const;
-
-const HERO_POSTER = `${import.meta.env.BASE_URL}assets/apollo-hero-poster.jpg`;
 
 export const HeroCarousel: React.FC<HeroCarouselProps> = ({
   onOpenPortfolio,
@@ -75,47 +73,9 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
   const dragVelocityRef = useRef<number>(0);
   const didDragMove = useRef<boolean>(false);
 
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const isHeroVisibleRef = useRef<boolean>(true);
-  const [isHeroActive, setIsHeroActive] = useState<boolean>(true);
-
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
 
-  // Pause hero video playback when scrolled off-screen or when tab is hidden
-  useEffect(() => {
-    const syncPlayback = () => {
-      const shouldRun = isHeroVisibleRef.current && !document.hidden;
-      setIsHeroActive(shouldRun);
-      const activeEl = videoRefs.current[activeVideoIdx];
-      if (!activeEl) return;
-      if (!shouldRun) {
-        activeEl.pause();
-      } else if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        activeEl.play().catch(() => {});
-      }
-    };
-
-    const el = sectionRef.current;
-    let observer: IntersectionObserver | null = null;
-    if (el && typeof IntersectionObserver !== 'undefined') {
-      observer = new IntersectionObserver(
-        (entries) => {
-          isHeroVisibleRef.current = entries[0]?.isIntersecting ?? true;
-          syncPlayback();
-        },
-        { threshold: 0.05 }
-      );
-      observer.observe(el);
-    }
-
-    document.addEventListener('visibilitychange', syncPlayback);
-    return () => {
-      observer?.disconnect();
-      document.removeEventListener('visibilitychange', syncPlayback);
-    };
-  }, [activeVideoIdx]);
-
-  // Loop cleanly through optimized videos with smooth 1s crossfades (only when visible)
+  // Loop cleanly through both videos with smooth 1s crossfades
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const activeClip = HERO_VIDEOS[activeVideoIdx];
@@ -126,21 +86,19 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
       activeEl.defaultMuted = true;
       activeEl.playsInline = true;
       activeEl.playbackRate = activeClip.playbackRate;
-      if (prefersReducedMotion || !isHeroActive) {
+      if (prefersReducedMotion) {
         activeEl.pause();
       } else {
-        if (activeEl.currentTime > 0.25 && activeEl.ended) {
-          try {
-            activeEl.currentTime = 0;
-          } catch {
-            // Ignore seek before metadata loads
-          }
+        try {
+          activeEl.currentTime = 0;
+        } catch {
+          // Ignore seek before metadata loads
         }
         activeEl.play().catch(() => {});
       }
     }
 
-    if (prefersReducedMotion || !isHeroActive) return;
+    if (prefersReducedMotion) return;
 
     const pauseOutgoingTimer = window.setTimeout(() => {
       videoRefs.current.forEach((el, idx) => {
@@ -162,7 +120,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
       window.clearTimeout(pauseOutgoingTimer);
       window.clearTimeout(advanceTimer);
     };
-  }, [activeVideoIdx, isHeroActive]);
+  }, [activeVideoIdx]);
 
   // Track responsive sizing for 3D ring radius and horizontal card dimensions
   useEffect(() => {
@@ -171,15 +129,15 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // Preload lightweight WebP carousel artwork immediately
+  // Preload static carousel preview artwork while the initial splash animation runs
   useEffect(() => {
     const base = import.meta.env.BASE_URL;
     const assetsToPreload = [
-      `${base}assets/steel-home-desktop.webp`,
-      `${base}assets/apple-desktop.webp`,
-      `${base}assets/porsche-desktop.webp`,
-      `${base}assets/rolex-desktop.webp`,
-      `${base}assets/spotify-desktop.webp`,
+      `${base}assets/steel-home-desktop.jpg`,
+      `${base}assets/apple-desktop.png`,
+      `${base}assets/porsche-desktop.png`,
+      `${base}assets/rolex-desktop.png`,
+      `${base}assets/spotify-desktop.png`,
     ];
     assetsToPreload.forEach((src) => {
       const img = new Image();
@@ -435,14 +393,13 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
 
   return (
     <section
-      ref={sectionRef}
       id="portafolio"
       aria-label="Portafolio 3D interactivo de Apollo Studio"
       className="relative overflow-x-clip bg-[#080809] pb-16 sm:pb-20"
     >
       {/* Top 3D Carousel + Video Stage (Video exclusive to carousel & 2 nav buttons) */}
       <div className="relative w-full pt-24 sm:pt-28 md:pt-32 lg:pt-36 pb-10 sm:pb-12 md:pb-14">
-        {/* Seamless Crossfading Cinema Backdrop with Progressive Preloading */}
+        {/* Seamless 2-Video Crossfading Cinema Backdrop (Decoupled from 3D stage, alpha-masked bottom) */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-0 overflow-hidden transform-gpu select-none"
@@ -455,8 +412,6 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
         >
           {HERO_VIDEOS.map((clip, idx) => {
             const isClipActive = activeVideoIdx === idx;
-            const isNextClip = (activeVideoIdx + 1) % HERO_VIDEOS.length === idx;
-            const preloadMode = isClipActive ? 'auto' : isNextClip ? 'metadata' : 'none';
             return (
               <video
                 key={clip.src}
@@ -469,13 +424,12 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
                   }
                 }}
                 src={clip.src}
-                poster={idx === 0 ? HERO_POSTER : undefined}
                 autoPlay={idx === 0}
                 muted
                 playsInline
-                preload={preloadMode}
+                preload="auto"
                 onCanPlay={(e) => {
-                  if (isClipActive && isHeroActive) {
+                  if (isClipActive) {
                     const v = e.currentTarget;
                     v.playbackRate = clip.playbackRate;
                     if (v.paused && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
