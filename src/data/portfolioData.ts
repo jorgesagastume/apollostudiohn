@@ -273,12 +273,12 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
 ];
 
 export const HERO_CAROUSEL_PROJECTS: PortfolioProject[] = [
-  PORTFOLIO_PROJECTS[0], // Steel Home
-  PORTFOLIO_PROJECTS[4], // Outnoon
-  PORTFOLIO_PROJECTS[2], // Pulp Beverage Co. (middle)
-  PORTFOLIO_PROJECTS[1], // Franco Ligue
+  PORTFOLIO_PROJECTS[1], // Franco Ligue first
+  PORTFOLIO_PROJECTS[2], // Pulp Beverage Co.
   PORTFOLIO_PROJECTS[3], // Brand Studio
+  PORTFOLIO_PROJECTS[4], // Outnoon
   PORTFOLIO_PROJECTS[5], // Material
+  PORTFOLIO_PROJECTS[0], // Steel Home
 ];
 
 export interface ServiceItem {
