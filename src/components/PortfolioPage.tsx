@@ -6,7 +6,7 @@ import { PORTFOLIO_PROJECTS, PortfolioProject } from '../data/portfolioData';
 import { EN_PORTFOLIO_OVERRIDES } from '../data/translations';
 import { IPhoneOutlineFrame } from './IPhoneOutlineFrame';
 import { LiquidGlassButton } from './LiquidGlass';
-import { PortfolioSlideArt } from './PortfolioSlideArt';
+import { getProjectFrameMeta, PortfolioSlideArt } from './PortfolioSlideArt';
 
 interface PortfolioPageProps {
   onBackHome: () => void;
@@ -181,38 +181,43 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
                 }`}
               >
                 <div>
-                  {/* Preview Frame — Desktop or Outlined iPhone Mobile */}
-                  {previewMode === 'desktop' ? (
-                    <div
-                      className={`relative aspect-[1440/928] w-full overflow-hidden ${
-                        isLight ? 'bg-zinc-100' : 'bg-[#0a0a0c]'
-                      }`}
-                    >
-                      <div className="h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.03]">
-                        <PortfolioSlideArt
-                          project={project}
-                          isActive={true}
-                          viewMode="desktop"
-                        />
-                      </div>
-                    </div>
-                  ) : (
-                    <div
-                      className={`relative flex items-center justify-center py-7 px-4 ${
-                        isLight ? 'bg-zinc-100/80' : 'bg-[#08080a]'
-                      }`}
-                    >
-                      <div className="h-[460px] sm:h-[520px] transition-transform duration-500 ease-out group-hover:scale-[1.03]">
-                        <IPhoneOutlineFrame isLight={isLight} className="h-full">
+                  {/* Preview Frame — Full Uncropped Desktop or Exact-Fit Outlined iPhone Mobile */}
+                  {(() => {
+                    const frameMeta = getProjectFrameMeta(project.id);
+                    return previewMode === 'desktop' ? (
+                      <div
+                        className={`relative aspect-[16/10] w-full overflow-hidden ${frameMeta.bgClass}`}
+                      >
+                        <div className="h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.02]">
                           <PortfolioSlideArt
                             project={project}
                             isActive={true}
-                            viewMode="mobile"
+                            viewMode="desktop"
+                            desktopFit="contain"
                           />
-                        </IPhoneOutlineFrame>
+                        </div>
                       </div>
-                    </div>
-                  )}
+                    ) : (
+                      <div
+                        className={`relative flex items-center justify-center py-7 px-4 ${
+                          isLight ? 'bg-zinc-100/80' : 'bg-[#08080a]'
+                        }`}
+                      >
+                        <div className="h-[460px] sm:h-[520px] transition-transform duration-500 ease-out group-hover:scale-[1.02]">
+                          <IPhoneOutlineFrame
+                            isLight={isLight}
+                            className="h-full"
+                          >
+                            <PortfolioSlideArt
+                              project={project}
+                              isActive={true}
+                              viewMode="mobile"
+                            />
+                          </IPhoneOutlineFrame>
+                        </div>
+                      </div>
+                    );
+                  })()}
 
                   {/* Card Copy */}
                   <div className="p-6 space-y-3">

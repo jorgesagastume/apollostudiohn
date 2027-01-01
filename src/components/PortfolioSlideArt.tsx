@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { PortfolioProject } from '../data/portfolioData';
+import { useLocale } from '../context/LocaleContext';
+import { PortfolioProject, ProjectId } from '../data/portfolioData';
 
 interface PortfolioSlideArtProps {
   project: PortfolioProject;
@@ -8,16 +9,107 @@ interface PortfolioSlideArtProps {
   interactive?: boolean;
   viewMode?: 'desktop' | 'mobile';
   staticOnly?: boolean;
+  /** Only mounts an external live iframe when explicitly requested. */
+  liveMode?: boolean;
+  /** Controls how the desktop screenshot scales inside its container. */
+  desktopFit?: 'cover' | 'contain';
+}
+
+interface ScreenshotConfig {
+  bgClass: string;
+  desktopSrc: string;
+  desktopAltEs: string;
+  desktopAltEn: string;
+  desktopObjectPosition?: 'top' | 'center';
+  desktopAspectClass: string;
+  /** Real portrait mobile screenshot captured at phone aspect ratio. */
+  mobileSrc?: string;
+  mobileAltEs?: string;
+  mobileAltEn?: string;
+  mobileAspectClass?: string;
+}
+
+const BASE = import.meta.env.BASE_URL;
+
+const PROJECT_SCREENSHOTS: Record<ProjectId, ScreenshotConfig> = {
+  'steel-home': {
+    bgClass: 'bg-[#131210]',
+    desktopSrc: `${BASE}assets/steel-home-desktop.jpg`,
+    desktopAltEs: 'Vista previa de escritorio de Steel Home Honduras',
+    desktopAltEn: 'Desktop preview of Steel Home Honduras',
+    desktopObjectPosition: 'top',
+    desktopAspectClass: 'aspect-[1440/928]',
+    mobileSrc: `${BASE}assets/steel-home-mobile.png`,
+    mobileAltEs: 'Vista previa móvil de Steel Home Honduras',
+    mobileAltEn: 'Mobile preview of Steel Home Honduras',
+    mobileAspectClass: 'aspect-[520/1127]',
+  },
+  'franco-ligue': {
+    bgClass: 'bg-[#040814]',
+    desktopSrc: `${BASE}assets/aistudio/franco_ligue_escritorio_16x10_80779772.png`,
+    desktopAltEs: 'Vista previa de escritorio de UEFA Franco Ligue',
+    desktopAltEn: 'Desktop preview of UEFA Franco Ligue',
+    desktopObjectPosition: 'top',
+    desktopAspectClass: 'aspect-[16/10]',
+    mobileSrc: `${BASE}assets/aistudio/franco_ligue_movil_393x852_f5b064c1.png`,
+    mobileAltEs: 'Vista previa móvil de UEFA Franco Ligue',
+    mobileAltEn: 'Mobile preview of UEFA Franco Ligue',
+    mobileAspectClass: 'aspect-[393/852]',
+  },
+  'apple-web': {
+    bgClass: 'bg-[#080809]',
+    desktopSrc: `${BASE}assets/apple-desktop.png`,
+    desktopAltEs: 'AirPods Pro 3 en Apple',
+    desktopAltEn: 'AirPods Pro 3 on Apple',
+    desktopObjectPosition: 'center',
+    desktopAspectClass: 'aspect-[1672/941]',
+  },
+  'porsche-web': {
+    bgClass: 'bg-[#080809]',
+    desktopSrc: `${BASE}assets/porsche-desktop.png`,
+    desktopAltEs: 'Porsche 911 GT3',
+    desktopAltEn: 'Porsche 911 GT3',
+    desktopObjectPosition: 'center',
+    desktopAspectClass: 'aspect-[1672/941]',
+  },
+  'rolex-web': {
+    bgClass: 'bg-[#080809]',
+    desktopSrc: `${BASE}assets/rolex-desktop.png`,
+    desktopAltEs: 'Rolex GMT-Master II',
+    desktopAltEn: 'Rolex GMT-Master II',
+    desktopObjectPosition: 'center',
+    desktopAspectClass: 'aspect-[1672/941]',
+  },
+  'spotify-web': {
+    bgClass: 'bg-[#121212]',
+    desktopSrc: `${BASE}assets/spotify-desktop.png`,
+    desktopAltEs: 'Captura de escritorio del reproductor web oficial de Spotify',
+    desktopAltEn: 'Desktop screenshot of the official Spotify web player',
+    desktopObjectPosition: 'top',
+    desktopAspectClass: 'aspect-[1280/768]',
+  },
+};
+
+export function getProjectFrameMeta(projectId: ProjectId): {
+  bgClass: string;
+  desktopAspectClass: string;
+  mobileAspectClass: string;
+} {
+  const cfg = PROJECT_SCREENSHOTS[projectId];
+  return {
+    bgClass: cfg?.bgClass ?? 'bg-[#080809]',
+    desktopAspectClass: cfg?.desktopAspectClass ?? 'aspect-video',
+    mobileAspectClass: cfg?.mobileAspectClass ?? 'aspect-[393/852]',
+  };
 }
 
 interface LiveSitePreviewProps {
   url: string;
   title: string;
-  fallbackSrc?: string;
-  fallbackAlt?: string;
+  fallbackSrc: string;
+  fallbackAlt: string;
   isMobileView?: boolean;
   interactive?: boolean;
-  staticOnly?: boolean;
   bgClass?: string;
 }
 
@@ -25,10 +117,9 @@ const LiveSitePreview: React.FC<LiveSitePreviewProps> = ({
   url,
   title,
   fallbackSrc,
-  fallbackAlt = '',
+  fallbackAlt,
   isMobileView = false,
   interactive = false,
-  staticOnly = false,
   bgClass = 'bg-[#040814]',
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -37,10 +128,9 @@ const LiveSitePreview: React.FC<LiveSitePreviewProps> = ({
 
   useEffect(() => {
     setLoaded(false);
-  }, [url, isMobileView, staticOnly]);
+  }, [url, isMobileView]);
 
   useEffect(() => {
-    if (staticOnly) return;
     const el = containerRef.current;
     if (!el) return;
     const update = () => {
@@ -51,44 +141,38 @@ const LiveSitePreview: React.FC<LiveSitePreviewProps> = ({
     const ro = new ResizeObserver(update);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [staticOnly]);
+  }, []);
 
-  // Mobile uses true iPhone 15/16 Pro width (393px) so the full responsive page
-  // fits edge-to-edge inside the outlined iPhone border without clipping.
-  // Desktop uses 1024px (lg breakpoint) so full desktop layouts fill the entire
-  // preview width edge-to-edge with no empty side borders.
   const virtualWidth = isMobileView ? 393 : 1024;
   const hasMeasured = size.w > 0 && size.h > 0;
   const scale = hasMeasured ? size.w / virtualWidth : 1;
   const virtualHeight =
     hasMeasured && scale > 0 ? size.h / scale : isMobileView ? 852 : 640;
-  const showFallback = Boolean(fallbackSrc) && (!isMobileView || staticOnly);
 
   return (
-    <div ref={containerRef} className={`relative h-full w-full overflow-hidden ${bgClass} select-none`}>
-      {/* Show fallback screenshot only when explicitly provided */}
-      {showFallback && (
-        <img
-          src={fallbackSrc}
-          alt={fallbackAlt}
-          draggable={false}
-          className={`pointer-events-none h-full w-full object-cover object-top transition-opacity duration-500 ${
-            !staticOnly && loaded ? 'opacity-0' : 'opacity-100'
-          }`}
-        />
-      )}
+    <div
+      ref={containerRef}
+      className={`relative h-full w-full overflow-hidden ${bgClass} select-none`}
+    >
+      <img
+        src={fallbackSrc}
+        alt={fallbackAlt}
+        draggable={false}
+        className={`pointer-events-none h-full w-full object-cover object-top transition-opacity duration-500 ${
+          loaded ? 'opacity-0' : 'opacity-100'
+        }`}
+      />
 
-      {/* Subtle loading indicator when waiting for live site with no stale screenshot */}
-      {!showFallback && !staticOnly && !loaded && (
+      {!loaded && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-3 px-6"
+          className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/30"
         >
-          <div className="h-5 w-5 animate-spin rounded-full border-2 border-white/20 border-t-white/75" />
+          <div className="h-5 w-5 animate-spin rounded-full border-2 border-white/25 border-t-white/80" />
         </div>
       )}
 
-      {!staticOnly && hasMeasured && (
+      {hasMeasured && (
         <iframe
           src={url}
           title={title}
@@ -116,105 +200,103 @@ export const PortfolioSlideArt: React.FC<PortfolioSlideArtProps> = ({
   interactive = false,
   viewMode = 'desktop',
   staticOnly = false,
+  liveMode = false,
+  desktopFit = 'cover',
 }) => {
+  const { language } = useLocale();
+  const isEn = language === 'en';
   const isMobileView = viewMode === 'mobile';
 
-  switch (project.id) {
-    case 'steel-home':
-      if (isMobileView) {
-        return (
-          <LiveSitePreview
-            url={project.liveUrl || 'https://www.steelhomehnd.net/'}
-            title="Vista previa móvil de Steel Home Honduras"
-            fallbackSrc={`${import.meta.env.BASE_URL}assets/steel-home-1.jpg`}
-            fallbackAlt="Primera página móvil de Steel Home Honduras"
-            isMobileView={true}
-            interactive={interactive}
-            staticOnly={staticOnly}
-            bgClass="bg-[#131210]"
-          />
-        );
-      }
-      return (
-        <div className="relative h-full w-full overflow-hidden bg-[#131210] select-none">
-          <img
-            src={`${import.meta.env.BASE_URL}assets/steel-home-desktop.jpg`}
-            alt="Vista previa desktop de Steel Home Honduras"
-            draggable={false}
-            className="pointer-events-none h-full w-full object-cover object-top"
-          />
-        </div>
-      );
+  const config = PROJECT_SCREENSHOTS[project.id];
+  if (!config) return null;
 
-    case 'franco-ligue':
-      return (
-        <LiveSitePreview
-          url={project.liveUrl || 'https://franco-ligue.netlify.app/'}
-          title={
-            isMobileView
-              ? 'Vista previa móvil de UEFA Franco Ligue'
-              : 'Vista previa desktop de UEFA Franco Ligue'
-          }
-          isMobileView={isMobileView}
-          interactive={interactive}
-          staticOnly={staticOnly}
-          bgClass="bg-[#040814]"
-        />
-      );
+  const fallbackSrc = isMobileView && config.mobileSrc ? config.mobileSrc : config.desktopSrc;
+  const fallbackAlt =
+    isMobileView && config.mobileSrc
+      ? (isEn ? config.mobileAltEn : config.mobileAltEs) ?? config.desktopAltEs
+      : isEn
+        ? config.desktopAltEn
+        : config.desktopAltEs;
 
-    /* APPLE.COM — AirPods Pro 3 */
-    case 'apple-web':
-      return (
-        <div className="relative h-full w-full overflow-hidden bg-[#080809] select-none flex items-center justify-center">
-          <img
-            src={`${import.meta.env.BASE_URL}assets/apple-desktop.png`}
-            alt="AirPods Pro 3 en Apple"
-            draggable={false}
-            className="pointer-events-none h-full w-full object-cover object-center transform-gpu [image-rendering:-webkit-optimize-contrast]"
-          />
-        </div>
-      );
-
-    /* PORSCHE.COM — Porsche 911 GT3 */
-    case 'porsche-web':
-      return (
-        <div className="relative h-full w-full overflow-hidden bg-[#080809] select-none flex items-center justify-center">
-          <img
-            src={`${import.meta.env.BASE_URL}assets/porsche-desktop.png`}
-            alt="Porsche 911 GT3"
-            draggable={false}
-            className="pointer-events-none h-full w-full object-cover object-center transform-gpu [image-rendering:-webkit-optimize-contrast]"
-          />
-        </div>
-      );
-
-    /* ROLEX.COM — Rolex */
-    case 'rolex-web':
-      return (
-        <div className="relative h-full w-full overflow-hidden bg-[#080809] select-none flex items-center justify-center">
-          <img
-            src={`${import.meta.env.BASE_URL}assets/rolex-desktop.png`}
-            alt="Rolex"
-            draggable={false}
-            className="pointer-events-none h-full w-full object-cover object-center transform-gpu [image-rendering:-webkit-optimize-contrast]"
-          />
-        </div>
-      );
-
-    /* SPOTIFY.COM — Captura real del reproductor web oficial de Spotify */
-    case 'spotify-web':
-      return (
-        <div className="relative h-full w-full overflow-hidden bg-[#121212] select-none">
-          <img
-            src={`${import.meta.env.BASE_URL}assets/spotify-desktop.png`}
-            alt="Captura real de escritorio de la aplicación web oficial de Spotify (open.spotify.com)"
-            draggable={false}
-            className="pointer-events-none h-full w-full object-cover object-top"
-          />
-        </div>
-      );
-
-    default:
-      return null;
+  // Only load live external iframe when explicitly requested by user
+  if (liveMode && !staticOnly && project.liveUrl) {
+    return (
+      <LiveSitePreview
+        url={project.liveUrl}
+        title={
+          isMobileView
+            ? isEn
+              ? `Live mobile preview of ${project.title}`
+              : `Vista previa móvil en vivo de ${project.title}`
+            : isEn
+              ? `Live desktop preview of ${project.title}`
+              : `Vista previa desktop en vivo de ${project.title}`
+        }
+        fallbackSrc={fallbackSrc}
+        fallbackAlt={fallbackAlt}
+        isMobileView={isMobileView}
+        interactive={interactive}
+        bgClass={config.bgClass}
+      />
+    );
   }
+
+  // Mobile view: show the single real portrait phone screenshot filling its matching frame
+  if (isMobileView) {
+    if (config.mobileSrc) {
+      return (
+        <div className={`relative h-full w-full overflow-hidden ${config.bgClass} select-none`}>
+          <img
+            src={config.mobileSrc}
+            alt={fallbackAlt}
+            loading="eager"
+            decoding="async"
+            draggable={false}
+            className="pointer-events-none h-full w-full object-cover object-top"
+          />
+        </div>
+      );
+    }
+
+    // Reference brands without a mobile URL show their single capture cleanly centered
+    return (
+      <div
+        className={`relative h-full w-full overflow-hidden ${config.bgClass} flex items-center justify-center px-2.5 select-none`}
+      >
+        <img
+          src={config.desktopSrc}
+          alt={fallbackAlt}
+          loading="eager"
+          decoding="async"
+          draggable={false}
+          className="pointer-events-none block h-auto w-full rounded-lg border border-white/10 object-contain shadow-[0_12px_28px_rgba(0,0,0,0.45)]"
+        />
+      </div>
+    );
+  }
+
+  // Desktop view: full uncropped screenshot when desktopFit='contain', or edge-to-edge cover
+  const isDesktopContain = desktopFit === 'contain';
+  const objectPosClass = isDesktopContain
+    ? 'object-center'
+    : config.desktopObjectPosition === 'center'
+      ? 'object-center'
+      : 'object-top';
+
+  return (
+    <div
+      className={`relative h-full w-full overflow-hidden ${config.bgClass} select-none flex items-center justify-center`}
+    >
+      <img
+        src={config.desktopSrc}
+        alt={fallbackAlt}
+        loading="eager"
+        decoding="async"
+        draggable={false}
+        className={`pointer-events-none h-full w-full ${
+          isDesktopContain ? 'object-contain' : 'object-cover'
+        } ${objectPosClass} transform-gpu [image-rendering:-webkit-optimize-contrast]`}
+      />
+    </div>
+  );
 };

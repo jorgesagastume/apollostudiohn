@@ -3,7 +3,9 @@ import {
   AlertCircle,
   ArrowUpRight,
   CheckCircle2,
+  Globe,
   Layers,
+  Maximize2,
   Monitor,
   Smartphone,
   Sparkles,
@@ -17,7 +19,7 @@ import { PortfolioProject } from '../data/portfolioData';
 import { EN_PORTFOLIO_OVERRIDES } from '../data/translations';
 import { IPhoneOutlineFrame } from './IPhoneOutlineFrame';
 import { LiquidGlassButton } from './LiquidGlass';
-import { PortfolioSlideArt } from './PortfolioSlideArt';
+import { getProjectFrameMeta, PortfolioSlideArt } from './PortfolioSlideArt';
 
 interface ProjectModalProps {
   project: PortfolioProject | null;
@@ -34,21 +36,31 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
   const { isLight } = useTheme();
   const isEn = language === 'en';
   const [viewport, setViewport] = useState<'desktop' | 'mobile'>('desktop');
+  const [liveMode, setLiveMode] = useState<boolean>(false);
+  const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
 
-  // Reset viewport when opening a different project
+  // Reset preview state when opening a different project
   useEffect(() => {
     setViewport('desktop');
+    setLiveMode(false);
+    setIsFullscreen(false);
   }, [project?.id]);
 
   // Keyboard navigation inside modal
   useEffect(() => {
     if (!project) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        if (isFullscreen) {
+          setIsFullscreen(false);
+        } else {
+          onClose();
+        }
+      }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [project, onClose]);
+  }, [project, isFullscreen, onClose]);
 
   if (!project) return null;
 
@@ -61,6 +73,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
   const displayFeatures = override?.keyFeatures ?? project.keyFeatures;
   const displayProblem = override?.problemDetailed ?? project.problemDetailed;
   const displaySolution = override?.solutionDetailed ?? project.solutionDetailed;
+  const frameMeta = getProjectFrameMeta(project.id);
 
   return (
     <div
@@ -114,6 +127,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
               <button
                 type="button"
                 onClick={() => setViewport('desktop')}
+                aria-label={isEn ? 'Desktop' : 'Escritorio'}
                 className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
                   viewport === 'desktop'
                     ? isLight
@@ -130,6 +144,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
               <button
                 type="button"
                 onClick={() => setViewport('mobile')}
+                aria-label={isEn ? 'Mobile' : 'Móvil'}
                 className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
                   viewport === 'mobile'
                     ? isLight
@@ -144,6 +159,35 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                 <span className="hidden sm:inline">{isEn ? 'Mobile' : 'Móvil'}</span>
               </button>
             </div>
+
+            {project.liveUrl && (
+              <button
+                type="button"
+                onClick={() => setLiveMode((prev) => !prev)}
+                aria-pressed={liveMode}
+                title={
+                  liveMode
+                    ? isEn
+                      ? 'Back to instant screenshot'
+                      : 'Volver a captura instantánea'
+                    : isEn
+                      ? 'Load live site'
+                      : 'Cargar sitio en vivo'
+                }
+                className={`inline-flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium transition-colors cursor-pointer ${
+                  liveMode
+                    ? isLight
+                      ? 'bg-emerald-600 text-white hover:bg-emerald-700'
+                      : 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 hover:bg-emerald-500/30'
+                    : isLight
+                      ? 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200 hover:text-zinc-950'
+                      : 'bg-zinc-900 text-zinc-300 hover:bg-zinc-800 hover:text-white'
+                }`}
+              >
+                <Globe className="h-3.5 w-3.5" />
+                <span className="hidden md:inline">{isEn ? 'Live' : 'En vivo'}</span>
+              </button>
+            )}
 
             <button
               type="button"
@@ -162,7 +206,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
 
         {/* Scrollable Content */}
         <div className="overflow-y-auto">
-          {/* Desktop (full-bleed edge-to-edge, no borders) / Outlined iPhone Mobile Preview */}
+          {/* Desktop (full-bleed edge-to-edge) / Outlined iPhone Mobile Screenshot */}
           {viewport === 'mobile' ? (
             <div
               className={`flex flex-col items-center justify-center px-4 py-6 sm:py-8 gap-4 ${
@@ -202,28 +246,45 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                   isActive={true}
                   viewMode="mobile"
                   interactive={true}
+                  liveMode={liveMode}
                 />
               </IPhoneOutlineFrame>
             </div>
           ) : (
-            <div className="relative w-full aspect-[16/10] sm:aspect-video overflow-hidden bg-black">
+            <div
+              className={`relative w-full aspect-[16/10] overflow-hidden ${frameMeta.bgClass}`}
+            >
               <PortfolioSlideArt
                 project={project}
                 isActive={true}
                 viewMode="desktop"
                 interactive={true}
+                liveMode={liveMode}
+                desktopFit="contain"
               />
-              {project.liveUrl && (
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="absolute bottom-3 right-3 z-20 inline-flex items-center gap-1.5 rounded-full bg-black/75 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-md transition-colors hover:bg-black/90"
-                >
-                  <span>{isEn ? 'Open site' : 'Abrir sitio'}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-              )}
+              <div className="absolute bottom-3 right-3 z-20 flex items-center gap-2">
+                {!liveMode && (
+                  <button
+                    type="button"
+                    onClick={() => setIsFullscreen(true)}
+                    aria-label={isEn ? 'View full screen' : 'Ver en pantalla completa'}
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-black/75 text-white backdrop-blur-md transition-colors hover:bg-black/90 cursor-pointer"
+                  >
+                    <Maximize2 className="h-3.5 w-3.5" />
+                  </button>
+                )}
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-black/75 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-md transition-colors hover:bg-black/90"
+                  >
+                    <span>{isEn ? 'Open site' : 'Abrir sitio'}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                )}
+              </div>
             </div>
           )}
 
@@ -639,6 +700,43 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
           </div>
         </div>
       </div>
+
+      {isFullscreen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={isEn ? `${project.title} full screen preview` : `Vista previa en pantalla completa de ${project.title}`}
+          onClick={(e) => {
+            e.stopPropagation();
+            setIsFullscreen(false);
+          }}
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/95 p-3 sm:p-6 backdrop-blur-md"
+        >
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setIsFullscreen(false);
+            }}
+            aria-label={isEn ? 'Close full screen' : 'Cerrar pantalla completa'}
+            className="absolute top-4 right-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors cursor-pointer"
+          >
+            <X className="h-5 w-5" />
+          </button>
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative flex h-full w-full max-w-[96vw] max-h-[92vh] items-center justify-center overflow-hidden rounded-xl"
+          >
+            <PortfolioSlideArt
+              project={project}
+              isActive={true}
+              viewMode="desktop"
+              staticOnly={true}
+              desktopFit="contain"
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 };

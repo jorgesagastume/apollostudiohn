@@ -501,7 +501,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
                       project={project}
                       isActive={isFront}
                       viewMode="desktop"
-                      staticOnly={project.id === 'franco-ligue' ? false : !isFront}
+                      staticOnly={true}
                     />
                     {/* Subtle 3D depth shading as card curves away from center */}
                     <div
