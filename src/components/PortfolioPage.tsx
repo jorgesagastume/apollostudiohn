@@ -59,11 +59,15 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
         </button>
 
         {/* Page Header + Filter Controls */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
+        <div
+          className={`flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12 pb-10 border-b ${
+            isLight ? 'border-zinc-200/90' : 'border-white/[0.08]'
+          }`}
+        >
           <div className="max-w-2xl">
             <p
-              className={`text-xs uppercase tracking-[0.22em] font-semibold mb-2 ${
-                isLight ? 'text-zinc-500' : 'text-zinc-400'
+              className={`text-xs uppercase tracking-[0.22em] font-semibold mb-3 ${
+                isLight ? 'text-amber-700' : 'text-amber-400'
               }`}
             >
               Portfolio
@@ -314,44 +318,36 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
 
         {/* Bottom Call To Action */}
         <div
-          className={`mt-16 rounded-2xl border p-8 sm:p-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 ${
+          className={`mt-18 rounded-[30px] border p-8 sm:p-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 ${
             isLight
-              ? 'bg-white border-zinc-200/90 shadow-[0_14px_36px_rgba(0,0,0,0.05)]'
-              : 'bg-[#101013] border-white/[0.08]'
+              ? 'bg-zinc-950 text-white border-zinc-900 shadow-[0_24px_60px_rgba(0,0,0,0.12)]'
+              : 'bg-gradient-to-br from-[#181820] via-[#121216] to-[#0c0c10] border-white/[0.14] shadow-[0_28px_72px_rgba(0,0,0,0.5)]'
           }`}
         >
           <div className="max-w-xl">
-            <h2
-              className={`text-xl sm:text-2xl font-semibold tracking-tight ${
-                isLight ? 'text-zinc-950' : 'text-white'
-              }`}
-            >
+            <p className="text-xs uppercase tracking-[0.2em] font-semibold text-amber-400 mb-2">
+              {isEn ? 'Next step' : 'Siguiente paso'}
+            </p>
+            <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-white">
               {isEn
                 ? 'Want a website or platform for your brand?'
                 : '¿Quieres un sitio web o plataforma para tu marca?'}
             </h2>
-            <p
-              className={`mt-2 text-sm ${isLight ? 'text-zinc-600' : 'text-zinc-400'}`}
-            >
+            <p className="mt-2.5 text-sm sm:text-base text-zinc-300">
               {isEn
                 ? 'Estimate your project scope and timeline in seconds with our quote calculator.'
                 : 'Calcula el alcance y tiempo estimado de tu proyecto en segundos con nuestro cotizador.'}
             </p>
           </div>
 
-          <LiquidGlassButton
+          <button
             type="button"
-            enabled={!isLight}
             onClick={() => onQuoteProject()}
-            className={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
-              isLight
-                ? 'border border-zinc-950 bg-zinc-950 text-white hover:bg-zinc-800'
-                : 'text-white'
-            }`}
+            className="inline-flex items-center gap-2 rounded-full bg-amber-400 hover:bg-amber-300 px-7 py-3.5 text-sm font-bold text-zinc-950 transition-all whitespace-nowrap shrink-0 cursor-pointer shadow-[0_12px_32px_rgba(251,191,36,0.22)]"
           >
             <span>{isEn ? 'Quote project' : 'Cotizar proyecto'}</span>
             <ArrowRight className="h-4 w-4" />
-          </LiquidGlassButton>
+          </button>
         </div>
       </div>
     </section>

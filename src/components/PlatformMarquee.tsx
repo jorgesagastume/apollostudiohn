@@ -156,14 +156,14 @@ export const PlatformMarquee: React.FC = () => {
           ? 'Technologies and platforms we work with'
           : 'Tecnologías y plataformas con las que trabajamos'
       }
-      className="py-16 sm:py-20 overflow-hidden bg-[#080809] text-zinc-100"
+      className="relative py-16 sm:py-22 overflow-hidden bg-[#0c0c10] text-zinc-100 border-y border-white/[0.07]"
     >
       {/* Centered Header */}
       <div className="mx-auto max-w-4xl px-6 text-center">
-        <p className="text-base sm:text-lg font-medium tracking-tight text-zinc-400">
+        <p className="text-xs uppercase tracking-[0.22em] font-semibold text-amber-400/90">
           {isEn ? 'We build with' : 'Trabajamos con'}
         </p>
-        <h2 className="mt-1 text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-white">
+        <h2 className="mt-2.5 text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-[-0.025em] text-white">
           {isEn ? 'The Best Technologies' : 'Las Mejores Tecnologías'}
         </h2>
       </div>
@@ -173,11 +173,11 @@ export const PlatformMarquee: React.FC = () => {
         {/* Soft Fade Edges matching active background */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 sm:w-32 bg-gradient-to-r from-[#080809] via-[#080809]/85 to-transparent"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 sm:w-36 bg-gradient-to-r from-[#0c0c10] via-[#0c0c10]/90 to-transparent"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 sm:w-32 bg-gradient-to-l from-[#080809] via-[#080809]/85 to-transparent"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 sm:w-36 bg-gradient-to-l from-[#0c0c10] via-[#0c0c10]/90 to-transparent"
         />
 
         {/* Duplicated Seamless Track */}

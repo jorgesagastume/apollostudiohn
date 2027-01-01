@@ -597,10 +597,16 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
         </div>
       </div>
 
-      {/* Centered Large White Headline + Short Description + Stacked CTAs + 4 Trust Guarantees on Solid Black */}
-      <div className="relative z-10 mx-auto mt-4 sm:mt-6 max-w-4xl px-6 text-center">
+      {/* Centered Large White Headline + Short Description + Stacked CTAs + 3-Stat Hairline Strip */}
+      <div className="relative z-10 mx-auto mt-4 sm:mt-8 max-w-4xl px-6 text-center">
+        {/* Subtle Warm Ambient Radial Lighting behind Hero Copy (desktop presence) */}
+        <div
+          aria-hidden="true"
+          className="desktop-hero-glow pointer-events-none hidden md:block absolute -inset-x-24 -top-16 bottom-0 -z-10"
+        />
+
         <h1
-          className="mx-auto max-w-3xl text-3xl sm:text-5xl lg:text-[56px] font-extrabold tracking-[-0.03em] text-white leading-[1.06]"
+          className="mx-auto max-w-3xl text-3xl sm:text-5xl lg:text-[62px] font-extrabold tracking-[-0.032em] text-white leading-[1.04]"
           style={{ textWrap: 'balance' }}
         >
           {isEn
@@ -608,8 +614,43 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
             : 'Deja de perder ventas por ser invisible'}
         </h1>
 
-        {/* 3 Minimalist Metric Boxes */}
-        <div className="mx-auto mt-7 sm:mt-8 grid max-w-2xl grid-cols-3 gap-2.5 sm:gap-4">
+        <p
+          className="mx-auto mt-4 sm:mt-5 max-w-lg text-sm sm:text-base lg:text-lg text-zinc-300 leading-relaxed"
+          style={{ textWrap: 'balance' }}
+        >
+          {isEn
+            ? 'Custom websites, apps, and systems built to turn visits into clients.'
+            : 'Webs, apps y sistemas a medida diseñados para convertir visitas en clientes.'}
+        </p>
+
+        {/* Primary Standout Amber CTA + Quiet Secondary Portfolio Link */}
+        <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
+          <button
+            type="button"
+            onClick={onQuoteClick}
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-amber-400 hover:bg-amber-300 px-9 sm:px-10 py-3.5 sm:py-4 text-sm sm:text-base font-bold text-zinc-950 whitespace-nowrap cursor-pointer transition-all shadow-[0_14px_38px_rgba(251,191,36,0.22)] hover:shadow-[0_18px_44px_rgba(251,191,36,0.3)] active:scale-[0.98]"
+          >
+            <span>{isEn ? 'Quote project' : 'Cotizar proyecto'}</span>
+            <ArrowRight className="h-4 w-4 shrink-0" />
+          </button>
+
+          <a
+            href={`${import.meta.env.BASE_URL}portfolio`}
+            onClick={(e) => {
+              e.preventDefault();
+              onOpenPortfolio();
+            }}
+            className="group inline-flex items-center gap-1.5 py-2 text-sm font-medium text-zinc-300 hover:text-white transition-colors whitespace-nowrap"
+          >
+            <span className="border-b border-transparent group-hover:border-white/50 pb-0.5 transition-colors">
+              {isEn ? 'View portfolio' : 'Ver portfolio'}
+            </span>
+            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+          </a>
+        </div>
+
+        {/* Hairline-Divided Proof Strip (replaces 3 heavy floating boxes on desktop) */}
+        <div className="mx-auto mt-10 sm:mt-12 grid max-w-2xl grid-cols-3 border-y border-white/[0.1] divide-x divide-white/[0.1] py-4 sm:py-5">
           {[
             {
               value: isEn ? '1 wk+' : '1 sem+',
@@ -623,12 +664,16 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
               value: '4.7/5',
               label: isEn ? 'Average rating' : 'Valoración promedio',
             },
-          ].map((stat) => (
+          ].map((stat, idx) => (
             <div
               key={stat.label}
-              className="rounded-2xl md:rounded-3xl border border-white/[0.09] bg-gradient-to-b from-white/[0.04] to-[#0c0c0f] px-2.5 sm:px-5 py-4 sm:py-5 text-center flex flex-col items-center justify-center shadow-[0_12px_30px_rgba(0,0,0,0.35)]"
+              className="px-2 sm:px-5 text-center flex flex-col items-center justify-center"
             >
-              <div className="text-lg sm:text-[26px] font-extrabold tracking-tight text-white tabular-nums leading-none whitespace-nowrap">
+              <div
+                className={`text-lg sm:text-[26px] lg:text-[30px] font-extrabold tracking-tight tabular-nums leading-none whitespace-nowrap ${
+                  idx === 1 ? 'text-amber-400' : 'text-white'
+                }`}
+              >
                 {stat.value}
               </div>
               <div className="mt-1.5 sm:mt-2 text-[11px] sm:text-xs font-medium text-zinc-400 leading-tight">
@@ -637,45 +682,13 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
             </div>
           ))}
         </div>
-
-        <p
-          className="mx-auto mt-5 max-w-md text-sm sm:text-base text-zinc-300 leading-relaxed"
-          style={{ textWrap: 'balance' }}
-        >
-          {isEn
-            ? 'Custom websites, apps, and systems.'
-            : 'Webs, apps y sistemas a medida.'}
-        </p>
-
-        {/* Primary Large Translucent CTA + Secondary Portfolio Link Underneath */}
-        <div className="mt-6 flex flex-col items-center justify-center gap-4">
-          <LiquidGlassButton
-            type="button"
-            onClick={onQuoteClick}
-            className="inline-flex items-center justify-center rounded-full px-9 sm:px-11 py-3.5 sm:py-4 text-sm sm:text-base font-semibold text-white whitespace-nowrap cursor-pointer"
-          >
-            {isEn ? 'Quote project' : 'Cotizar proyecto'}
-          </LiquidGlassButton>
-
-          <a
-            href={`${import.meta.env.BASE_URL}portfolio`}
-            onClick={(e) => {
-              e.preventDefault();
-              onOpenPortfolio();
-            }}
-            className="group inline-flex items-center gap-1.5 text-sm font-medium text-zinc-200 hover:text-white transition-colors whitespace-nowrap"
-          >
-            <span>{isEn ? 'View portfolio' : 'Ver portfolio'}</span>
-            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-          </a>
-        </div>
       </div>
 
-      {/* 2 Fluid Interleaved Showcase Cards (Curved on desktop, seamless on mobile) */}
-      <div className="relative z-10 mx-auto mt-16 sm:mt-24 max-w-[1360px] px-0 sm:px-6 space-y-0 md:space-y-6">
+      {/* 2 Fluid Interleaved Showcase Cards (Editorial spread feel on desktop) */}
+      <div className="relative z-10 mx-auto mt-16 sm:mt-24 lg:mt-28 max-w-6xl px-0 sm:px-6 space-y-0 md:space-y-8">
         {/* Row 1: Modern Tegucigalpa city architecture photo Left / Text Right */}
-        <div className="grid grid-cols-1 md:grid-cols-2 md:rounded-[32px] md:overflow-hidden md:border md:border-white/[0.08] md:bg-gradient-to-br md:from-[#121216] md:to-[#09090b] md:shadow-[0_24px_64px_rgba(0,0,0,0.45)]">
-          <div className="relative block w-full aspect-[4/3] sm:aspect-[16/10] md:aspect-[16/10] overflow-hidden bg-[#000000] order-1 md:order-1">
+        <div className="grid grid-cols-1 md:grid-cols-12 md:rounded-[30px] md:overflow-hidden md:border md:border-white/[0.1] md:bg-gradient-to-br md:from-[#15151b] md:to-[#0c0c10] md:shadow-[0_28px_72px_rgba(0,0,0,0.55)]">
+          <div className="relative block w-full md:col-span-7 aspect-[4/3] sm:aspect-[16/10] md:aspect-auto md:min-h-[380px] overflow-hidden bg-[#000000] order-1 md:order-1">
             <ParallaxImage
               src={`${import.meta.env.BASE_URL}assets/honduras/tgu_centro_civico.jpg`}
               alt={
@@ -689,62 +702,68 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080809]/40 via-transparent to-[#080809]/15"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080809]/45 via-transparent to-[#080809]/15"
             />
           </div>
 
-          <div className="flex flex-col justify-center bg-[#080809] md:bg-transparent px-7 py-9 sm:px-10 sm:py-12 lg:px-14 xl:px-16 text-left order-2 md:order-2">
+          <div className="md:col-span-5 flex flex-col justify-center bg-[#080809] md:bg-transparent px-7 py-9 sm:px-10 sm:py-12 lg:px-12 text-left order-2 md:order-2">
+            <p className="text-xs uppercase tracking-[0.2em] text-amber-400 font-semibold mb-3">
+              {isEn ? 'Visibility' : 'Presencia digital'}
+            </p>
             <h2
-              className="text-2xl sm:text-3xl lg:text-[36px] xl:text-[40px] font-extrabold uppercase tracking-[-0.02em] text-white leading-[1.06]"
+              className="text-2xl sm:text-3xl lg:text-[36px] font-extrabold tracking-[-0.025em] text-white leading-[1.08]"
               style={{ textWrap: 'balance' }}
             >
               {isEn ? 'Grow your business' : 'Haz crecer tu negocio'}
             </h2>
-            <p className="mt-3 text-sm text-zinc-400 leading-relaxed max-w-sm">
+            <p className="mt-3.5 text-sm sm:text-[15px] text-zinc-300 leading-relaxed max-w-sm">
               {isEn
                 ? 'Digital storefronts designed to turn visits into sales.'
                 : 'Vitrinas digitales diseñadas para convertir visitas en ventas.'}
             </p>
-            <div className="mt-5">
+            <div className="mt-6">
               <button
                 type="button"
                 onClick={onOpenPortfolio}
-                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-zinc-200 hover:text-white transition-colors cursor-pointer"
+                className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/[0.1] hover:border-white/30 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white transition-all cursor-pointer"
               >
                 <span>{isEn ? 'View portfolio' : 'Ver portfolio'}</span>
-                <ArrowRight className="h-3.5 w-3.5" />
+                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
               </button>
             </div>
           </div>
         </div>
 
         {/* Row 2: Text Left / Studio Image Right */}
-        <div className="grid grid-cols-1 md:grid-cols-2 md:rounded-[32px] md:overflow-hidden md:border md:border-white/[0.08] md:bg-gradient-to-br md:from-[#121216] md:to-[#09090b] md:shadow-[0_24px_64px_rgba(0,0,0,0.45)]">
-          <div className="flex flex-col justify-center bg-[#080809] md:bg-transparent px-7 py-9 sm:px-10 sm:py-12 lg:px-14 xl:px-16 text-left order-2 md:order-1">
+        <div className="grid grid-cols-1 md:grid-cols-12 md:rounded-[30px] md:overflow-hidden md:border md:border-white/[0.1] md:bg-gradient-to-bl md:from-[#15151b] md:to-[#0c0c10] md:shadow-[0_28px_72px_rgba(0,0,0,0.55)]">
+          <div className="md:col-span-5 flex flex-col justify-center bg-[#080809] md:bg-transparent px-7 py-9 sm:px-10 sm:py-12 lg:px-12 text-left order-2 md:order-1">
+            <p className="text-xs uppercase tracking-[0.2em] text-amber-400 font-semibold mb-3">
+              {isEn ? 'Engineering' : 'Ingeniería a medida'}
+            </p>
             <h2
-              className="text-2xl sm:text-3xl lg:text-[36px] xl:text-[40px] font-extrabold uppercase tracking-[-0.02em] text-white leading-[1.06]"
+              className="text-2xl sm:text-3xl lg:text-[36px] font-extrabold tracking-[-0.025em] text-white leading-[1.08]"
               style={{ textWrap: 'balance' }}
             >
               {isEn ? 'Take your brand further' : 'Lleva tu marca más lejos'}
             </h2>
-            <p className="mt-3 text-sm text-zinc-400 leading-relaxed max-w-sm">
+            <p className="mt-3.5 text-sm sm:text-[15px] text-zinc-300 leading-relaxed max-w-sm">
               {isEn
                 ? 'Custom design and engineering to close more clients.'
                 : 'Diseño e ingeniería a medida para cerrar más clientes.'}
             </p>
-            <div className="mt-5">
+            <div className="mt-6">
               <button
                 type="button"
                 onClick={onQuoteClick}
-                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-zinc-200 hover:text-white transition-colors cursor-pointer"
+                className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/[0.1] hover:border-white/30 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white transition-all cursor-pointer"
               >
                 <span>{isEn ? 'Quote now' : 'Cotizar ahora'}</span>
-                <ArrowRight className="h-3.5 w-3.5" />
+                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
               </button>
             </div>
           </div>
 
-          <div className="relative block w-full aspect-[4/3] sm:aspect-[16/10] md:aspect-[16/10] overflow-hidden bg-[#080809] order-1 md:order-2">
+          <div className="relative block w-full md:col-span-7 aspect-[4/3] sm:aspect-[16/10] md:aspect-auto md:min-h-[380px] overflow-hidden bg-[#080809] order-1 md:order-2">
             <ParallaxImage
               src={`${import.meta.env.BASE_URL}assets/aistudio/zz95pe7c3yx61_d597d614.jpg`}
               alt="Vista nocturna de torres modernas en Tegucigalpa, Honduras — Apollo Studio"
@@ -753,7 +772,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080809]/40 via-transparent to-[#080809]/25"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080809]/45 via-transparent to-[#080809]/25"
             />
           </div>
         </div>

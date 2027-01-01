@@ -223,32 +223,36 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
   return (
     <section
       id="cotizar"
-      className={`py-20 sm:py-28 transition-colors duration-200 bg-transparent ${
-        isLight ? 'text-zinc-950' : 'text-zinc-100'
+      className={`relative overflow-x-clip py-20 sm:py-28 lg:py-32 border-t transition-colors duration-200 ${
+        isLight
+          ? 'bg-[#f2f2f5] border-zinc-200/90 text-zinc-950'
+          : 'bg-[#0c0c10] border-white/[0.07] text-zinc-100'
       }`}
     >
-      <div className="mx-auto max-w-5xl px-6">
+      <div className="mx-auto max-w-6xl px-6">
         {/* Header */}
-        <div className="mb-10 max-w-xl">
+        <div className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="max-w-xl">
+            <p
+              className={`text-xs uppercase tracking-[0.22em] font-semibold mb-3 ${
+                isLight ? 'text-amber-700' : 'text-amber-400'
+              }`}
+            >
+              {isEn
+                ? `Custom quote · From ${formatMoney(2200)}`
+                : `Cotizador a medida · Desde ${formatMoney(2200)}`}
+            </p>
+            <h2
+              className={`text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-[-0.03em] leading-[1.06] ${
+                isLight ? 'text-zinc-950' : 'text-white'
+              }`}
+              style={{ textWrap: 'balance' }}
+            >
+              {isEn ? 'Quote only what you need' : 'Cotiza solo lo que necesitas'}
+            </h2>
+          </div>
           <p
-            className={`text-xs uppercase tracking-[0.2em] font-semibold mb-2.5 ${
-              isLight ? 'text-zinc-500' : 'text-zinc-400'
-            }`}
-          >
-            {isEn
-              ? `Custom quote · From ${formatMoney(2200)}`
-              : `Cotizador a medida · Desde ${formatMoney(2200)}`}
-          </p>
-          <h2
-            className={`text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] leading-[1.08] ${
-              isLight ? 'text-zinc-950' : 'text-white'
-            }`}
-            style={{ textWrap: 'balance' }}
-          >
-            {isEn ? 'Quote only what you need' : 'Cotiza solo lo que necesitas'}
-          </h2>
-          <p
-            className={`mt-3 text-sm leading-relaxed ${
+            className={`max-w-sm text-sm sm:text-base leading-relaxed md:text-right ${
               isLight ? 'text-zinc-600' : 'text-zinc-400'
             }`}
           >
@@ -258,8 +262,8 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
           </p>
         </div>
 
-        {/* Custom 2-Step Estimator + Sticky Summary */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* Custom 2-Step Estimator + Elevated Sticky Summary */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start">
           <div className="lg:col-span-7">
             <div className={`float-card rounded-[28px] border p-6 sm:p-8 ${surfaceCard}`}>
               {submitted ? (
@@ -754,82 +758,60 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
             </div>
           </div>
 
-          {/* RIGHT: Clean Minimal Summary */}
-          <aside className="lg:col-span-5 lg:sticky lg:top-24">
+          {/* RIGHT: Elevated Focal Estimate Summary */}
+          <aside className="relative lg:col-span-5 lg:sticky lg:top-24">
+            {!isLight && (
+              <div
+                aria-hidden="true"
+                className="desktop-quote-glow pointer-events-none hidden lg:block absolute -inset-10 -z-10"
+              />
+            )}
             <FloatingCard
               drift={false}
-              tiltStrength={4}
-              innerClassName={`rounded-[28px] border p-6 sm:p-7 space-y-5 ${surfaceCard}`}
+              tiltStrength={3}
+              innerClassName={`rounded-[30px] border p-6 sm:p-8 lg:p-9 space-y-6 ${
+                isLight
+                  ? 'bg-zinc-950 text-white border-zinc-900 shadow-[0_28px_64px_rgba(0,0,0,0.16)]'
+                  : 'bg-gradient-to-b from-[#1a1a22] via-[#131318] to-[#0f0f13] border-white/[0.16] shadow-[0_28px_72px_rgba(0,0,0,0.6)]'
+              }`}
             >
               <div className="flex items-center justify-between gap-2">
-                <span
-                  className={`text-[11px] uppercase tracking-[0.18em] font-semibold ${
-                    isLight ? 'text-zinc-500' : 'text-zinc-400'
-                  }`}
-                >
+                <span className="text-[11px] uppercase tracking-[0.2em] font-semibold text-amber-400">
                   {isEn ? 'Custom estimate' : 'Estimado a medida'}
                 </span>
-                <span
-                  className={`text-xs font-mono tabular-nums ${
-                    isLight ? 'text-zinc-500' : 'text-zinc-400'
-                  }`}
-                >
+                <span className="text-xs font-mono tabular-nums text-zinc-400">
                   {getTypeWeeks(activeType)}
                 </span>
               </div>
 
               <div>
-                <div
-                  className={`text-4xl font-extrabold tracking-tight font-mono tabular-nums ${
-                    isLight ? 'text-zinc-950' : 'text-white'
-                  }`}
-                >
+                <div className="text-4xl lg:text-[48px] font-extrabold tracking-tight font-mono tabular-nums text-white leading-none">
                   {formattedPrice}
                 </div>
-                <p
-                  className={`mt-1.5 text-xs ${
-                    isLight ? 'text-zinc-500' : 'text-zinc-400'
-                  }`}
-                >
+                <p className="mt-2.5 text-xs text-zinc-400">
                   {isEn ? '50% to start:' : '50% para iniciar:'}{' '}
-                  <span
-                    className={`font-mono tabular-nums ${
-                      isLight ? 'text-zinc-800' : 'text-zinc-200'
-                    }`}
-                  >
+                  <span className="font-mono tabular-nums font-semibold text-zinc-100">
                     {formattedDeposit}
                   </span>
                 </p>
               </div>
 
-              <dl
-                className={`border-t pt-4 space-y-2 text-xs ${
-                  isLight ? 'border-zinc-200/80' : 'border-white/[0.07]'
-                }`}
-              >
+              <dl className="border-t border-white/[0.1] pt-5 space-y-2.5 text-xs">
                 <div className="flex items-center justify-between gap-2">
-                  <dt className={isLight ? 'text-zinc-600' : 'text-zinc-400'}>
+                  <dt className="text-zinc-300">
                     {getTypeLabel(activeType)} · {getScaleLabel(activeScale)}
                   </dt>
-                  <dd
-                    className={`font-mono tabular-nums shrink-0 ${
-                      isLight ? 'text-zinc-900' : 'text-zinc-200'
-                    }`}
-                  >
+                  <dd className="font-mono tabular-nums shrink-0 text-white">
                     {formatMoney(baseAndScaleHnl)}
                   </dd>
                 </div>
 
                 {activeTier.multiplier > 1 && (
                   <div className="flex items-center justify-between gap-2">
-                    <dt className={isLight ? 'text-zinc-600' : 'text-zinc-400'}>
+                    <dt className="text-zinc-300">
                       {getTierLabel(activeTier)}
                     </dt>
-                    <dd
-                      className={`font-mono tabular-nums shrink-0 ${
-                        isLight ? 'text-zinc-900' : 'text-zinc-200'
-                      }`}
-                    >
+                    <dd className="font-mono tabular-nums shrink-0 text-white">
                       +{formatMoney(baseAndTierHnl - baseAndScaleHnl)}
                     </dd>
                   </div>
@@ -837,42 +819,26 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({ preselectedTypeId })
 
                 {activeAddonItems.map((addon) => (
                   <div key={addon.id} className="flex items-center justify-between gap-2">
-                    <dt className={`truncate ${isLight ? 'text-zinc-600' : 'text-zinc-400'}`}>
+                    <dt className="truncate text-zinc-300">
                       {getAddonLabel(addon)}
                     </dt>
-                    <dd
-                      className={`font-mono tabular-nums shrink-0 ${
-                        isLight ? 'text-zinc-900' : 'text-zinc-200'
-                      }`}
-                    >
+                    <dd className="font-mono tabular-nums shrink-0 text-white">
                       +{formatMoney(addon.priceHnl)}
                     </dd>
                   </div>
                 ))}
               </dl>
 
-              <ul
-                className={`border-t pt-4 space-y-1.5 text-[11px] ${
-                  isLight ? 'border-zinc-200/80 text-zinc-600' : 'border-white/[0.07] text-zinc-400'
-                }`}
-              >
+              <ul className="border-t border-white/[0.1] pt-5 space-y-2 text-xs text-zinc-300">
                 {baseIncludedItems.map((item) => (
-                  <li key={item} className="flex items-center gap-2">
-                    <Check
-                      className={`h-3 w-3 shrink-0 ${
-                        isLight ? 'text-zinc-900' : 'text-amber-400'
-                      }`}
-                    />
+                  <li key={item} className="flex items-center gap-2.5">
+                    <Check className="h-3.5 w-3.5 shrink-0 text-amber-400" />
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
 
-              <p
-                className={`text-[11px] leading-relaxed ${
-                  isLight ? 'text-zinc-400' : 'text-zinc-500'
-                }`}
-              >
+              <p className="text-[11px] leading-relaxed text-zinc-400">
                 {isEn
                   ? 'Reference estimate only. If you have a specific budget, let us know and we adapt the scope.'
                   : 'Estimación referencial. Si tienes otro presupuesto, cuéntanos y ajustamos el alcance.'}

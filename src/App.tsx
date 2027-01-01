@@ -948,337 +948,367 @@ export default function App() {
         {/* Quiénes Somos — Historia y Principios de Apollo Studio */}
         <AboutSection />
 
-        {/* Por qué elegirnos — Estándares medibles en cada entrega */}
+        {/* Por qué elegirnos — Open Hairline Metric Strip on Tonal Band */}
         <section
           id="diferencial"
-          className={`py-16 sm:py-22 transition-colors duration-200 ${
-            isLight ? 'bg-[#fafafa] text-zinc-950' : 'bg-[#080809] text-zinc-100'
+          className={`relative py-18 sm:py-24 lg:py-28 border-y overflow-hidden transition-colors duration-200 ${
+            isLight
+              ? 'bg-[#f2f2f5] border-zinc-200/90 text-zinc-950'
+              : 'bg-[#0d0d11] border-white/[0.07] text-zinc-100'
           }`}
         >
-          <div className="mx-auto max-w-6xl px-6">
-            <div className="mb-10">
-              <p
-                className={`text-xs uppercase tracking-[0.2em] font-semibold mb-2.5 ${
-                  isLight ? 'text-zinc-500' : 'text-zinc-400'
-                }`}
-              >
-                {isEn ? 'Why choose us' : 'Por qué elegirnos'}
-              </p>
-              <h2
-                className={`text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-[-0.025em] ${
-                  isLight ? 'text-zinc-950' : 'text-white'
-                }`}
-              >
-                {isEn ? 'Measurable standards in every delivery' : 'Estándares medibles en cada entrega'}
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
-                {DIFFERENTIATORS.map((item, idx) => {
-                  const translated = isEn ? EN_DIFFERENTIATORS[item.label] : undefined;
-                  const metric = translated?.metric ?? item.metric;
-                  const label = translated?.label ?? item.label;
-                  const detail = translated?.detail ?? item.detail;
-                  return (
-                    <FloatingCard
-                      key={item.label}
-                      delayIndex={idx}
-                      tiltStrength={8}
-                      innerClassName={`rounded-[28px] border p-6 sm:p-7 flex flex-col justify-between gap-2 ${
-                        isLight
-                          ? 'border-zinc-200/90 bg-white hover:border-zinc-400'
-                          : 'border-white/[0.12] bg-gradient-to-b from-[#16161b] to-[#0c0c0f] hover:border-white/30'
-                      }`}
-                    >
-                      <div
-                        className={`text-2xl sm:text-3xl font-bold tracking-tight font-mono tabular-nums ${
-                          isLight ? 'text-zinc-950' : 'text-white'
-                        }`}
-                      >
-                        {metric}
-                      </div>
-                      <div className="space-y-1.5 pt-2">
-                        <div
-                          className={`text-sm font-semibold ${
-                            isLight ? 'text-zinc-800' : 'text-zinc-200'
-                          }`}
-                        >
-                          {label}
-                        </div>
-                        <p
-                          className={`text-xs leading-relaxed ${
-                            isLight ? 'text-zinc-600' : 'text-zinc-400'
-                          }`}
-                        >
-                          {detail}
-                        </p>
-                      </div>
-                    </FloatingCard>
-                  );
-                })}
-            </div>
-          </div>
-        </section>
-
-        {/* Section 4: Preguntas Frecuentes + Duda Personalizada (antes del cotizador) */}
-        <section
-          id="faq"
-          className={`py-20 sm:py-24 transition-colors duration-200 ${
-            isLight ? 'bg-[#fafafa] text-zinc-950' : 'bg-[#080809] text-zinc-100'
-          }`}
-        >
-          <div className="mx-auto max-w-4xl px-6">
-            <div className="mb-10 grid grid-cols-1 sm:grid-cols-12 gap-6 items-end">
-              <div className="sm:col-span-7">
+          {!isLight && (
+            <div
+              aria-hidden="true"
+              className="desktop-band-grid pointer-events-none hidden lg:block absolute inset-0 opacity-70"
+            />
+          )}
+          <div className="relative mx-auto max-w-6xl px-6">
+            <div className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div>
                 <p
-                  className={`text-xs uppercase tracking-[0.2em] font-semibold mb-2.5 ${
-                    isLight ? 'text-zinc-500' : 'text-zinc-400'
+                  className={`text-xs uppercase tracking-[0.22em] font-semibold mb-3 ${
+                    isLight ? 'text-amber-700' : 'text-amber-400'
                   }`}
                 >
-                  {isEn ? 'Frequently asked questions' : 'Preguntas frecuentes'}
+                  {isEn ? 'Why choose us' : 'Por qué elegirnos'}
                 </p>
                 <h2
-                  className={`text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] ${
+                  className={`text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-[-0.03em] leading-[1.08] ${
                     isLight ? 'text-zinc-950' : 'text-white'
                   }`}
+                  style={{ textWrap: 'balance' }}
                 >
-                  {isEn ? 'Direct answers before starting' : 'Respuestas directas antes de empezar'}
+                  {isEn ? 'Measurable standards in every delivery' : 'Estándares medibles en cada entrega'}
                 </h2>
-              </div>
-              <div
-                className={`sm:col-span-5 aspect-[4/3] sm:aspect-[16/10] overflow-hidden rounded-[22px] border ${
-                  isLight
-                    ? 'border-zinc-200/90 shadow-[0_12px_28px_rgba(0,0,0,0.05)]'
-                    : 'border-white/[0.08] shadow-[0_14px_34px_rgba(0,0,0,0.35)]'
-                }`}
-              >
-                <ParallaxImage
-                  src={faqDeskImg}
-                  alt={
-                    isEn
-                      ? 'Team answering client questions together around a tablet and laptop'
-                      : 'Equipo resolviendo dudas de un proyecto frente a tablet y laptop'
-                  }
-                  intensity={16}
-                  imgClassName="object-[50%_22%]"
-                />
               </div>
             </div>
 
-            <div className="space-y-3">
-              {(isEn ? EN_FAQS : FAQS).map((faq, idx) => {
-                const isOpen = openFaqIndex === idx;
+            <div
+              className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-y divide-y sm:divide-y-0 lg:divide-x ${
+                isLight
+                  ? 'border-zinc-300/90 divide-zinc-300/90'
+                  : 'border-white/[0.1] divide-white/[0.1]'
+              }`}
+            >
+              {DIFFERENTIATORS.map((item, idx) => {
+                const translated = isEn ? EN_DIFFERENTIATORS[item.label] : undefined;
+                const metric = translated?.metric ?? item.metric;
+                const label = translated?.label ?? item.label;
+                const detail = translated?.detail ?? item.detail;
                 return (
                   <div
-                    key={faq.question}
-                    className={`float-card rounded-3xl border px-6 ${
-                      isLight
-                        ? 'border-zinc-200/90 bg-white hover:border-zinc-300'
-                        : 'border-white/[0.07] bg-[#101013]/90 hover:border-white/20'
+                    key={item.label}
+                    className={`py-8 sm:py-9 px-0 sm:px-6 lg:first:pl-0 lg:last:pr-0 flex flex-col justify-between gap-6 ${
+                      idx === 2 ? 'sm:border-t lg:border-t-0' : ''
+                    } ${idx === 3 ? 'sm:border-t lg:border-t-0' : ''} ${
+                      isLight ? 'sm:border-zinc-300/90' : 'sm:border-white/[0.1]'
                     }`}
                   >
-                    <button
-                      type="button"
-                      aria-expanded={isOpen}
-                      onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                      className={`flex w-full items-center justify-between gap-4 py-5 text-left text-sm sm:text-base font-medium transition-colors cursor-pointer ${
-                        isLight
-                          ? 'text-zinc-950 hover:text-zinc-700'
-                          : 'text-white hover:text-zinc-200'
+                    <div
+                      className={`text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight font-mono tabular-nums leading-none ${
+                        idx === 0
+                          ? isLight
+                            ? 'text-amber-700'
+                            : 'text-amber-400'
+                          : isLight
+                            ? 'text-zinc-950'
+                            : 'text-white'
                       }`}
                     >
-                      <span>{faq.question}</span>
-                      <ChevronDown
-                        className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
-                          isLight
-                            ? isOpen
-                              ? 'rotate-180 text-zinc-950'
-                              : 'text-zinc-500'
-                            : isOpen
-                              ? 'rotate-180 text-white'
-                              : 'text-zinc-400'
-                        }`}
-                      />
-                    </button>
-                    {isOpen && (
+                      {metric}
+                    </div>
+                    <div className="space-y-2">
                       <div
-                        className={`pb-5 pr-8 text-sm leading-relaxed ${
+                        className={`text-sm sm:text-base font-bold tracking-tight ${
+                          isLight ? 'text-zinc-900' : 'text-zinc-100'
+                        }`}
+                      >
+                        {label}
+                      </div>
+                      <p
+                        className={`text-xs sm:text-sm leading-relaxed ${
                           isLight ? 'text-zinc-600' : 'text-zinc-400'
                         }`}
                       >
-                        {faq.answer}
-                      </div>
-                    )}
+                        {detail}
+                      </p>
+                    </div>
                   </div>
                 );
               })}
             </div>
+          </div>
+        </section>
 
-            {/* Tarjeta de duda personalizada */}
-            <div
-              className={`mt-6 float-card rounded-[28px] border p-6 sm:p-8 ${
-                isLight
-                  ? 'bg-white border-zinc-200/90'
-                  : 'bg-gradient-to-br from-[#141418] to-[#0c0c0f] border-white/[0.08]'
-              }`}
-            >
-              {customSubmitted ? (
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div className="flex items-start gap-3.5">
-                    <div
-                      className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
-                        isLight ? 'bg-zinc-950 text-white' : 'bg-white text-zinc-950'
-                      }`}
-                    >
-                      <Check className="h-4 w-4" />
-                    </div>
-                    <div>
-                      <h3
-                        className={`text-base font-semibold ${
-                          isLight ? 'text-zinc-950' : 'text-white'
-                        }`}
-                      >
-                        {isEn ? 'Question sent' : 'Duda enviada'}
-                      </h3>
-                      <p
-                        className={`mt-1 text-xs sm:text-sm ${
-                          isLight ? 'text-zinc-600' : 'text-zinc-400'
-                        }`}
-                      >
-                        {isEn ? (
-                          <>
-                            We will reply to{' '}
-                            <span className={isLight ? 'text-zinc-900 font-medium' : 'text-zinc-200'}>
-                              {customContact}
-                            </span>{' '}
-                            within 24 hours.
-                          </>
-                        ) : (
-                          <>
-                            Te responderemos a{' '}
-                            <span className={isLight ? 'text-zinc-900 font-medium' : 'text-zinc-200'}>
-                              {customContact}
-                            </span>{' '}
-                            en menos de 24 horas.
-                          </>
-                        )}
-                      </p>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setCustomSubmitted(false);
-                      setCustomQuestion('');
-                      setCustomContact('');
-                      setCustomError('');
-                    }}
-                    className={`rounded-full border px-4 py-2 text-xs font-medium transition-colors self-start sm:self-center shrink-0 cursor-pointer ${
-                      isLight
-                        ? 'bg-zinc-50 border-zinc-300 text-zinc-800 hover:text-zinc-950 hover:border-zinc-400'
-                        : 'bg-[#080809] border-white/15 text-zinc-200 hover:text-white'
+        {/* Section 4: Preguntas Frecuentes — Asymmetric Editorial 12-Column Split */}
+        <section
+          id="faq"
+          className={`py-20 sm:py-24 lg:py-28 transition-colors duration-200 ${
+            isLight ? 'bg-[#fafafa] text-zinc-950' : 'bg-[#080809] text-zinc-100'
+          }`}
+        >
+          <div className="mx-auto max-w-6xl px-6">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+              {/* Left Sticky Column: Heading + Studio Photo */}
+              <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
+                <div>
+                  <p
+                    className={`text-xs uppercase tracking-[0.22em] font-semibold mb-3 ${
+                      isLight ? 'text-amber-700' : 'text-amber-400'
                     }`}
                   >
-                    {isEn ? 'Ask another question' : 'Hacer otra duda'}
-                  </button>
-                </div>
-              ) : (
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    if (!customQuestion.trim()) {
-                      setCustomError(
-                        isEn
-                          ? 'Write your question before sending.'
-                          : 'Escribe tu duda antes de enviar.'
-                      );
-                      return;
-                    }
-                    if (!customContact.trim() || customContact.trim().length < 5) {
-                      setCustomError(
-                        isEn
-                          ? 'Enter an email or WhatsApp so we can reply.'
-                          : 'Ingresa un correo o WhatsApp para responderte.'
-                      );
-                      return;
-                    }
-                    setCustomError('');
-                    setCustomSubmitted(true);
-                  }}
-                  className="space-y-4"
-                  noValidate
-                >
-                  <div>
-                    <h3
-                      className={`text-base sm:text-lg font-semibold tracking-tight ${
-                        isLight ? 'text-zinc-950' : 'text-white'
-                      }`}
-                    >
-                      {isEn ? 'Have a custom question?' : '¿Tienes una duda personalizada?'}
-                    </h3>
-                    <p
-                      className={`mt-1 text-xs ${
-                        isLight ? 'text-zinc-600' : 'text-zinc-400'
-                      }`}
-                    >
-                      {isEn
-                        ? 'Send us any specific inquiry before requesting a quote.'
-                        : 'Escríbenos cualquier consulta puntual antes de cotizar.'}
-                    </p>
-                  </div>
-
-                  <textarea
-                    rows={2}
-                    value={customQuestion}
-                    onChange={(e) => setCustomQuestion(e.target.value)}
-                    placeholder={
-                      isEn
-                        ? 'E.g. Can you migrate my current store without losing orders or SEO?'
-                        : 'Ej. ¿Pueden migrar mi tienda actual sin perder pedidos ni posicionamiento?'
-                    }
-                    className={`w-full rounded-2xl px-4 py-3 text-sm border focus:outline-none resize-none ${
-                      isLight
-                        ? 'bg-zinc-50 text-zinc-950 placeholder:text-zinc-400 border-zinc-200 focus:border-zinc-950'
-                        : 'bg-[#080809] text-white placeholder:text-zinc-500 border-white/[0.1] focus:border-white/40'
+                    {isEn ? 'Frequently asked questions' : 'Preguntas frecuentes'}
+                  </p>
+                  <h2
+                    className={`text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-[-0.03em] leading-[1.06] ${
+                      isLight ? 'text-zinc-950' : 'text-white'
                     }`}
+                    style={{ textWrap: 'balance' }}
+                  >
+                    {isEn ? 'Direct answers before starting' : 'Respuestas directas antes de empezar'}
+                  </h2>
+                </div>
+
+                <div
+                  className={`aspect-[16/10] overflow-hidden rounded-[26px] border ${
+                    isLight
+                      ? 'border-zinc-200/90 shadow-[0_18px_40px_rgba(0,0,0,0.06)]'
+                      : 'border-white/[0.1] shadow-[0_20px_50px_rgba(0,0,0,0.45)]'
+                  }`}
+                >
+                  <ParallaxImage
+                    src={faqDeskImg}
+                    alt={
+                      isEn
+                        ? 'Team answering client questions together around a tablet and laptop'
+                        : 'Equipo resolviendo dudas de un proyecto frente a tablet y laptop'
+                    }
+                    intensity={16}
+                    imgClassName="object-[50%_22%]"
                   />
+                </div>
+              </div>
 
-                  <div className="flex flex-col sm:flex-row gap-3">
-                    <input
-                      type="text"
-                      value={customContact}
-                      onChange={(e) => setCustomContact(e.target.value)}
-                      placeholder={isEn ? 'Your email or WhatsApp' : 'Tu correo o WhatsApp'}
-                      className={`flex-1 rounded-2xl px-4 py-3 text-sm border focus:outline-none ${
-                        isLight
-                          ? 'bg-zinc-50 text-zinc-950 placeholder:text-zinc-400 border-zinc-200 focus:border-zinc-950'
-                          : 'bg-[#080809] text-white placeholder:text-zinc-500 border-white/[0.1] focus:border-white/40'
-                      }`}
-                    />
-                    <LiquidGlassButton
-                      type="submit"
-                      enabled={!isLight}
-                      className={`inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                        isLight
-                          ? 'border border-zinc-950 bg-zinc-950 text-white hover:bg-zinc-800'
-                          : 'text-white'
-                      }`}
-                    >
-                      <span>{isEn ? 'Send question' : 'Enviar duda'}</span>
-                      <Send className="h-3.5 w-3.5" />
-                    </LiquidGlassButton>
-                  </div>
+              {/* Right Column: Hairline Accordion + Direct Question Card */}
+              <div className="lg:col-span-7 space-y-10">
+                <div
+                  className={`divide-y border-y ${
+                    isLight
+                      ? 'divide-zinc-200/90 border-zinc-200/90'
+                      : 'divide-white/[0.09] border-white/[0.09]'
+                  }`}
+                >
+                  {(isEn ? EN_FAQS : FAQS).map((faq, idx) => {
+                    const isOpen = openFaqIndex === idx;
+                    return (
+                      <div key={faq.question} className="group">
+                        <button
+                          type="button"
+                          aria-expanded={isOpen}
+                          onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
+                          className={`flex w-full items-center justify-between gap-5 py-6 text-left text-base sm:text-lg font-semibold tracking-tight transition-colors cursor-pointer ${
+                            isLight
+                              ? 'text-zinc-950 hover:text-zinc-700'
+                              : isOpen
+                                ? 'text-amber-300'
+                                : 'text-white hover:text-zinc-200'
+                          }`}
+                        >
+                          <span>{faq.question}</span>
+                          <ChevronDown
+                            className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
+                              isLight
+                                ? isOpen
+                                  ? 'rotate-180 text-zinc-950'
+                                  : 'text-zinc-500'
+                                : isOpen
+                                  ? 'rotate-180 text-amber-400'
+                                  : 'text-zinc-400'
+                            }`}
+                          />
+                        </button>
+                        {isOpen && (
+                          <div
+                            className={`pb-6 pr-8 text-sm sm:text-[15px] leading-relaxed ${
+                              isLight ? 'text-zinc-600' : 'text-zinc-300'
+                            }`}
+                          >
+                            {faq.answer}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
 
-                  {customError && (
-                    <p
-                      role="alert"
-                      className={`text-xs ${isLight ? 'text-rose-600' : 'text-rose-400'}`}
+                {/* Tarjeta de duda personalizada */}
+                <div
+                  className={`float-card rounded-[28px] border p-6 sm:p-8 ${
+                    isLight
+                      ? 'bg-white border-zinc-200/90 shadow-[0_18px_48px_rgba(0,0,0,0.05)]'
+                      : 'bg-gradient-to-br from-[#16161d] to-[#0e0e12] border-white/[0.12] shadow-[0_20px_54px_rgba(0,0,0,0.45)]'
+                  }`}
+                >
+                  {customSubmitted ? (
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div className="flex items-start gap-3.5">
+                        <div
+                          className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
+                            isLight ? 'bg-zinc-950 text-white' : 'bg-amber-400 text-zinc-950'
+                          }`}
+                        >
+                          <Check className="h-4 w-4" />
+                        </div>
+                        <div>
+                          <h3
+                            className={`text-base font-semibold ${
+                              isLight ? 'text-zinc-950' : 'text-white'
+                            }`}
+                          >
+                            {isEn ? 'Question sent' : 'Duda enviada'}
+                          </h3>
+                          <p
+                            className={`mt-1 text-xs sm:text-sm ${
+                              isLight ? 'text-zinc-600' : 'text-zinc-400'
+                            }`}
+                          >
+                            {isEn ? (
+                              <>
+                                We will reply to{' '}
+                                <span className={isLight ? 'text-zinc-900 font-medium' : 'text-zinc-200'}>
+                                  {customContact}
+                                </span>{' '}
+                                within 24 hours.
+                              </>
+                            ) : (
+                              <>
+                                Te responderemos a{' '}
+                                <span className={isLight ? 'text-zinc-900 font-medium' : 'text-zinc-200'}>
+                                  {customContact}
+                                </span>{' '}
+                                en menos de 24 horas.
+                              </>
+                            )}
+                          </p>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setCustomSubmitted(false);
+                          setCustomQuestion('');
+                          setCustomContact('');
+                          setCustomError('');
+                        }}
+                        className={`rounded-full border px-4 py-2 text-xs font-medium transition-colors self-start sm:self-center shrink-0 cursor-pointer ${
+                          isLight
+                            ? 'bg-zinc-50 border-zinc-300 text-zinc-800 hover:text-zinc-950 hover:border-zinc-400'
+                            : 'bg-[#080809] border-white/15 text-zinc-200 hover:text-white'
+                        }`}
+                      >
+                        {isEn ? 'Ask another question' : 'Hacer otra duda'}
+                      </button>
+                    </div>
+                  ) : (
+                    <form
+                      onSubmit={(e) => {
+                        e.preventDefault();
+                        if (!customQuestion.trim()) {
+                          setCustomError(
+                            isEn
+                              ? 'Write your question before sending.'
+                              : 'Escribe tu duda antes de enviar.'
+                          );
+                          return;
+                        }
+                        if (!customContact.trim() || customContact.trim().length < 5) {
+                          setCustomError(
+                            isEn
+                              ? 'Enter an email or WhatsApp so we can reply.'
+                              : 'Ingresa un correo o WhatsApp para responderte.'
+                          );
+                          return;
+                        }
+                        setCustomError('');
+                        setCustomSubmitted(true);
+                      }}
+                      className="space-y-4"
+                      noValidate
                     >
-                      {customError}
-                    </p>
+                      <div>
+                        <h3
+                          className={`text-base sm:text-lg font-bold tracking-tight ${
+                            isLight ? 'text-zinc-950' : 'text-white'
+                          }`}
+                        >
+                          {isEn ? 'Have a custom question?' : '¿Tienes una duda personalizada?'}
+                        </h3>
+                        <p
+                          className={`mt-1 text-xs sm:text-sm ${
+                            isLight ? 'text-zinc-600' : 'text-zinc-400'
+                          }`}
+                        >
+                          {isEn
+                            ? 'Send us any specific inquiry before requesting a quote.'
+                            : 'Escríbenos cualquier consulta puntual antes de cotizar.'}
+                        </p>
+                      </div>
+
+                      <textarea
+                        rows={2}
+                        value={customQuestion}
+                        onChange={(e) => setCustomQuestion(e.target.value)}
+                        placeholder={
+                          isEn
+                            ? 'E.g. Can you migrate my current store without losing orders or SEO?'
+                            : 'Ej. ¿Pueden migrar mi tienda actual sin perder pedidos ni posicionamiento?'
+                        }
+                        className={`w-full rounded-2xl px-4 py-3 text-sm border focus:outline-none resize-none ${
+                          isLight
+                            ? 'bg-zinc-50 text-zinc-950 placeholder:text-zinc-400 border-zinc-200 focus:border-zinc-950'
+                            : 'bg-[#09090c] text-white placeholder:text-zinc-500 border-white/[0.1] focus:border-amber-400/60'
+                        }`}
+                      />
+
+                      <div className="flex flex-col sm:flex-row gap-3">
+                        <input
+                          type="text"
+                          value={customContact}
+                          onChange={(e) => setCustomContact(e.target.value)}
+                          placeholder={isEn ? 'Your email or WhatsApp' : 'Tu correo o WhatsApp'}
+                          className={`flex-1 rounded-2xl px-4 py-3 text-sm border focus:outline-none ${
+                            isLight
+                              ? 'bg-zinc-50 text-zinc-950 placeholder:text-zinc-400 border-zinc-200 focus:border-zinc-950'
+                              : 'bg-[#09090c] text-white placeholder:text-zinc-500 border-white/[0.1] focus:border-amber-400/60'
+                          }`}
+                        />
+                        <LiquidGlassButton
+                          type="submit"
+                          enabled={!isLight}
+                          className={`inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                            isLight
+                              ? 'border border-zinc-950 bg-zinc-950 text-white hover:bg-zinc-800'
+                              : 'text-white'
+                          }`}
+                        >
+                          <span>{isEn ? 'Send question' : 'Enviar duda'}</span>
+                          <Send className="h-3.5 w-3.5" />
+                        </LiquidGlassButton>
+                      </div>
+
+                      {customError && (
+                        <p
+                          role="alert"
+                          className={`text-xs ${isLight ? 'text-rose-600' : 'text-rose-400'}`}
+                        >
+                          {customError}
+                        </p>
+                      )}
+                    </form>
                   )}
-                </form>
-              )}
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -1289,10 +1319,12 @@ export default function App() {
         )}
       </main>
 
-      {/* Quiet Footer (Zero Dividing Line) */}
+      {/* Grounded Footer with Subtle Top Separation */}
       <footer
-        className={`py-16 transition-colors duration-200 ${
-          isLight ? 'bg-[#fafafa] text-zinc-950' : 'bg-[#080809] text-zinc-100'
+        className={`border-t py-16 sm:py-20 transition-colors duration-200 ${
+          isLight
+            ? 'bg-[#f4f4f6] border-zinc-200/90 text-zinc-950'
+            : 'bg-[#050506] border-white/[0.08] text-zinc-100'
         }`}
       >
         <div className="mx-auto max-w-6xl px-6">

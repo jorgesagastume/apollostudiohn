@@ -37,6 +37,33 @@
   font-variant-numeric: tabular-nums;
 }
 
+.desktop-hero-glow {
+  background: radial-gradient(
+    ellipse 62% 48% at 50% 42%,
+    rgba(251, 191, 36, 0.085) 0%,
+    rgba(251, 191, 36, 0.025) 45%,
+    transparent 76%
+  );
+}
+
+.desktop-quote-glow {
+  background: radial-gradient(
+    circle at 50% 25%,
+    rgba(251, 191, 36, 0.09) 0%,
+    rgba(251, 191, 36, 0.02) 48%,
+    transparent 74%
+  );
+}
+
+.desktop-band-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 25%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 25%, transparent 100%);
+}
+
 .color-range-slider {
   -webkit-appearance: none;
   appearance: none;
