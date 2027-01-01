@@ -129,6 +129,23 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
+  // Preload static carousel preview artwork while the initial splash animation runs
+  useEffect(() => {
+    const base = import.meta.env.BASE_URL;
+    const assetsToPreload = [
+      `${base}assets/steel-home-desktop.jpg`,
+      `${base}assets/apple-desktop.png`,
+      `${base}assets/porsche-desktop.png`,
+      `${base}assets/rolex-desktop.png`,
+      `${base}assets/spotify-desktop.png`,
+    ];
+    assetsToPreload.forEach((src) => {
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = src;
+    });
+  }, []);
+
   const startAnimationToTarget = useCallback(() => {
     if (animFrameRef.current !== null) return;
     let lastTime = performance.now();
@@ -442,7 +459,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
         </div>
 
         {/* Level 3D 6-Card Orbital Carousel Wrapper */}
-        <div className="relative z-10 isolate mx-auto w-full max-w-[1440px]">
+        <div className="relative z-10 isolate w-full">
           <div
             onMouseLeave={handlePointerUp}
             onPointerDown={handlePointerDown}
@@ -500,7 +517,8 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
                     <PortfolioSlideArt
                       project={project}
                       isActive={isFront}
-                      compact={viewportWidth < 768}
+                      viewMode="desktop"
+                      staticOnly={project.id === 'franco-ligue' ? false : !isFront}
                     />
                     {/* Subtle 3D depth shading as card curves away from center */}
                     <div
@@ -523,7 +541,8 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
                       <PortfolioSlideArt
                         project={project}
                         isActive={false}
-                        compact={viewportWidth < 768}
+                        viewMode="desktop"
+                        staticOnly={true}
                       />
                     </div>
 

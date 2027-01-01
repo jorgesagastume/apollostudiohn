@@ -15,6 +15,7 @@ import { useLocale } from '../context/LocaleContext';
 import { useTheme } from '../context/ThemeContext';
 import { PortfolioProject } from '../data/portfolioData';
 import { EN_PORTFOLIO_OVERRIDES } from '../data/translations';
+import { IPhoneOutlineFrame } from './IPhoneOutlineFrame';
 import { LiquidGlassButton } from './LiquidGlass';
 import { PortfolioSlideArt } from './PortfolioSlideArt';
 
@@ -106,7 +107,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
 
           <div className="flex items-center gap-2 shrink-0">
             <div
-              className={`hidden sm:flex items-center rounded-lg p-1 ${
+              className={`flex items-center rounded-lg p-1 ${
                 isLight ? 'bg-zinc-100 border border-zinc-200' : 'bg-zinc-900'
               }`}
             >
@@ -124,7 +125,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                 }`}
               >
                 <Monitor className="h-3.5 w-3.5" />
-                <span>{isEn ? 'Desktop' : 'Escritorio'}</span>
+                <span className="hidden sm:inline">{isEn ? 'Desktop' : 'Escritorio'}</span>
               </button>
               <button
                 type="button"
@@ -140,7 +141,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                 }`}
               >
                 <Smartphone className="h-3.5 w-3.5" />
-                <span>{isEn ? 'Mobile' : 'Móvil'}</span>
+                <span className="hidden sm:inline">{isEn ? 'Mobile' : 'Móvil'}</span>
               </button>
             </div>
 
@@ -160,33 +161,22 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
         </div>
 
         {/* Scrollable Content */}
-        <div className="overflow-y-auto p-4 sm:p-7 space-y-8">
-          {/* Static Desktop / Mobile Preview Frame */}
-          <div
-            className={`flex justify-center rounded-2xl p-3 sm:p-5 ${
-              isLight ? 'bg-zinc-200/70' : 'bg-[#080809]'
-            }`}
-          >
+        <div className="overflow-y-auto">
+          {/* Desktop (full-bleed edge-to-edge, no borders) / Outlined iPhone Mobile Preview */}
+          {viewport === 'mobile' ? (
             <div
-              className={`overflow-hidden rounded-xl transition-all duration-300 ${
-                isLight
-                  ? 'bg-white shadow-[0_16px_40px_rgba(0,0,0,0.12)] ring-1 ring-black/10'
-                  : 'bg-black'
-              } ${
-                viewport === 'mobile'
-                  ? 'w-[320px] h-[440px]'
-                  : 'w-full max-w-[760px] aspect-video'
+              className={`flex flex-col items-center justify-center px-4 py-6 sm:py-8 gap-4 ${
+                isLight ? 'bg-zinc-200/70' : 'bg-[#080809]'
               }`}
             >
-              {/* Browser top bar */}
-              <div
-                className={`flex items-center justify-between px-4 py-2.5 text-[11px] ${
-                  isLight
-                    ? 'bg-zinc-100 border-b border-zinc-200 text-zinc-600'
-                    : 'bg-zinc-900 text-zinc-400'
-                }`}
-              >
-                <span className="font-mono truncate">{project.domain}</span>
+              <div className="flex w-full max-w-[340px] items-center justify-between text-[11px] px-1">
+                <span
+                  className={`font-mono truncate ${
+                    isLight ? 'text-zinc-600' : 'text-zinc-400'
+                  }`}
+                >
+                  {project.domain}
+                </span>
                 {project.liveUrl ? (
                   <a
                     href={project.liveUrl}
@@ -200,21 +190,47 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
                 ) : (
-                  <span className="font-mono text-zinc-500">
-                    {displayStatusLabel}
-                  </span>
+                  <span className="font-mono text-zinc-500">{displayStatusLabel}</span>
                 )}
               </div>
-
-              <div className="h-[calc(100%-37px)] w-full overflow-hidden">
+              <IPhoneOutlineFrame
+                isLight={isLight}
+                className="h-[580px] sm:h-[660px] max-h-[76vh]"
+              >
                 <PortfolioSlideArt
                   project={project}
                   isActive={true}
-                  compact={viewport === 'mobile'}
+                  viewMode="mobile"
+                  interactive={true}
+                  isLight={isLight}
                 />
-              </div>
+              </IPhoneOutlineFrame>
             </div>
-          </div>
+          ) : (
+            <div className="relative w-full aspect-[16/10] sm:aspect-video overflow-hidden bg-black">
+              <PortfolioSlideArt
+                project={project}
+                isActive={true}
+                viewMode="desktop"
+                interactive={true}
+                isLight={isLight}
+              />
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="absolute bottom-3 right-3 z-20 inline-flex items-center gap-1.5 rounded-full bg-black/75 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-md transition-colors hover:bg-black/90"
+                >
+                  <span>{isEn ? 'Open site' : 'Abrir sitio'}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              )}
+            </div>
+          )}
+
+          {/* Project Details Body */}
+          <div className="p-4 sm:p-7 space-y-8">
 
           {/* Quick Metrics Bar (only when verified metrics exist) */}
           {project.metrics && project.metrics.length > 0 && (
@@ -621,6 +637,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
               <span>{isEn ? 'Quote similar project' : 'Cotizar proyecto similar'}</span>
               <ArrowUpRight className="h-4 w-4" />
             </LiquidGlassButton>
+          </div>
           </div>
         </div>
       </div>
