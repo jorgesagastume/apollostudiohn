@@ -30,7 +30,6 @@ import { SupportWarrantyPage } from './components/SupportWarrantyPage';
 import { FloatingCard } from './components/FloatingCard';
 import { NotFoundPage } from './components/NotFoundPage';
 import { ParallaxImage } from './components/ParallaxImage';
-const studioStandardsImg = `${import.meta.env.BASE_URL}assets/aistudio/DSCF1309-1_14baf7f7.jpg`;
 const faqDeskImg = `${import.meta.env.BASE_URL}assets/pexels/3184360.jpg`;
 
 type AppRouteKey =
@@ -965,8 +964,7 @@ export default function App() {
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-6 gap-y-11 items-stretch">
-              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-10">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
                 {DIFFERENTIATORS.map((item, idx) => {
                   const translated = isEn ? EN_DIFFERENTIATORS[item.label] : undefined;
                   const metric = translated?.metric ?? item.metric;
@@ -1009,35 +1007,6 @@ export default function App() {
                     </FloatingCard>
                   );
                 })}
-              </div>
-
-              <FloatingCard
-                className="lg:col-span-5"
-                delayIndex={2}
-                tiltStrength={5}
-                innerClassName={`relative aspect-[4/5] sm:aspect-[4/3] lg:aspect-auto lg:min-h-[340px] rounded-[28px] overflow-hidden border ${
-                  isLight ? 'border-zinc-200/90' : 'border-white/[0.12]'
-                }`}
-              >
-                <ParallaxImage
-                  fill
-                  src={studioStandardsImg}
-                  alt={
-                    isEn
-                      ? 'Modern blue glass corporate tower in Tegucigalpa, Honduras'
-                      : 'Torre corporativa moderna de cristal en Tegucigalpa, Honduras'
-                  }
-                  intensity={20}
-                  imgClassName="object-[50%_28%]"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#080809]/85 via-[#080809]/35 to-transparent"
-                />
-                <p className="absolute inset-x-6 bottom-6 text-xs uppercase tracking-[0.18em] font-medium text-zinc-200">
-                  {isEn ? 'Precision in every detail' : 'Precisión en cada detalle'}
-                </p>
-              </FloatingCard>
             </div>
           </div>
         </section>

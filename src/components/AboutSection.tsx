@@ -3,10 +3,7 @@ import { useLocale } from '../context/LocaleContext';
 import { useTheme } from '../context/ThemeContext';
 import { FloatingCard } from './FloatingCard';
 import { ParallaxImage } from './ParallaxImage';
-const studioWorkspaceImg = `${import.meta.env.BASE_URL}assets/honduras/tgu_summer.jpg`;
-const aboutTeamImg = `${import.meta.env.BASE_URL}assets/honduras/tgu_campus.jpg`;
-const aboutArchImg = `${import.meta.env.BASE_URL}assets/honduras/tgu_teatro.jpg`;
-const aboutDetailImg = `${import.meta.env.BASE_URL}assets/honduras/tgu_catedral.jpg`;
+const studioWorkspaceImg = `${import.meta.env.BASE_URL}assets/aistudio/q89n2d7c3yx61_2d3502ac.jpg`;
 
 interface StoryStep {
   number: string;
@@ -128,11 +125,11 @@ export const AboutSection: React.FC = () => {
               src={studioWorkspaceImg}
               alt={
                 isEn
-                  ? 'Panoramic skyline of modern towers in Tegucigalpa, Honduras'
-                  : 'Panorámica de torres modernas y montañas en Tegucigalpa, Honduras'
+                  ? 'Night view of illuminated avenues and hills in Tegucigalpa, Honduras'
+                  : 'Vista nocturna de avenidas iluminadas y montañas en Tegucigalpa, Honduras'
               }
               intensity={20}
-              imgClassName="object-[50%_58%]"
+              imgClassName="object-[50%_62%]"
             />
           </FloatingCard>
           <figcaption
@@ -257,54 +254,6 @@ export const AboutSection: React.FC = () => {
               </FloatingCard>
             ))}
           </div>
-        </div>
-
-        {/* Architectural Landmarks — 3 Distinct Buildings in Tegucigalpa */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {[
-            {
-              src: aboutTeamImg,
-              altEs: 'Columnata y fachada de campus universitario en Tegucigalpa, Honduras',
-              altEn: 'Colonnade and facade of a university campus in Tegucigalpa, Honduras',
-              captionEs: 'Campus en Tegucigalpa',
-              captionEn: 'Campus in Tegucigalpa',
-              position: 'object-[50%_46%]',
-            },
-            {
-              src: aboutArchImg,
-              altEs: 'Fachada de piedra del Teatro Nacional Manuel Bonilla en Tegucigalpa, Honduras',
-              altEn: 'Stone facade of the Manuel Bonilla National Theater in Tegucigalpa, Honduras',
-              captionEs: 'Teatro Nacional Manuel Bonilla',
-              captionEn: 'Manuel Bonilla National Theater',
-              position: 'object-[50%_42%]',
-            },
-            {
-              src: aboutDetailImg,
-              altEs: 'Campanario de la Catedral Metropolitana de Tegucigalpa entre palmeras',
-              altEn: 'Bell tower of the Metropolitan Cathedral of Tegucigalpa framed by palm trees',
-              captionEs: 'Catedral Metropolitana de Tegucigalpa',
-              captionEn: 'Metropolitan Cathedral of Tegucigalpa',
-              position: 'object-[50%_38%]',
-            },
-          ].map((photo, idx) => (
-            <figure key={photo.captionEs}>
-              <FloatingCard
-                delayIndex={idx + 1}
-                tiltStrength={6}
-                innerClassName={`relative aspect-[4/3] w-full overflow-hidden rounded-[24px] border ${
-                  isLight ? 'border-zinc-200/90' : 'border-white/[0.12]'
-                }`}
-              >
-                <ParallaxImage
-                  fill
-                  src={photo.src}
-                  alt={isEn ? photo.altEn : photo.altEs}
-                  intensity={16}
-                  imgClassName={`transition-transform duration-500 ease-out group-hover:scale-[1.04] ${photo.position}`}
-                />
-              </FloatingCard>
-            </figure>
-          ))}
         </div>
       </div>
     </section>

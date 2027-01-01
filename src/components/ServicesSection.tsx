@@ -15,7 +15,6 @@ const processBriefingImg = `${import.meta.env.BASE_URL}assets/pexels/3183150.jpg
 const processDesignImg = `${import.meta.env.BASE_URL}assets/pexels/374074.jpg`;
 const processDevImg = `${import.meta.env.BASE_URL}assets/pexels/1181244.jpg`;
 const processLaunchImg = `${import.meta.env.BASE_URL}assets/pexels/3184291.jpg`;
-const ctaOfficeImg = `${import.meta.env.BASE_URL}assets/honduras/tgu_skyline_2020s.jpg`;
 
 const SERVICE_IMAGES: Record<string, string> = {
   '01.': serviceWebImg,
@@ -467,58 +466,6 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectQuoteT
             </FloatingCard>
           </div>
         </div>
-
-        {/* Disponible para nuevos proyectos — Executive Photo CTA Banner */}
-        <FloatingCard
-          delayIndex={2}
-          amberGlow
-          tiltStrength={3}
-          innerClassName={`relative rounded-[32px] border overflow-hidden p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 ${
-            isLight ? 'border-zinc-200/90' : 'border-amber-400/25'
-          }`}
-        >
-          <ParallaxImage
-            fill
-            src={ctaOfficeImg}
-            alt={
-              isEn
-                ? 'Nighttime twilight panorama of Tegucigalpa, Honduras'
-                : 'Panorámica nocturna de Tegucigalpa, Honduras al anochecer'
-            }
-            intensity={22}
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#080809]/92 via-[#080809]/78 to-[#080809]/45"
-          />
-
-          <div className="relative z-10 max-w-xl">
-            <p className="text-xs uppercase tracking-[0.18em] font-semibold text-amber-400">
-              {isEn ? 'Available for new projects' : 'Disponible para nuevos proyectos'}
-            </p>
-            <h3 className="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-              {isEn
-                ? 'Ready for your custom project?'
-                : '¿Listo para tu proyecto a medida?'}
-            </h3>
-            <p className="mt-2 text-sm sm:text-base text-zinc-300">
-              {isEn
-                ? 'Quote only what your business needs, with zero mandatory monthly fees.'
-                : 'Cotiza exactamente lo que tu negocio necesita, sin mensualidades obligatorias.'}
-            </p>
-          </div>
-
-          <div className="relative z-10 shrink-0">
-            <LiquidGlassButton
-              type="button"
-              enabled={true}
-              onClick={() => onSelectQuoteType('amedida')}
-              className="inline-flex items-center justify-center rounded-full px-6 py-3 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer text-white"
-            >
-              {isEn ? 'Custom quote' : 'Cotizar a medida'}
-            </LiquidGlassButton>
-          </div>
-        </FloatingCard>
       </div>
     </section>
   );
