@@ -27,7 +27,7 @@ export const ParallaxImage: React.FC<ParallaxImageProps> = ({
   intensity = 16,
   fill = false,
   mode = 'centered',
-  loading = 'lazy',
+  loading = 'eager',
   referrerPolicy,
   onError,
 }) => {
@@ -95,6 +95,7 @@ export const ParallaxImage: React.FC<ParallaxImageProps> = ({
           src={src}
           alt={alt}
           loading={loading}
+          decoding="async"
           referrerPolicy={referrerPolicy}
           onError={onError}
           className={`h-full w-full object-cover ${imgClassName}`}

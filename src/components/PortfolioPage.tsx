@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Monitor, Smartphone } from 'lucide-react';
 import { useLocale } from '../context/LocaleContext';
 import { useTheme } from '../context/ThemeContext';
@@ -32,30 +32,11 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
   const isEn = language === 'en';
   const [activeFilter, setActiveFilter] = useState<FilterKey>('all');
   const [previewMode, setPreviewMode] = useState<'desktop' | 'mobile'>('desktop');
-  const [loadedMap, setLoadedMap] = useState<Record<string, boolean>>({});
-  const [timedOut, setTimedOut] = useState(false);
 
   const filteredProjects = useMemo(() => {
     if (activeFilter === 'all') return PORTFOLIO_PROJECTS;
     return PORTFOLIO_PROJECTS.filter((project) => project.quoteTypeId === activeFilter);
   }, [activeFilter]);
-
-  // Safety timeout so an unusually slow third-party site never blocks the full page
-  useEffect(() => {
-    const maxTimer = window.setTimeout(() => setTimedOut(true), 2800);
-    return () => window.clearTimeout(maxTimer);
-  }, []);
-
-  const handleProjectLoadChange = useCallback((projectId: string, loaded: boolean) => {
-    setLoadedMap((prev) => {
-      if (prev[projectId] === loaded) return prev;
-      return { ...prev, [projectId]: loaded };
-    });
-  }, []);
-
-  const allProjectsReady = PORTFOLIO_PROJECTS.every((project) => Boolean(loadedMap[project.id]));
-  const isPageReady = allProjectsReady || timedOut;
-  const shimmerClass = isLight ? 'skeleton-shimmer-light' : 'skeleton-shimmer';
 
   return (
     <section
@@ -64,88 +45,6 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
         isLight ? 'bg-[#fafafa] text-zinc-950' : 'bg-[#080809] text-zinc-100'
       }`}
     >
-      {/* Full-page skeleton overlay covering everything in Portfolio while loading */}
-      <div
-        aria-hidden={isPageReady}
-        className={`absolute inset-0 z-30 pt-28 pb-20 sm:pt-32 sm:pb-24 transition-opacity duration-300 ${
-          isLight ? 'bg-[#fafafa]' : 'bg-[#080809]'
-        } ${isPageReady ? 'pointer-events-none opacity-0' : 'opacity-100'}`}
-      >
-        <div className="mx-auto max-w-6xl px-6">
-          {/* Back link skeleton */}
-          <div className={`h-4 w-28 rounded-full mb-8 ${shimmerClass}`} />
-
-          {/* Header & controls skeleton */}
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
-            <div className="max-w-2xl w-full space-y-3">
-              <div className={`h-3 w-20 rounded-full ${shimmerClass}`} />
-              <div className={`h-9 sm:h-12 w-full max-w-xl rounded-xl ${shimmerClass}`} />
-              <div className={`h-9 sm:h-12 w-4/5 max-w-md rounded-xl ${shimmerClass}`} />
-              <div className={`h-4 w-full max-w-lg rounded-full mt-2 ${shimmerClass}`} />
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <div className={`h-9 w-44 rounded-full ${shimmerClass}`} />
-              <div className="flex items-center gap-2">
-                <div className={`h-8 w-16 rounded-full ${shimmerClass}`} />
-                <div className={`h-8 w-24 rounded-full ${shimmerClass}`} />
-                <div className={`h-8 w-20 rounded-full ${shimmerClass}`} />
-              </div>
-            </div>
-          </div>
-
-          {/* Cards grid skeleton */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {PORTFOLIO_PROJECTS.map((project) => (
-              <div
-                key={`skeleton-${project.id}`}
-                className={`rounded-2xl overflow-hidden flex flex-col justify-between border ${
-                  isLight ? 'bg-white border-zinc-200/90' : 'bg-[#101013] border-white/[0.08]'
-                }`}
-              >
-                <div>
-                  <div className={`aspect-[1440/928] w-full ${shimmerClass}`} />
-                  <div className="p-6 space-y-3">
-                    <div className="flex items-center justify-between gap-3">
-                      <div className={`h-3 w-28 rounded-full ${shimmerClass}`} />
-                      <div className={`h-3 w-10 rounded-full ${shimmerClass}`} />
-                    </div>
-                    <div className="space-y-2">
-                      <div className={`h-5 w-48 rounded-full ${shimmerClass}`} />
-                      <div className={`h-3 w-36 rounded-full ${shimmerClass}`} />
-                    </div>
-                    <div className="space-y-2 pt-1">
-                      <div className={`h-3 w-full rounded-full ${shimmerClass}`} />
-                      <div className={`h-3 w-4/5 rounded-full ${shimmerClass}`} />
-                    </div>
-                  </div>
-                </div>
-                <div className="px-6 pb-6 pt-2 flex items-center justify-between">
-                  <div className={`h-3 w-20 rounded-full ${shimmerClass}`} />
-                  <div className="flex items-center gap-3">
-                    <div className={`h-3 w-10 rounded-full ${shimmerClass}`} />
-                    <div className={`h-3 w-10 rounded-full ${shimmerClass}`} />
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Bottom CTA skeleton */}
-          <div
-            className={`mt-16 rounded-2xl border p-8 sm:p-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 ${
-              isLight ? 'bg-white border-zinc-200/90' : 'bg-[#101013] border-white/[0.08]'
-            }`}
-          >
-            <div className="w-full max-w-xl space-y-3">
-              <div className={`h-7 w-4/5 rounded-lg ${shimmerClass}`} />
-              <div className={`h-4 w-full max-w-md rounded-full ${shimmerClass}`} />
-            </div>
-            <div className={`h-11 w-40 rounded-full shrink-0 ${shimmerClass}`} />
-          </div>
-        </div>
-      </div>
-
       <div className="mx-auto max-w-6xl px-6">
         {/* Top Back Navigation Link */}
         <button
@@ -296,7 +195,6 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
                           isActive={true}
                           viewMode="desktop"
                           isLight={isLight}
-                          onLoadChange={(loaded) => handleProjectLoadChange(project.id, loaded)}
                         />
                       </div>
                     </div>
@@ -313,7 +211,6 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
                             isActive={true}
                             viewMode="mobile"
                             isLight={isLight}
-                            onLoadChange={(loaded) => handleProjectLoadChange(project.id, loaded)}
                           />
                         </IPhoneOutlineFrame>
                       </div>
